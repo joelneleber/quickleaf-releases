@@ -11,34 +11,33 @@ for (const button of buttons) {
 async function showDownloads() {
   if (location.protocol === 'http:' && location.hostname !== 'localhost') return;
   const repo = 'joelneleber/quickleaf-releases';
-  const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {credentials:'omit', cache:'no-store'});
-  if (response.status === 404) return;
-  if (!response.ok) throw new Error('Release check failed');
-  const release = await response.json();
-  if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name) || release.draft || release.prerelease) return;
-  const base = 'https://github.com/' + repo + '/releases/download/' + release.tag_name + '/';
-  const available = name => release.assets.some(asset => asset.name === name && asset.size > 0 && asset.state === 'uploaded' && asset.browser_download_url === base + name);
+  const response = await fetch('./beta.json', {credentials:'omit', cache:'no-store'});
+  if (!response.ok) throw new Error('Beta check failed');
+  const {version, files} = await response.json();
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid version');
+  const base = 'https://github.com/' + repo + '/releases/download/v' + version + '-beta/';
   const slots = [...document.querySelectorAll('[data-file]')];
-  if (!available('Quickleaf.appinstaller') || !available('Quickleaf-macOS.dmg') ||
-      !available('Quickleaf-' + release.tag_name.slice(1) + '.0-x64.msix') ||
-      !available('SHA256SUMS') || !available('SHA256SUMS.sig')) return;
+  if (!slots.every(slot => /^[a-f0-9]{64}$/.test(files[slot.dataset.file]))) throw new Error('Missing package');
   for (const slot of slots) {
-    if (!available(slot.dataset.file)) continue;
-    if (slot.dataset.file === 'Quickleaf-arm64.appinstaller' &&
-        !available('Quickleaf-' + release.tag_name.slice(1) + '.0-arm64.msix')) continue;
     const link = document.createElement('a');
     link.href = base + slot.dataset.file;
-    link.textContent = 'Download ' + slot.dataset.file.slice(slot.dataset.file.lastIndexOf('.')) + ' ↓';
+    link.textContent = slot.dataset.file.endsWith('.zip') ? 'Download ZIP' : 'Download DMG';
     link.setAttribute('aria-label', 'Download Quickleaf for ' + slot.previousElementSibling.textContent);
     slot.replaceWith(link);
   }
   const primary = document.querySelector('.primary');
   primary.href = '#download';
-  primary.textContent = 'Get Quickleaf \u2193';
-  document.getElementById('status').textContent = 'Quickleaf ' + release.tag_name + ' · See GitHub Releases for installation instructions and checksums.';
+  primary.textContent = 'Get the free beta';
+  const status = document.getElementById('status');
+  status.textContent = 'Version ' + version + ' beta. ';
+  const sums = document.createElement('a');
+  sums.href = base + 'SHA256SUMS';
+  sums.textContent = 'Download checksums';
+  status.append(sums);
 }
 showDownloads().catch(() => {
-  document.getElementById('status').textContent = 'Could not check downloads. Open GitHub Releases below to check availability.';
+  for (const slot of document.querySelectorAll('[data-file]')) slot.textContent = 'Unavailable';
+  document.getElementById('status').textContent = 'Open GitHub Releases below to check beta availability.';
 });
 
 const copy = document.getElementById('copy');

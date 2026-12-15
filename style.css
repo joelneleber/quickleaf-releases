@@ -69,7 +69,7 @@ code{display:block;overflow-wrap:anywhere;background:var(--mist);padding:16px;co
 .questions summary::-webkit-details-marker{display:none}
 .questions summary:after{content:"+";color:var(--teal)}
 .questions details[open] summary:after{content:"−"}
-.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left;margin:40px 0}
+.downloads{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;text-align:left;margin:40px 0}
 article p{margin:23px 0 4px}
 article span,article a{font-size:15px;font-weight:600;color:var(--teal)}
 footer.wide{justify-content:space-between;align-items:start;gap:26px;padding:60px 0;max-width:1150px;font-size:15px}

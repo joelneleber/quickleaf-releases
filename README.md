@@ -8,4 +8,4 @@ Quickleaf is a desktop file browser for Windows, macOS and Linux. Search across 
 
 ![Quickleaf showing a film, a photo, field notes and a cabin animation](images/mixed.webp)
 
-This repository hosts the website and public downloads. The first installers are in development.
+This repository hosts the website and public downloads. The free public beta supports Windows x64 and ARM64, Apple Silicon and Intel Macs.
