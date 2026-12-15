@@ -18,12 +18,17 @@ async function showDownloads() {
   const base = 'https://github.com/' + repo + '/releases/download/' + release.tag_name + '/';
   const available = name => release.assets.some(asset => asset.name === name && asset.size > 0 && asset.state === 'uploaded' && asset.browser_download_url === base + name);
   const slots = [...document.querySelectorAll('[data-file]')];
-  if (!slots.every(slot => available(slot.dataset.file)) ||
-      !available('Quickleaf-' + release.tag_name.slice(1) + '.0-x64.msix')) return;
+  if (!available('Quickleaf.appinstaller') || !available('Quickleaf-macOS.dmg') ||
+      !available('Quickleaf-' + release.tag_name.slice(1) + '.0-x64.msix') ||
+      !available('SHA256SUMS') || !available('SHA256SUMS.sig')) return;
   for (const slot of slots) {
+    if (!available(slot.dataset.file)) continue;
+    if (slot.dataset.file === 'Quickleaf-arm64.appinstaller' &&
+        !available('Quickleaf-' + release.tag_name.slice(1) + '.0-arm64.msix')) continue;
     const link = document.createElement('a');
     link.href = base + slot.dataset.file;
     link.textContent = 'Download ' + slot.dataset.file.slice(slot.dataset.file.lastIndexOf('.')) + ' ↓';
+    link.setAttribute('aria-label', 'Download Quickleaf for ' + slot.previousElementSibling.textContent);
     slot.replaceWith(link);
   }
   document.querySelector('.primary').firstChild.textContent = 'Get Quickleaf ';

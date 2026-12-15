@@ -1,14 +1,14 @@
 # Install Quickleaf
 
-Check [Quickleaf downloads](https://quickleaf.joelneleber.com/#download) for availability. These instructions apply once the first stable release is published.
+Check [Quickleaf downloads](https://quickleaf.joelneleber.com/#download) for availability. Choose a download listed for your processor. Some platforms may still be in development.
 
 ## Windows
 
-Open **[Quickleaf.appinstaller](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf.appinstaller)** on Windows x64 and choose **Install**. Launch Quickleaf Preview from Start. Windows manages updates.
+In **Settings > System > About**, check **System type**. For an x64 processor, open **[Quickleaf.appinstaller](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf.appinstaller)**. For an Arm processor, open **[Quickleaf-arm64.appinstaller](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-arm64.appinstaller)**. Choose **Install**. Launch Quickleaf Preview from Start. Windows manages updates.
 
 ## macOS
 
-On Apple Silicon, open **[Quickleaf-macOS.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS.dmg)** and drag **Quickleaf** into **Applications**. Eject the disk image, then open Quickleaf from Applications. Replace the app with a newer DMG to update.
+Check **Apple menu > About This Mac**. For an Apple chip, open **[Quickleaf-macOS.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS.dmg)**. For an Intel processor, open **[Quickleaf-macOS-Intel.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS-Intel.dmg)**. Drag **Quickleaf** into **Applications**. Eject the disk image, then open Quickleaf from Applications. Replace the app with a newer DMG to update.
 
 ## Ubuntu
 
