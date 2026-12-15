@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quickleaf — File browser and viewer</title>
+<meta name="description" content="Search across folders and open videos, photos, notes and data side by side. A desktop file browser for Windows, macOS and Linux.">
+<link rel="icon" href="images/quickleaf.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="images/quickleaf.svg" width="36" height="36" alt="">Quickleaf</a>
+<nav><a href="#speed">Speed</a><a href="#download">Downloads ↓</a></nav>
+</div></header>
+<main>
+<section id="tour" class="wrap">
+<div class="intro">
+<p class="eyebrow">Desktop file browser</p>
+<h1>Find files fast.<br><em>Open them together.</em></h1>
+<p class="lead">Play a video, compare photos and edit notes side by side, right where you browse your files.</p>
+<a class="primary" href="#download">Get Quickleaf <span>↓</span></a>
+<p class="platforms">Windows &nbsp; · &nbsp; macOS &nbsp; · &nbsp; Linux</p>
+</div>
+<div class="showcase">
+<div class="switch" role="group" aria-label="Explore Quickleaf">
+<button aria-pressed="true" aria-controls="together">View together</button>
+<button aria-pressed="false" aria-controls="folders">Dissolve folders</button>
+<button aria-pressed="false" aria-controls="agents">MCP</button>
+</div>
+<div aria-live="polite">
+<figure id="together"><a href="images/mixed.webp"><img src="images/mixed.webp" alt="A lighthouse film, an aurora photo, field notes and a video of a 3D cabin playing together"></a>
+<figcaption>Select files and press <kbd>Enter</kbd> to open them in one workspace.</figcaption></figure>
+<figure id="folders" hidden><a href="images/dissolve.png"><img src="images/dissolve.png" alt="Files from five folders shown together with their original locations"></a>
+<figcaption>See files from nested folders in one list. Everything stays in place.</figcaption></figure>
+<figure id="agents" hidden><a href="images/agents.png"><img src="images/agents.png" alt="Read-only agent settings with a photo and a text file selected"></a>
+<figcaption>Give an MCP agent 15 minutes of read-only access to selected files per launch.</figcaption></figure>
+</div>
+</div>
+</section>
+<section id="speed"><div class="wrap">
+<div><p class="eyebrow">Windows 11 benchmark</p><h2>4,000 media files.<br>How soon can you see the first one?</h2></div>
+<div class="data">
+<div>Quickleaf <strong>30.1 ms</strong></div><div class="bar fast"></div>
+<div>Windows File Explorer <strong>537.1 ms</strong></div><div class="bar"></div>
+<details><summary>How we measured</summary><p>Median of six paired trials on one Windows 11 PC. Each app started in the parent folder with the test folder selected for one second. Quickleaf can load a preview during that time.</p><p>We timed the open command to the first filename in Windows UI Automation. The apps used different commands. This excludes startup, screen painting and loading all thumbnails. The folder held 3,200 copies of a JPEG and 800 copies of an MP4.</p><a href="media.csv">View the trial data (CSV)</a></details>
+</div>
+</div></section>
+<section id="download" class="wrap">
+<p class="eyebrow">Downloads</p><h2>Get Quickleaf</h2>
+<p id="status">The first public release is in development. Installers will appear here when ready.</p>
+<div class="downloads">
+<article><h3>Windows</h3><p>Windows x64</p><span data-file="Quickleaf.appinstaller">Coming soon</span></article>
+<article><h3>macOS</h3><p>Apple Silicon</p><span data-file="Quickleaf-macOS.dmg">Coming soon</span></article>
+<article><h3>Linux</h3><p>Ubuntu 24.04 x64</p><span data-file="quickleaf-amd64.deb">Coming soon</span></article>
+</div>
+<a href="https://github.com/joelneleber/quickleaf-releases/releases">Check GitHub Releases ↗</a>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="images/quickleaf.svg" width="26" height="26" alt="">Quickleaf</a><a href="https://joelneleber.com/">joelneleber.com ↗</a></footer>
+</body></html>
+
