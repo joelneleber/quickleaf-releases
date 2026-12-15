@@ -10,7 +10,7 @@ In **Settings > System > About**, check **System type**. For an x64 processor, o
 
 ## macOS
 
-Check **Apple menu > About This Mac**. For an Apple chip, open **[Quickleaf-macOS.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS.dmg)**. For an Intel processor, open **[Quickleaf-macOS-Intel.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS-Intel.dmg)**. Drag **Quickleaf** into **Applications**. Eject the disk image, then open Quickleaf from Applications. Replace the app with a newer DMG to update.
+Check **Apple menu > About This Mac**. For an Apple chip, open **[Quickleaf-macOS.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS.dmg)**. For an Intel processor, open **[Quickleaf-macOS-Intel.dmg](https://github.com/joelneleber/quickleaf-releases/releases/latest/download/Quickleaf-macOS-Intel.dmg)**. Drag **Quickleaf** into **Applications**. Eject the disk image, then open Quickleaf from Applications. When you own the app and can write to **/Applications**, Quickleaf checks for signed updates on quit after a normal launch. It checks at most once a day after a successful check. Change **Automatic updates** under **Settings > Welcome**. If your Mac requires administrator permission, replace the app using the latest DMG.
 
 ## Ubuntu
 
@@ -26,7 +26,7 @@ Install the newer DEB the same way to update.
 
 For playback on Mac, install [Homebrew mpv](https://formulae.brew.sh/formula/mpv). PDF viewing on Mac and Ubuntu requires PDFium from a trusted source. Quickleaf searches beside the executable, in `QUICKLEAF_LIB_DIR`, and on the system library path. Use `libpdfium.dylib` on Mac or `libpdfium.so` on Ubuntu.
 
-## Optional automatic updates on macOS and Linux
+## Alternative per-user installer for macOS and Linux
 
 Choose this method instead of the DMG or DEB. It installs for your account only. To switch from a manual install, remove that copy first.
 

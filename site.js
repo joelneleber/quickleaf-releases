@@ -11,7 +11,7 @@ for (const button of buttons) {
 async function showDownloads() {
   if (location.protocol === 'http:' && location.hostname !== 'localhost') return;
   const repo = 'joelneleber/quickleaf-releases';
-  const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {credentials:'omit'});
+  const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {credentials:'omit', cache:'no-store'});
   if (response.status === 404) return;
   if (!response.ok) throw new Error('Release check failed');
   const release = await response.json();
