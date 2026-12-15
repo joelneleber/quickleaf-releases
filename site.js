@@ -1,4 +1,4 @@
-﻿const buttons = document.querySelectorAll('.switch button');
+const buttons = document.querySelectorAll('.switch button');
 for (const button of buttons) {
   button.addEventListener('click', () => {
     for (const choice of buttons) {
@@ -9,6 +9,7 @@ for (const button of buttons) {
 }
 
 async function showDownloads() {
+  if (location.protocol === 'http:' && location.hostname !== 'localhost') return;
   const repo = 'joelneleber/quickleaf-releases';
   const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {credentials:'omit'});
   if (!response.ok) return;
@@ -25,6 +26,7 @@ async function showDownloads() {
     link.textContent = 'Download ' + slot.dataset.file.slice(slot.dataset.file.lastIndexOf('.')) + ' ↓';
     slot.replaceWith(link);
   }
+  document.querySelector('.primary').firstChild.textContent = 'Get Quickleaf ';
   document.getElementById('status').textContent = 'Quickleaf ' + release.tag_name + ' · See GitHub Releases for installation instructions and checksums.';
 }
 showDownloads().catch(() => {});

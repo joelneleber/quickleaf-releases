@@ -1,4 +1,4 @@
-﻿:root{--ink:#092f34;--teal:#007865;--mint:#8af4bf;--dim:#476565;--paper:#f6f8f2}
+:root{--ink:#092f34;--teal:#007865;--mint:#8af4bf;--dim:#476565;--paper:#f6f8f2}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif;margin:0}
 .wrap{width:min(1280px,90%);margin:auto}
@@ -51,4 +51,3 @@ footer .brand{font-size:18px}
 @media(max-width:850px){#tour,#speed .wrap{grid-template-columns:1fr;gap:38px;padding:50px 0}.intro{text-align:center}.lead{margin:20px auto 25px}.platforms{margin-bottom:0}.downloads{grid-template-columns:1fr}.showcase{max-width:670px;margin:auto;width:100%}figcaption{min-height:auto}#download{padding:55px 0}}
 @media(max-width:550px){header .wrap{height:70px}nav{gap:14px;font-size:14px}.brand{font-size:20px;gap:6px}.brand img{width:28px;height:28px}button{padding:9px 12px;font-size:13px}h1{font-size:clamp(39px,10.7vw,54px)}.switch{margin-bottom:14px}article{padding:20px}.data div{font-size:16px}}
 @media(max-width:380px){nav a:first-child{display:none}button{padding:8px;font-size:12px}}
-

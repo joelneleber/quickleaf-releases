@@ -1,4 +1,4 @@
-﻿# Quickleaf
+# Quickleaf
 
 [Visit Quickleaf](https://quickleaf.joelneleber.com/) · [Releases](https://github.com/joelneleber/quickleaf-releases/releases) · [Installation guide](INSTALL.md)
 
