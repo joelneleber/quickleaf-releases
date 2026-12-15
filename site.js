@@ -41,31 +41,6 @@ showDownloads().catch(() => {
   document.getElementById('status').textContent = 'Could not check downloads. Open GitHub Releases below to check availability.';
 });
 
-const verb = document.querySelector('#verb');
-const phrases = [verb.textContent, 'find files faster.', 'compare photos.', 'play videos.', 'edit your notes.'];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let phrase = 0;
-let timer;
-function rotate() {
-  if (reduced.matches || document.hidden) return;
-  phrase = (phrase + 1) % phrases.length;
-  const line = phrases[phrase];
-  let length = 0;
-  function type() {
-    verb.textContent = line.slice(0, ++length);
-    timer = length < line.length ? setTimeout(type, 48) : setTimeout(rotate, 3400);
-  }
-  type();
-}
-function reset() {
-  clearTimeout(timer);
-  phrase = 0;
-  verb.textContent = phrases[0];
-  if (!reduced.matches && !document.hidden) timer = setTimeout(rotate, 3800);
-}
-reduced.addEventListener('change', reset);
-document.addEventListener('visibilitychange', reset);
-reset();
 const copy = document.getElementById('copy');
 copy.addEventListener('click', async () => {
   const command = document.querySelector('code');

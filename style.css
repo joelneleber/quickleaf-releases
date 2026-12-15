@@ -26,9 +26,7 @@ nav a:hover,footer a:hover{color:var(--teal);text-decoration:underline}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{letter-spacing:-.053em;line-height:1.08;font-weight:520;text-wrap:balance}
 h1{font-size:clamp(40px,4.75vw,74px);letter-spacing:-.06em}
-#verb{color:var(--teal);white-space:nowrap}
-#verb:after{content:"";display:inline-block;height:.91em;width:3px;background:var(--teal);vertical-align:-.09em;margin-left:6px;animation:blink 1.25s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+h1 em{color:var(--teal);font-style:normal}
 .actions{align-items:start;margin-top:clamp(26px,3vw,48px);gap:6%}
 .actions>div{text-align:center;flex:none}
 .primary{white-space:nowrap;padding:16px 26px;font-size:14px}
@@ -79,5 +77,4 @@ footer div{display:grid;gap:7px}
 footer small{margin-bottom:6px}
 @media(max-width:1080px){.intro{width:47vw}.primary{padding:14px 17px;font-size:13px}.actions{gap:4%}.actions p{padding-left:4%}#hero:after{background-size:100% auto}}
 @media(max-width:850px){header .wide{height:65px;gap:20px}nav a:nth-last-child(-n+2){display:none}#hero{place-items:start center;min-height:0;padding:58px 0 34vw}.intro{width:min(84%,490px);text-align:center}h1{font-size:clamp(36px,7.8vw,54px)}.actions{flex-direction:column-reverse;align-items:center;gap:24px}.actions p{border:0;padding:0;max-width:340px}.primary{padding:15px 24px}.block{width:88%}.split,.downloads{grid-template-columns:1fr;gap:28px}.split p{max-width:none}.downloads{gap:12px}.setup{padding:28px}footer.wide{display:grid;grid-template-columns:1fr 1fr}.questions summary{font-size:18px}#hero:after{background-size:100% auto}}
-@media(max-width:610px){nav{display:none}header .wide{justify-content:space-between}.brand{font-size:21px}.brand img{width:28px;height:28px}.notice{font-size:12px}.pill:not(.primary){font-size:12px;padding:11px 15px}.intro{width:92%}h1{font-size:10vw}.switch{width:100%;justify-content:space-around}button{font-size:13px;line-height:1.25;padding:9px 10px}figcaption{font-size:15px}.chart div{font-size:16px}footer.wide{width:88%}footer .brand{grid-column:span 2}footer div:last-child{grid-column:span 2}#download{font-size:15px}.actions p{max-width:80%}#hero{padding-top:44px}.block{padding:60px 0}}
-@media(prefers-reduced-motion:reduce){#verb:after{display:none}}
+@media(max-width:610px){nav{display:none}header .wide{justify-content:space-between}.brand{font-size:21px}.brand img{width:28px;height:28px}.notice{font-size:12px}.pill:not(.primary){font-size:12px;padding:11px 15px}.intro{width:92%}h1{font-size:9vw}.switch{width:100%;justify-content:space-around}button{font-size:13px;line-height:1.25;padding:9px 10px}figcaption{font-size:15px}.chart div{font-size:16px}footer.wide{width:88%}footer .brand{grid-column:span 2}footer div:last-child{grid-column:span 2}#download{font-size:15px}.actions p{max-width:80%}#hero{padding-top:44px}.block{padding:60px 0}}

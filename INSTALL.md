@@ -1,5 +1,7 @@
 # Install Quickleaf
 
+**Browse your world.** See what’s inside.
+
 Check [Quickleaf downloads](https://quickleaf.joelneleber.com/#download) for availability. Choose a download listed for your processor. Some platforms may still be in development.
 
 ## Windows

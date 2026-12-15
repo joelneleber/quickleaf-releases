@@ -1,5 +1,7 @@
 # Quickleaf
 
+**Browse your world.** See what’s inside.
+
 [Visit Quickleaf](https://quickleaf.joelneleber.com/) · [Releases](https://github.com/joelneleber/quickleaf-releases/releases) · [Installation guide](INSTALL.md)
 
 Quickleaf is a desktop file browser for Windows, macOS and Linux. Search across folders and compare photos, video, notes and data in one workspace.
