@@ -56,7 +56,7 @@ showDownloads().catch(() => {
 
 const copy = document.getElementById('copy');
 copy.addEventListener('click', async () => {
-  const command = document.querySelector('code');
+  const command = document.getElementById('mcp-command');
   try {
     await navigator.clipboard.writeText(command.textContent);
     copy.textContent = 'Copied';
