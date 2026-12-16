@@ -1,9 +1,10 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "files": {
-    "Quickleaf-macOS-Intel.dmg": "5abeb80c9e991d752c15e6fd28f7b0951f7a8ce58f8024bd17e684d71825178a",
-    "Quickleaf-macOS.dmg": "d8fd55940fc9441a3156ff094668f72c83863f264951c56a93615a3cd776b9a3",
-    "Quickleaf-Windows-arm64.zip": "676a3431b76b2a01a935e3676503f123554083a16a2467a739ee31fd8cbeb21f",
-    "Quickleaf-Windows-x64.zip": "26fb8c3335e65b3f392fba984d67b34c1a0ad5c8f16b75a11b3621adf0f6a512"
+    "Quickleaf-macOS-Intel.dmg": "5cba52e77c30564d9872e60ec873e860a6fd714c331241f214034bba0667ac1b",
+    "Quickleaf-macOS.dmg": "1b2ec1bb2fac3483ee6ff0c0d80eb26f11051fa2077c5a1d52887da8a3b05681",
+    "Quickleaf-media-sources.zip": "1a35962bd4e37930f3c4d6874a38696df1a1e8f0f7b6b2a764c4ee4357baca88",
+    "Quickleaf-Windows-arm64.zip": "599d79c666d4781794788f642b658844f9356b24f20955c7258a23089cdf53c4",
+    "Quickleaf-Windows-x64.zip": "3e68dc9ffcf9c0aff14af0394a7609fee70e64dbb39a32da7c219dea41cf534d"
   }
 }
