@@ -34,6 +34,10 @@ async function showDownloads() {
   sums.href = base + 'SHA256SUMS';
   sums.textContent = 'Download checksums';
   status.append(sums);
+  const source = 'Quickleaf-media-sources.zip';
+  if (/^[a-f0-9]{64}$/.test(files[source])) {
+    document.getElementById('media-source').href = base + source;
+  }
 }
 showDownloads().catch(() => {
   for (const slot of document.querySelectorAll('[data-file]')) slot.textContent = 'Unavailable';

@@ -7,7 +7,7 @@
 <meta name="description" content="Browse your world. See what’s inside. Find files across folders, view videos, photos and notes together, and connect a local MCP agent. A desktop file browser for Windows and macOS.">
 <link rel="icon" href="images/quickleaf.svg">
 <link rel="stylesheet" href="style.css?v=beta1">
-<script defer src="site.js?v=beta1"></script>
+<script defer src="site.js?v=beta2"></script>
 </head>
 <body>
 <header><div class="wide">
@@ -70,21 +70,22 @@
 <details><summary>Can I use Quickleaf as my everyday file browser?</summary><p>Yes. Browse folders, move files between panes and open different file types together. You can keep your current file manager installed.</p></details>
 <details><summary>Does Dissolve folders move my files?</summary><p>No. It combines files from nested folders into one view and shows each file’s original location.</p></details>
 <details><summary>What can my AI agent access?</summary><p>Connecting an agent is optional. Selected files grants up to 32 paths for 15 minutes per server launch. All local files lets a trusted client browse folders and read files, including private files and mounted storage, until the server stops. Clients may send data to remote models. Remove the configuration and stop the server to revoke access.</p></details>
-<details><summary>Which formats can I open?</summary><p>Quickleaf includes viewers for images, audio, video, PDFs, spreadsheets, office documents, EPUB, code, text and ZIP archives. Audio and video playback require libmpv. Mac PDF viewing also requires PDFium.</p></details>
+<details><summary>Which formats can I open?</summary><p>Quickleaf includes viewers for images, audio, video, PDFs, spreadsheets, office documents, EPUB, code, text and ZIP archives. All four downloads include audio and video playback and PDF viewing.</p></details>
 <details><summary>How do updates work?</summary><p>Quickleaf checks this website for new betas at launch. You can disable notifications in Settings &gt; Welcome. Download and install each update manually. See the <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">installation guide</a>.</p></details>
 </div></section>
 <section class="band" id="download"><div class="block">
 <small>Free public beta</small><h2>Get Quickleaf</h2>
 <p id="status" role="status">See GitHub Releases below for the latest beta.</p>
 <p>Windows builds are unsigned. Mac builds are ad hoc signed and unnotarized. Your system may block them. Keep your security settings enabled.</p>
-<p>Media playback requires libmpv. Mac PDF viewing requires PDFium.</p>
+<p>Audio, video and PDF support comes with every download. On Windows, extract the whole ZIP.</p>
 <div class="downloads">
 <article><h3>Windows</h3><p>Intel or AMD (x64)</p><span data-file="Quickleaf-Windows-x64.zip">See GitHub Releases</span>
 <p>Windows on Arm (ARM64)</p><span data-file="Quickleaf-Windows-arm64.zip">See GitHub Releases</span></article>
-<article><h3>macOS</h3><p>Apple Silicon</p><span data-file="Quickleaf-macOS.dmg">See GitHub Releases</span>
+<article><h3>macOS 13 or later</h3><p>Apple Silicon</p><span data-file="Quickleaf-macOS.dmg">See GitHub Releases</span>
 <p>Intel Mac</p><span data-file="Quickleaf-macOS-Intel.dmg">See GitHub Releases</span></article>
 
 </div>
+<p>Quickleaf uses PDFium, <a href="https://ffmpeg.org/">FFmpeg</a> and modified libmpv. FFmpeg and libmpv are available under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1 or later</a>. <a id="media-source" href="https://github.com/joelneleber/quickleaf-releases/releases">Media library source and build instructions</a></p>
 <a href="https://github.com/joelneleber/quickleaf-releases/releases">GitHub Releases ↗</a> &nbsp; · &nbsp; <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">Installation guide ↗</a>
 </div></section>
 </main>

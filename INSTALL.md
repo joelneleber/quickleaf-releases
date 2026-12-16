@@ -4,19 +4,21 @@ Get your copy from [Quickleaf downloads](https://quickleaf.joelneleber.com/#down
 
 ## Windows
 
-Check **Settings > System > About > System type**. Choose the x64 ZIP for Intel or AMD processors, or the ARM64 ZIP for Windows on Arm. Extract the entire ZIP to a folder you own. Open **quickleaf.exe** in that folder. Keep pdfium.dll and the license files beside it.
+Check **Settings > System > About > System type**. Choose the x64 ZIP for Intel or AMD processors, or the ARM64 ZIP for Windows on Arm. Extract the entire ZIP to a folder you own. Open **quickleaf.exe** in that folder. Keep all the DLLs and the license files beside it.
 
 ## Mac
 
-In **Apple menu > About This Mac**, choose the Apple Silicon DMG for an Apple chip, or the Intel DMG for an Intel processor. Open the image, drag Quickleaf into Applications and eject the image.
+Use macOS 13 or later. In **Apple menu > About This Mac**, choose the Apple Silicon DMG for an Apple chip, or the Intel DMG for an Intel processor. Open the image, drag Quickleaf into Applications and eject the image.
 
 ## Updates
 
 The beta reads a version file from the Quickleaf website at launch. You can turn off beta notifications in **Settings > Welcome**. To update, quit Quickleaf and replace the old folder or app with the new download. No automatic software installation occurs.
 
-## Optional libraries
+## Included libraries
 
-Audio and video need libmpv. Windows looks for libmpv-2.dll beside quickleaf.exe. Mac builds look in the standard [Homebrew mpv](https://formulae.brew.sh/formula/mpv) directory. Windows includes PDFium. Mac PDF viewing requires libpdfium.dylib. Use trusted libraries for your processor. QUICKLEAF_LIB_DIR can point to a directory containing the libraries.
+From beta 0.1.1, every package includes PDFium for PDFs and libmpv with [FFmpeg](https://ffmpeg.org/) libraries for local audio and video. This build omits libass text subtitles. Some advanced features use separate FFmpeg command-line tools.
+
+FFmpeg and modified libmpv are available under LGPL 2.1 or later. For the matching library sources, notices and build instructions, download Quickleaf-media-sources.zip from the same [release](https://github.com/joelneleber/quickleaf-releases/releases).
 
 ## Verify your copy
 
