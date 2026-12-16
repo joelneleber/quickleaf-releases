@@ -16,13 +16,23 @@ async function showDownloads() {
   const {version, files} = await response.json();
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid version');
   const base = 'https://github.com/' + repo + '/releases/download/v' + version + '-beta/';
-  const slots = [...document.querySelectorAll('[data-file]')];
+  const linux = 'Quickleaf-Linux-libraries.zip';
+  const available = /^[a-f0-9]{64}$/.test(files[linux]);
+  const slots = [...document.querySelectorAll('[data-file]')].filter(
+    slot => available || !slot.dataset.file.startsWith('Quickleaf-Linux-')
+  );
   if (!slots.every(slot => /^[a-f0-9]{64}$/.test(files[slot.dataset.file]))) throw new Error('Missing package');
+  if (available) {
+    document.getElementById('linux-source').href = base + linux;
+    for (const element of document.querySelectorAll('.linux')) element.hidden = false;
+  }
+  const formats = {zip:'ZIP', dmg:'DMG', deb:'DEB', AppImage:'AppImage'};
   for (const slot of slots) {
     const link = document.createElement('a');
     link.href = base + slot.dataset.file;
-    link.textContent = slot.dataset.file.endsWith('.zip') ? 'Download ZIP' : 'Download DMG';
-    link.setAttribute('aria-label', 'Download Quickleaf for ' + slot.previousElementSibling.textContent);
+    const format = formats[slot.dataset.file.split('.').pop()];
+    link.textContent = 'Download ' + format;
+    link.setAttribute('aria-label', 'Download Quickleaf ' + format + ' for ' + slot.previousElementSibling.textContent);
     slot.replaceWith(link);
   }
   const primary = document.querySelector('.primary');

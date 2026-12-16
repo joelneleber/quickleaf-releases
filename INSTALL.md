@@ -10,9 +10,18 @@ Check **Settings > System > About > System type**. Choose the x64 ZIP for Intel 
 
 Use macOS 13 or later. In **Apple menu > About This Mac**, choose the Apple Silicon DMG for an Apple chip, or the Intel DMG for an Intel processor. Open the image, drag Quickleaf into Applications and eject the image.
 
+## Linux
+
+Choose x64 for Intel or AMD processors, or ARM64 for 64-bit Arm. Use a desktop with glibc 2.36 or newer, graphics drivers and ALSA. Ubuntu 24.04 and Debian 12 are examples.
+
+- **DEB** — Open the matching package in your software installer. You can also run `sudo apt install ./Quickleaf-Linux-x64.deb` in the download folder, substituting arm64 for x64 if needed.
+- **AppImage** — Allow execution in file properties and double-click the file. From a terminal, run `chmod +x Quickleaf-Linux-x64.AppImage` and then `./Quickleaf-Linux-x64.AppImage`. If FUSE is unavailable, use `./Quickleaf-Linux-x64.AppImage --appimage-extract-and-run`.
+
+For the Linux build instructions and AppImage runtime sources, see Quickleaf-Linux-libraries.zip in the same release.
+
 ## Updates
 
-The beta reads a version file from the Quickleaf website at launch. You can turn off beta notifications in **Settings > Welcome**. To update, quit Quickleaf and replace the old folder or app with the new download. No automatic software installation occurs.
+The beta reads a version file from the Quickleaf website at launch. You can turn off beta notifications in **Settings > Welcome**. To update, quit Quickleaf and replace the old folder, app or AppImage with the new download. For a DEB installation, install the new DEB. No automatic software installation occurs.
 
 ## Included libraries
 
