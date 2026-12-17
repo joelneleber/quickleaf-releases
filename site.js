@@ -35,6 +35,10 @@ async function showDownloads() {
     link.setAttribute('aria-label', 'Download Quickleaf ' + format + ' for ' + slot.previousElementSibling.textContent);
     slot.replaceWith(link);
   }
+  const [major, minor, patch] = version.split('.').map(Number);
+  if (major > 0 || minor > 1 || (minor === 1 && patch >= 7)) {
+    document.getElementById('mcp-version').textContent = 'Quickleaf MCP';
+  }
   const primary = document.querySelector('.primary');
   primary.href = '#download';
   primary.textContent = 'Get the free beta';
