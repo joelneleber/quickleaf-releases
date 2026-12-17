@@ -28,80 +28,63 @@ function enablePackageCheck(version, files, packages) {
   document.getElementById('package-check').hidden = false;
 }
 
-const buttons = document.querySelectorAll('.switch button');
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    for (const choice of buttons) {
-      choice.setAttribute('aria-pressed', String(choice === button));
-      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
-    }
-  });
+
+let packagesList=[],base='';
+const setup={
+ Windows:'Choose x64 for Intel or AMD, or ARM64 for Windows on Arm. Extract the entire ZIP. This beta is unsigned and Windows may block it. Keep security protections enabled.',
+ macOS:'Requires macOS 13 or later. Check About This Mac for your chip. The beta is ad hoc signed and unnotarized. macOS may block it. Keep security protections enabled.',
+ Linux:'Requires a desktop with glibc 2.36 or newer. Make the AppImage executable or install the DEB on Debian or Ubuntu.'
+};
+function choose(os){
+ all('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
+ $('#how').replaceChildren(textEl('p',setup[os],''));
+ const packages=$('#packages');packages.replaceChildren();
+ const downloads=packagesList.filter(name=>name.startsWith('Quickleaf-'+os));
+ for(const name of downloads){
+  const arch=os==='macOS'?name.includes('Intel')?'Intel Mac':'Apple Silicon':name.includes('arm64')?'ARM64':'Intel / AMD x64';
+  const format=name.split('.').pop();
+  const link=textEl('a',arch,'pkg');link.href=base+name;
+  link.append(textEl('span','Download '+(format==='AppImage'?format:format.toUpperCase()),''));
+  packages.append(link);
+ }
+ $('#official').hidden=!!downloads.length;
 }
 
-async function showDownloads() {
+all('[data-os]').forEach(b=>b.onclick=()=>choose(b.dataset.os));
+const platform=navigator.userAgentData?.platform||navigator.platform||'';
+const isMobile=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||(/Mac/.test(platform)&&navigator.maxTouchPoints>1);
+choose(isMobile?'Windows':/Mac/i.test(platform)?'macOS':/linux/i.test(platform)?'Linux':'Windows');
+
+async function showDownloads(){
   if (location.protocol === 'http:' && location.hostname !== 'localhost') return;
   const repo = 'joelneleber/quickleaf-releases';
   const response = await fetch('./beta.json', {credentials:'omit', cache:'no-store'});
   if (!response.ok) throw new Error('Beta check failed');
   const {version, files} = await response.json();
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid version');
-  const base = 'https://github.com/' + repo + '/releases/download/v' + version + '-beta/';
-  const linux = 'Quickleaf-Linux-libraries.zip';
-  const available = /^[a-f0-9]{64}$/.test(files[linux]);
-  const slots = [...document.querySelectorAll('[data-file]')].filter(
-    slot => available || !slot.dataset.file.startsWith('Quickleaf-Linux-')
-  );
-  if (!slots.every(slot => /^[a-f0-9]{64}$/.test(files[slot.dataset.file]))) throw new Error('Missing package');
-  if (available) {
-    document.getElementById('linux-source').href = base + linux;
-    for (const element of document.querySelectorAll('.linux')) element.hidden = false;
+  base='https://github.com/'+repo+'/releases/download/v'+version+'-beta/';
+  const names=[
+    "Quickleaf-Linux-x64.AppImage",
+    "Quickleaf-Linux-x64.deb",
+    "Quickleaf-macOS.dmg",
+    "Quickleaf-Windows-x64.zip",
+    "Quickleaf-Linux-arm64.AppImage",
+    "Quickleaf-Linux-arm64.deb",
+    "Quickleaf-macOS-Intel.dmg",
+    "Quickleaf-Windows-arm64.zip"
+];
+  const valid=name=>/^[a-f0-9]{64}$/.test(files[name]);
+  if(!names.every(valid)) throw new Error('Missing package');
+  packagesList=names;
+  $('#version').textContent=version;
+  $('#sums').href=base+'SHA256SUMS';
+  $('#sums').hidden=false;
+  if(valid('Quickleaf-media-sources.zip')) $('#media-source').href=base+'Quickleaf-media-sources.zip';
+  if(valid('Quickleaf-Linux-libraries.zip')){
+    $('#linux-source').href=base+'Quickleaf-Linux-libraries.zip';
+    $('.linux').hidden=false;
   }
-  const formats = {zip:'ZIP', dmg:'DMG', deb:'DEB', AppImage:'AppImage'};
-  for (const slot of slots) {
-    const link = document.createElement('a');
-    link.href = base + slot.dataset.file;
-    const format = formats[slot.dataset.file.split('.').pop()];
-    link.textContent = 'Download ' + format;
-    link.setAttribute('aria-label', 'Download Quickleaf ' + format + ' for ' + slot.previousElementSibling.textContent);
-    slot.replaceWith(link);
-  }
-  const [major, minor, patch] = version.split('.').map(Number);
-  if (major > 0 || minor > 1 || (minor === 1 && patch >= 7)) {
-    document.getElementById('mcp-version').textContent = 'Quickleaf MCP';
-  }
-  const primary = document.querySelector('.primary');
-  primary.href = '#download';
-  primary.textContent = 'Get the free beta';
-  const status = document.getElementById('status');
-  status.textContent = 'Version ' + version + ' beta. ';
-  const sums = document.createElement('a');
-  sums.href = base + 'SHA256SUMS';
-  sums.textContent = 'Download checksums';
-  status.append(sums);
-  enablePackageCheck(version, files, slots.map(slot => slot.dataset.file));
-  const source = 'Quickleaf-media-sources.zip';
-  if (/^[a-f0-9]{64}$/.test(files[source])) {
-    document.getElementById('media-source').href = base + source;
-  }
+  enablePackageCheck(version,files,names);
+  choose($('[data-os][aria-pressed=true]').dataset.os);
 }
-showDownloads().catch(() => {
-  for (const slot of document.querySelectorAll('[data-file]')) slot.textContent = 'Unavailable';
-  document.getElementById('status').textContent = 'Open GitHub Releases below to check beta availability.';
-});
-
-const copy = document.getElementById('copy');
-copy.addEventListener('click', async () => {
-  const command = document.getElementById('mcp-command');
-  try {
-    await navigator.clipboard.writeText(command.textContent);
-    copy.textContent = 'Copied';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(command);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    copy.textContent = 'Selected for manual copy';
-  }
-  setTimeout(() => { copy.textContent = 'Copy command'; }, 2500);
-});
+showDownloads().catch(()=>{$('#official').textContent='Check GitHub Releases for available packages'});
