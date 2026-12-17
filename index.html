@@ -127,15 +127,30 @@
 <section class="band" id="formats"><div class="block">
 <small>File support &nbsp; / &nbsp; 0.1.7 beta</small>
 <h2>What can you check?</h2>
-<p class="lead">We ran these samples on the Windows x64 release. The last column describes optional MCP exports from the release documentation. We kept editing off during these checks.</p>
+<p class="lead">We checked the sample pack and additional test files on the Windows x64 release. The last column describes optional MCP exports from the release documentation. We kept editing off during these checks.</p>
 <div class="matrix">
 <div><strong>Files</strong><strong>Desktop review</strong><strong>Verified MCP result</strong><strong>Edited copies</strong></div>
 <div><b>PNG</b><span>View three charts together.</span><span>Compare equal-sized images pixel by pixel.</span><span>Crop a region.</span></div>
 <div><b>Markdown</b><span>Read formatted notes beside the charts.</span><span>Read the note text.</span><span>Replace text.</span></div>
-<div><b>CSV</b><span>Inspect rows and columns.</span><span>Match shuffled rows by invoice ID and report changed amounts.</span><span>Update rows by key.</span></div>
-<div><b>DOCX</b><span>Read extracted text. Page layout can differ from Word.</span><span>Find a clause in 8,000 paragraphs.</span><span>Change paragraph text.</span></div>
+<div><b>CSV</b><span>Inspect rows and columns.</span><span>Match shuffled rows by invoice ID and report changed amounts.</span><span>Update UTF-8 rows by key.</span></div>
+<div><b>DOCX</b><span>Read pages or reflow text. Page layout can differ from Word.</span><span>Find a clause in 8,000 paragraphs.</span><span>Change paragraph text.</span></div>
 <div><b>WAV</b><span>Listen to each recording.</span><span>Measure tone starts and peak frequencies.</span><span>No audio editing in this example.</span></div>
 </div>
+<details class="more-formats"><summary>More formats, from PDF to binary</summary>
+<div class="matrix">
+<div><strong>Files</strong><strong>Desktop review</strong><strong>Verified MCP result</strong><strong>Edited copies</strong></div>
+<div><b>PDF</b><span>Read pages and search a text layer.</span><span>Retrieve text and preview a page. Scans may need separate OCR.</span><span>No PDF editor.</span></div>
+<div><b>XLSX, ODS</b><span>Jump to cells and sort the displayed grid.</span><span>Find a second-sheet value and read cached formula results in XLSX. Read repeated columns in ODS.</span><span>Read-only workbook view.</span></div>
+<div><b>TSV</b><span>Inspect cells or switch to inline editing.</span><span>Read multiline cells and continue across rows.</span><span>Update UTF-8 rows by key.</span></div>
+<div><b>PPTX, ODP</b><span>Read slides. Complex layouts may open as text.</span><span>Search and retrieve slide text.</span><span>Replace PPTX text in slides and notes.</span></div>
+<div><b>ODT, EPUB</b><span>Read pages or reflowed sections.</span><span>Find a passage and read its context.</span><span>No format-specific export.</span></div>
+<div><b>ZIP</b><span>Browse folders and preview entries.</span><span>Find text in a readable member.</span><span>Replace text in a named UTF-8 member.</span></div>
+<div><b>MP4, MKV, WebM</b><span>Play supported video streams.</span><span>Read duration and dimensions and inspect pixels in a frame.</span><span>No video timeline editor.</span></div>
+<div><b>MP3, FLAC, Ogg, Opus</b><span>Listen to supported audio streams.</span><span>Check channels, sample rate, duration and tags.</span><span>No audio mixing.</span></div>
+<div><b>JPEG</b><span>Inspect a photo.</span><span>Read dimensions and check pixel colors.</span><span>Crop or rotate to a PNG without source metadata.</span></div>
+<div><b>Binary</b><span>Inspect unfamiliar files as bytes.</span><span>Retrieve exact bytes by offset.</span><span>Patch fixed-width ranges in a BIN copy. Checksums are not repaired.</span></div>
+</div></details>
+<details class="method"><summary>How we tested MCP on Windows</summary><p>We ran 202 automated checks against the 0.1.7 Windows x64 package. All passed. The suite covered 23 data checks, 37 document checks, two sets of 45 media checks and 26 overview checks under each of two tool naming conventions. These checks exercise file operations directly. They do not measure model accuracy or validate every codec, layout or file variant.</p></details>
 <p class="fine">Desktop checks covered the PNG and Markdown review. Other desktop capabilities follow the release documentation. We haven’t repeated these examples on every platform. A model can misinterpret a result, so check the source files.</p>
 </div></section>
 <section class="block" id="faq">
