@@ -1,12 +1,20 @@
 # Quickleaf
 
-**Browse your world.** See what’s inside.
+**Open files together. Catch what changed.**
 
 [Visit Quickleaf](https://quickleaf.joelneleber.com/) · [Releases](https://github.com/joelneleber/quickleaf-releases/releases) · [Installation guide](INSTALL.md)
 
-Quickleaf is a desktop file browser for Windows, macOS and Linux. Search across folders and compare photos, video, notes and data in one workspace.
+Quickleaf is a desktop file browser for Windows, macOS and Linux. Select files and press **Enter** to compare them side by side. With Quickleaf 0.1.7 or later, connect an MCP agent to check the details and point you to the evidence.
 
-![Quickleaf showing a film, a photo, field notes and a cabin animation](images/mixed.webp)
+[Try the interactive examples](https://quickleaf.joelneleber.com/#tour) or [download the sample pack](https://quickleaf.joelneleber.com/examples/quickleaf-examples.zip).
+
+![Three dashboard exports and review notes open together in Quickleaf](images/dashboard.png)
+
+- **Invoices**. Match two shuffled CSV exports by invoice ID. Find the largest increase and check it against the Word agreement.
+- **Dashboard**. Compare three PNGs. Identify what the hotfix restored and which detail is still missing.
+- **Audio**. Compare two recordings. Find the tone that started 896 milliseconds late.
+
+Use **Settings > AI assistants > Selected files** to share just the example inputs with your agent. Every session starts read-only. Only a click in Quickleaf can enable edited copies for that session. Check your client's data settings before sharing private files.
 
 This repository hosts the website and public downloads. The free public beta supports Windows x64 and ARM64, Apple Silicon and Intel Macs running macOS 13 or later. Beta 0.1.2 adds Linux x64 and ARM64 as AppImage and DEB packages. All downloads include audio, video and PDF support.
 
