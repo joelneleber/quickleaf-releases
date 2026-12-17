@@ -1,3 +1,33 @@
+function enablePackageCheck(version, files, packages) {
+  if (!window.crypto?.subtle) return;
+  const input = document.getElementById('package-input');
+  const result = document.getElementById('package-result');
+  let request = 0;
+  input.onchange = async () => {
+    const current = ++request;
+    const file = input.files[0];
+    result.textContent = '';
+    if (!file) return;
+    if (file.size > 128 * 1024 * 1024) {
+      result.textContent = 'Choose a Quickleaf download up to 128 MB.';
+      return;
+    }
+    result.textContent = 'Checking the file on this device…';
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      if (request !== current) return;
+      const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('');
+      const match = packages.find(name => files[name] === hex);
+      result.textContent = match
+        ? 'SHA-256 matches ' + match + ' for version ' + version + '. Check that this is the package you intended to install.'
+        : 'No match for version ' + version + '. Leave this file unopened and check the download and version.';
+    } catch {
+      if (request === current) result.textContent = 'Could not read this file. Follow the manual verification guide.';
+    }
+  };
+  document.getElementById('package-check').hidden = false;
+}
+
 const buttons = document.querySelectorAll('.switch button');
 for (const button of buttons) {
   button.addEventListener('click', () => {
@@ -48,6 +78,7 @@ async function showDownloads() {
   sums.href = base + 'SHA256SUMS';
   sums.textContent = 'Download checksums';
   status.append(sums);
+  enablePackageCheck(version, files, slots.map(slot => slot.dataset.file));
   const source = 'Quickleaf-media-sources.zip';
   if (/^[a-f0-9]{64}$/.test(files[source])) {
     document.getElementById('media-source').href = base + source;

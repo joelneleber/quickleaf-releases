@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agents | Quickleaf</title>
+<meta name="description" content="Trace a CSV invoice increase to a Word contract clause with Quickleaf MCP.">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css?v=world2">
+
+
+<link rel="stylesheet" href="tour.css?v=world2">
+<link rel="stylesheet" href="reviews.css?v=review1">
+</head>
+<body>
+<header><div class="wide">
+<a class="brand" href="./"><img src="images/quickleaf-64.png" width="33" height="33" alt="">Quickleaf</a>
+<nav aria-label="Main"><a href="./">Quickleaf</a><a href="media.html">Media review</a><a href="agents.html">AI agents</a><a href="./#formats">Formats</a></nav>
+<a class="pill" href="./#download">Downloads ↓</a>
+</div></header>
+<main class="story">
+<small>Quickleaf for AI agents &nbsp; / &nbsp; MCP</small>
+<h1>16,001 records.<br><em>One clause to check.</em></h1>
+<p>The latest invoice export has a different sort order, a different column order and new invoices. Use a connected agent to find the biggest increase and trace it to the contract.</p>
+<a class="pill" href="examples/quickleaf-examples.zip" download>Get the sample files ↓</a> <a href="./#agents">Connect your client</a>
+<div class="receipt"><div>Old export · row 1106<b>$1,339</b>INV3677</div><div>New export · row 6835<b>$1,764</b>Same invoice</div><div>Terms · Q3798<b>$127</b>Allowed increase</div></div>
+<section><h2>Grant three files.</h2><div><p>Extract the ZIP. In Quickleaf 0.1.7 beta, open <b>Settings → AI assistants → Selected files</b>. Choose old.csv, new.csv and terms.docx from Invoices. Leave edited copies off.</p><p>Copy the configuration to your MCP client and restart its Quickleaf server. The client may send content to a remote model. This example uses synthetic files.</p></div></section>
+<blockquote>Match the two exports by invoice ID. Which amount increased the most? Find the matching adjustment cap in the terms. Cite both rows, quote the clause and calculate the excess.</blockquote>
+<section><h2>Check the rows.</h2><div><p>Use <b>objects.reconcile</b> with the invoice column as the key. Compare the amounts on matched records. There are three additions, two removals and four changed invoices. The largest increase is $425.</p><p>Open the two exports together. Check INV3677 on rows 1106 and 6835, counting the header as row one.</p></div></section>
+<section><h2>Read the clause.</h2><div><p>Search terms.docx for INV3677 with <b>objects.search</b>. The text reads “INV3677 adjustment cap 127 USD under clause Q3798.”</p><p>The increase exceeds the cap by <b>$298</b>. Flag that amount for review. These figures were reproduced with the Windows x64 release. An agent’s interpretation can vary.</p></div></section>
+<section><h2>Finish the session.</h2><div><p>Remove the configuration and stop the server to revoke access. A saved configuration can grant access again when the server restarts.</p><p><a href="./#tour">Inspect the example results</a> or <a href="media.html">compare a delivery by hand</a>.</p></div></section>
+</main>
+<footer class="wide"><a class="brand" href="./"><img src="images/quickleaf-64.png" width="31" height="31" alt="">Quickleaf</a>
+<div><small>Product</small><a href="./#tour">Examples</a><a href="./#speed">Benchmarks</a><a href="./#agents">Agents</a></div>
+<div><small>Resources</small><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Give feedback</a><a href="./#download">Downloads</a><a href="./#faq">FAQ</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></div>
+<div><small>Creator</small><a href="https://joelneleber.com/">joelneleber.com ↗</a></div></footer>
+</body></html>
