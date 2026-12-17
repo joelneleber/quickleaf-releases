@@ -1,0 +1,81 @@
+model,task,approach,complete,strict,elapsed_seconds
+Qwen 3 4B,audit,Python,False,False,15.48
+Qwen 3 4B,reuse,Python,False,False,50.06
+Qwen 3 4B,regression,Python,False,False,7.6
+Qwen 3 4B,alarm,Python,False,False,11.64
+Granite 4.1 8B,audit,Python,False,False,14.45
+Granite 4.1 8B,reuse,Python,False,False,59.06
+Granite 4.1 8B,regression,Python,False,False,39.98
+Granite 4.1 8B,alarm,Python,False,False,48.11
+Gemma 4 12B,audit,Python,False,False,50.75
+Gemma 4 12B,reuse,Python,False,False,40.0
+Gemma 4 12B,regression,Python,True,True,41.68
+Gemma 4 12B,alarm,Python,False,False,83.72
+Hosted A,audit,Python,False,False,16.7
+Hosted A,reuse,Python,False,False,51.67
+Hosted A,regression,Python,True,True,8.57
+Hosted A,alarm,Python,False,False,16.18
+Hosted B,audit,Python,False,False,30.19
+Hosted B,reuse,Python,True,True,40.4
+Hosted B,regression,Python,True,True,17.56
+Hosted B,alarm,Python,True,False,37.44
+Qwen 3 4B,audit,Quickleaf tools,False,False,7.82
+Qwen 3 4B,reuse,Quickleaf tools,False,False,1.36
+Qwen 3 4B,regression,Quickleaf tools,False,False,2.37
+Qwen 3 4B,alarm,Quickleaf tools,False,False,1.72
+Granite 4.1 8B,audit,Quickleaf tools,False,False,10.74
+Granite 4.1 8B,reuse,Quickleaf tools,True,True,2.55
+Granite 4.1 8B,regression,Quickleaf tools,False,False,6.04
+Granite 4.1 8B,alarm,Quickleaf tools,False,False,4.45
+Gemma 4 12B,audit,Quickleaf tools,False,False,20.25
+Gemma 4 12B,reuse,Quickleaf tools,True,True,9.52
+Gemma 4 12B,regression,Quickleaf tools,False,False,9.32
+Gemma 4 12B,alarm,Quickleaf tools,False,False,8.36
+Hosted A,audit,Quickleaf tools,False,False,9.97
+Hosted A,reuse,Quickleaf tools,True,True,6.45
+Hosted A,regression,Quickleaf tools,True,True,16.32
+Hosted A,alarm,Quickleaf tools,False,False,6.33
+Hosted B,audit,Quickleaf tools,False,False,12.93
+Hosted B,reuse,Quickleaf tools,True,True,9.43
+Hosted B,regression,Quickleaf tools,True,True,10.76
+Hosted B,alarm,Quickleaf tools,True,False,10.77
+Qwen 3 4B,audit,Ordered prototype,True,True,4.72
+Qwen 3 4B,reuse,Ordered prototype,False,False,0.83
+Qwen 3 4B,regression,Ordered prototype,False,False,0.64
+Qwen 3 4B,alarm,Ordered prototype,True,True,0.7
+Granite 4.1 8B,audit,Ordered prototype,True,True,9.13
+Granite 4.1 8B,reuse,Ordered prototype,True,True,1.24
+Granite 4.1 8B,regression,Ordered prototype,False,False,1.63
+Granite 4.1 8B,alarm,Ordered prototype,True,True,1.07
+Gemma 4 12B,audit,Ordered prototype,True,True,12.32
+Gemma 4 12B,reuse,Ordered prototype,True,True,2.03
+Gemma 4 12B,regression,Ordered prototype,False,False,2.15
+Gemma 4 12B,alarm,Ordered prototype,True,True,1.89
+Hosted A,audit,Ordered prototype,True,True,2.97
+Hosted A,reuse,Ordered prototype,True,True,4.14
+Hosted A,regression,Ordered prototype,False,False,3.0
+Hosted A,alarm,Ordered prototype,True,True,3.04
+Hosted B,audit,Ordered prototype,True,True,4.58
+Hosted B,reuse,Ordered prototype,True,True,5.59
+Hosted B,regression,Ordered prototype,True,True,5.92
+Hosted B,alarm,Ordered prototype,True,True,3.34
+Qwen 3 4B,audit,Guided prototype,True,True,4.87
+Qwen 3 4B,reuse,Guided prototype,True,True,0.41
+Qwen 3 4B,regression,Guided prototype,True,True,0.59
+Qwen 3 4B,alarm,Guided prototype,True,True,0.47
+Granite 4.1 8B,audit,Guided prototype,False,False,7.83
+Granite 4.1 8B,reuse,Guided prototype,False,False,0.62
+Granite 4.1 8B,regression,Guided prototype,False,False,0.77
+Granite 4.1 8B,alarm,Guided prototype,False,False,0.54
+Gemma 4 12B,audit,Guided prototype,True,True,11.06
+Gemma 4 12B,reuse,Guided prototype,True,True,1.0
+Gemma 4 12B,regression,Guided prototype,True,True,1.2
+Gemma 4 12B,alarm,Guided prototype,True,True,0.81
+Hosted A,audit,Guided prototype,True,True,4.1
+Hosted A,reuse,Guided prototype,True,True,3.74
+Hosted A,regression,Guided prototype,True,True,3.35
+Hosted A,alarm,Guided prototype,True,True,3.14
+Hosted B,audit,Guided prototype,True,True,6.14
+Hosted B,reuse,Guided prototype,True,True,7.34
+Hosted B,regression,Guided prototype,True,True,3.89
+Hosted B,alarm,Guided prototype,True,True,4.24

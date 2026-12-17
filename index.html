@@ -9,16 +9,16 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="home.css?v=ridge1">
-<script defer src="home.js?v=ridge1"></script>
-<script defer src="site.js?v=ridge1"></script>
+<link rel="stylesheet" href="home.css?v=numbers1">
+<script defer src="home.js?v=numbers1"></script>
+<script defer src="site.js?v=numbers1"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <main><div class="top" id="top">
 <header class="wrap">
   <a class="brand" href="#top"><img width="50" height="50" alt="" src="images/icon-192.png">Quickleaf</a>
-  <nav aria-label="Main" id="nav"><a href="#browse">Browse</a><a href="#types">File types</a><a href="#tools">Features</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav>
+  <nav aria-label="Main" id="nav"><a href="#browse">Browse</a><a href="#types">File types</a><a href="#tools">Features</a><a href="#speed">Speed</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav>
   <a class="btn topcta" href="#download">Download</a>
   <button type="button" id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button>
 </header>
@@ -82,18 +82,74 @@
 </div></section>
 <section class="wrap section features" id="tools" aria-labelledby="tool-title">
   <div class="copy"><div class="tag">Everyday tools</div><h2 id="tool-title">Stay in the <br>file browser.</h2>
-  <div class="bench" id="speed">
-    <h3>4,000 photos and videos</h3>
-    <p>Median time to the first filename in six trials on one Windows 11 PC.</p>
-    <div><span>Quickleaf</span><strong>30.1 ms</strong></div><div class="meter"></div>
-    <div><span>Windows File Explorer</span><strong>537.1 ms</strong></div><div class="meter second"></div>
-    <details><summary>How this was timed</summary><p>Windows UI Automation checked for the first filename after opening a folder with 3,200 copies of a photo and 800 copies of a video. The folder was selected for one second first, which allowed Quickleaf to preload a preview. The apps used different open commands.</p><p>This test used Quickleaf build afc6901. It excludes app startup, screen painting and full thumbnail loading. <a href="media.csv">See the six trials (CSV)</a></p></details>
-  </div></div>
+  <div class="measure">
+    <div class="tag">Inside Quickleaf &nbsp; / &nbsp; Windows</div>
+    <dl>
+      <div><dt>to validate the first folder page after hover preloading</dt><dd>0.26 ms</dd></div>
+      <div><dt>to prepare 40 thumbnails in Fast mode</dt><dd>73.3 ms</dd></div>
+      <div><dt>to seek to a new frame in a 1080p clip</dt><dd>66.4 ms</dd></div>
+    </dl>
+    <details><summary>What these medians measure</summary>
+      <p>We timed internal work on Windows with generated local files. These tests exclude screen painting. System load and OS caches varied.</p>
+      <p><b>Folders.</b> In five trials on the 0.1.7 source, validating the first page of up to 256 entries in a folder of 4,096 empty files took 1.12 ms from a normal click and 0.26 ms from a click after hover preloading finished. The latter excludes the preload itself.</p>
+      <p><b>Gallery.</b> Four rounds with fresh Quickleaf thumbnail caches on the same build. We timed texture creation for 32 copies of a JPEG and eight copies of a video. Fast mode took 73.3 ms, Auto took 110.4 ms and Eco took 358.1 ms. <a href="gallery-017.csv">Gallery trials (CSV)</a></p>
+      <p><b>Video.</b> Build 58939f8 made 15 seeks per clip. We waited for playback to restart with a fresh frame and the clock within 100 ms of the target. The two-second 1080p clip took 66.4 ms. A 28-second 4K clip with keyframes ten seconds apart took 433.3 ms. <a href="seeks.csv">Seek trials (CSV)</a></p>
+    </details>
+  </div>
+</div>
   <div class="featurelist">
     <article><i data-icon="search"></i><div><h3>Search by what you remember</h3><p>Try <code>videos 1080p &gt;5min</code> in a folder. Quickleaf checks the resolution and length of clips it can read, even in subfolders.</p></div></article>
     <article><i data-icon="photo"></i><div><h3>Flip through a whole shoot</h3><p>Press <kbd>Space</kbd> to preview a file and use the arrow keys to keep going. Select several files and press <kbd>Enter</kbd> to open them together.</p></div></article>
     <article><i data-icon="split"></i><div><h3>Work in two folders at once</h3><p>Drag files between panes and confirm the destination. Batch rename a selection with <kbd>F2</kbd> and check every new name before applying it.</p></div></article>
     <article><i data-icon="box"></i><div><h3>Look inside a ZIP</h3><p>Find a folder, read a text file, or preview a supported image without unpacking the archive.</p></div></article>
+  </div>
+</section>
+<section class="wrap performance" id="speed" aria-labelledby="speed-title">
+  <div class="race">
+    <div class="result">
+      <div class="tag">Quickleaf vs. Windows File Explorer</div>
+      <h2 id="speed-title"><span id="saving">94.4%</span> less time to the first filename</h2>
+      <p id="case-note">In a folder of 3,200 photos and 800 videos, Quickleaf cut the median wait by just over half a second.</p>
+    </div>
+    <div class="comparison">
+      <div class="cases" role="group" aria-label="Compare folder contents">
+        <button type="button" aria-pressed="true" data-test="large">4,000 media files</button>
+        <button type="button" aria-pressed="false" data-test="small">40 media files</button>
+        <button type="button" aria-pressed="false" data-test="text">4,096 text files</button>
+      </div>
+      <div id="timings" aria-live="polite" aria-atomic="true">
+        <div class="time">Quickleaf <strong id="ql-ms">30.1 ms</strong></div>
+        <div class="track-time"><div id="ql-bar"></div></div>
+        <div class="time">Windows File Explorer <strong id="win-ms">537.1 ms</strong></div>
+        <div class="track-time explorer"></div>
+      </div>
+      <p>Median of six paired trials on one Windows 11 PC. Shorter bars mean less waiting.</p>
+    </div>
+  </div>
+  <details><summary>How we compared the two apps</summary>
+    <p>Each app opened the same folder. The order alternated across six pairs per folder. We timed the open command until Windows UI Automation reported the first filename onscreen. Each folder was selected for one second before opening, which allowed Quickleaf to preload a preview. The apps used different navigation commands.</p>
+    <p>These trials used Quickleaf build afc6901, copies of one JPEG and one MP4, and empty text files. The timer excludes startup, screen painting, loading every filename and generating all thumbnails. The percentages compare unrounded medians. Other computers and folders can give different results.</p>
+    <p><a href="media.csv">4,000 media files (CSV)</a> &nbsp; &middot; &nbsp; <a href="navigation.csv">Small media and text folders (CSV)</a></p>
+  </details>
+</section>
+<section class="wrap performance agent-test" id="workflows" aria-labelledby="workflow-title">
+  <div class="race">
+    <div class="result">
+      <div class="tag">Agent workflows &nbsp; / &nbsp; Prototype test</div>
+      <h2 id="workflow-title"><span>16 of 20</span> jobs solved with guided workflows</h2>
+      <p>That&rsquo;s <b>3.2&times; as many complete answers</b> as the same agents got writing Python. Five models checked invoices, traced copied passages, compared screenshots and measured an audio change.</p>
+      <a class="textlink" href="agents.html#results">See the results by task &rarr;</a>
+    </div>
+    <div class="comparison">
+      <div class="tag">Fully correct answers</div>
+      <div class="time">Agent writing Python <strong>5 / 20</strong></div>
+      <div class="track-time"><div style="width:25%"></div></div>
+      <div class="time">Agent using Quickleaf tools <strong>7 / 20</strong></div>
+      <div class="track-time"><div style="width:35%"></div></div>
+      <div class="time">Agent using guided workflows <strong>16 / 20</strong></div>
+      <div class="track-time"><div style="width:80%"></div></div>
+      <p>Each model tried each synthetic task once per approach. The guided client ran calculations after the agent chose the workflow and files. This prototype is separate from the public beta.</p>
+    </div>
   </div>
 </section>
 <section class="wrap stories">

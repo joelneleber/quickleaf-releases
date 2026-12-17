@@ -14,7 +14,7 @@
 
 
 <link rel="stylesheet" href="tour.css?v=world2">
-<link rel="stylesheet" href="reviews.css?v=review1">
+<link rel="stylesheet" href="reviews.css?v=results1">
 </head>
 <body>
 <header><div class="wide">
@@ -33,6 +33,30 @@
 <section><h2>Check the rows.</h2><div><p>Use <b>objects.reconcile</b> with the invoice column as the key. Compare the amounts on matched records. There are three additions, two removals and four changed invoices. The largest increase is $425.</p><p>Open the two exports together. Check INV3677 on rows 1106 and 6835, counting the header as row one.</p></div></section>
 <section><h2>Read the clause.</h2><div><p>Search terms.docx for INV3677 with <b>objects.search</b>. The text reads “INV3677 adjustment cap 127 USD under clause Q3798.”</p><p>The increase exceeds the cap by <b>$298</b>. Flag that amount for review. These figures were reproduced with the Windows x64 release. An agent’s interpretation can vary.</p></div></section>
 <section><h2>Finish the session.</h2><div><p>Remove the configuration and stop the server to revoke access. A saved configuration can grant access again when the server restarts.</p><p><a href="examples.html#tour">Inspect the example results</a> or <a href="media.html">compare a delivery by hand</a>.</p></div></section>
+<div class="trial" id="results">
+<small>Agent comparison &nbsp; / &nbsp; Synthetic files</small>
+<h2>What could the agents finish?</h2>
+<p>Each cell counts how many of the same five models returned every requested value correctly. The invoice task required the largest increase, both row numbers, the clause, the excess and the counts of added, removed and changed invoices.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">Python</th><th scope="col">Quickleaf tools</th><th scope="col">Guided prototype</th></tr></thead>
+<tbody>
+<tr><th scope="row">Check invoices against a contract</th><td>0/5</td><td>0/5</td><td>4/5</td></tr>
+<tr><th scope="row">Trace two reused Word passages</th><td>1/5</td><td>4/5</td><td>4/5</td></tr>
+<tr><th scope="row">Verify a screenshot fix</th><td>3/5</td><td>2/5</td><td>4/5</td></tr>
+<tr><th scope="row">Measure a tone shift</th><td>1/5</td><td>1/5</td><td>4/5</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Complete answers</th><td>5/20</td><td>7/20</td><td>16/20</td></tr></tfoot>
+</table>
+<p>The prototype gave agents four named workflows. An agent had to pick the right one and assign the correct files to each role. The client then ran Quickleaf tools and calculated the answer. Four models solved all four tasks this way. One missed every task.</p>
+<p><b>Availability.</b> The public 0.1.7 beta includes individual MCP tools. The guided workflow client is experimental.</p>
+<details><summary>Test design, timing and limits</summary>
+<p>We ran Qwen 3 4B, Granite 4.1 8B and Gemma 4 12B locally, plus two hosted models labeled A and B in the trial data. Each tried four tasks once per approach. All used the same generated files and questions. The Python agents wrote code with scientific, document and imaging libraries available and could retry once on execution errors. The prompts and execution budgets differed by approach. Tool-using agents had up to three rounds of calls to gather evidence and compute an answer.</p>
+<p>The tests used two shuffled exports and a Word agreement, two 1,800-paragraph drafts, three 960 × 640 test images and two 15.36-second recordings. The screenshot test used different images from the dashboard tutorial. The workflow client assumed a specific clause pattern, a fix that only restored pixels, and three ordered tones. An earlier workflow variant using ordered inputs scored 15/20.</p>
+<p>We accepted equivalent numeric values and one extra array wrapper. With strict output shape, the scores were 4/20 for Python, 6/20 for individual tools and 16/20 for the guided prototype.</p>
+<p>Median time per attempt was 38.7 seconds with Python, 8.8 seconds with individual tools and 3.2 seconds with guided workflows. This includes failed attempts, model inference, network delays and starting a Python container or MCP process. Invalid workflow selections could fail early. These small trials cannot predict speed or accuracy on other files.</p>
+<a href="workflow-trials.csv">Download all 80 attempts across four approaches (CSV)</a>
+</details>
+</div>
 </main>
 <footer class="wide"><a class="brand" href="./"><img src="images/quickleaf-64.png" width="31" height="31" alt="">Quickleaf</a>
 <div><small>Product</small><a href="examples.html#tour">Examples</a><a href="./#speed">Benchmarks</a><a href="examples.html#agents">Agents</a></div>

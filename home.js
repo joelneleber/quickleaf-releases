@@ -1233,3 +1233,21 @@ hits.onkeydown=e=>{
 $('#clear-types').onclick=()=>{q.value='';cat.value='';findTypes();q.focus()};
 q.oninput=cat.onchange=findTypes;
 findTypes();
+
+const trials = {
+  large: [30.065, 537.055, 'In a folder of 3,200 photos and 800 videos, Quickleaf cut the median wait by just over half a second.'],
+  small: [22.945, 475.515, 'In a folder of 32 photos and eight videos, the first filename was available in under 23 milliseconds.'],
+  text: [31.375, 205.775, 'In a folder of 4,096 empty text files, Quickleaf cut the median wait by 174 milliseconds.']
+};
+const tenth = value => value.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+for(const button of all('.cases button')){
+  button.onclick=()=>{
+    for(const choice of all('.cases button')) choice.setAttribute('aria-pressed', String(choice===button));
+    const [quickleaf,explorer,note]=trials[button.dataset.test];
+    $('#saving').textContent=tenth(100*(1-quickleaf/explorer))+'%';
+    $('#case-note').textContent=note;
+    $('#ql-ms').textContent=tenth(quickleaf)+' ms';
+    $('#win-ms').textContent=tenth(explorer)+' ms';
+    $('#ql-bar').style.width=100*quickleaf/explorer+'%';
+  };
+}
