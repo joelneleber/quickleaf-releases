@@ -3,66 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quickleaf — Browse your world. See what’s inside.</title>
-<meta name="description" content="Browse your world. See what’s inside. Find files across folders, view videos, photos and notes together, and connect a local MCP agent. A desktop file browser for Windows, macOS and Linux.">
-<link rel="icon" href="images/quickleaf.svg">
-<link rel="stylesheet" href="style.css?v=beta017">
-<script defer src="site.js?v=beta017a"></script>
+<title>Quickleaf — Compare files side by side.</title>
+<meta name="description" content="Compare files side by side. Check invoices against contracts, compare screenshots and inspect audio with a connected AI agent. A desktop file browser for Windows, macOS and Linux.">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css?v=desk1">
+<script defer src="site.js?v=desk1"></script>
+<script defer src="tour.js?v=desk1"></script>
+<link rel="stylesheet" href="tour.css?v=desk1">
 </head>
 <body>
 <header><div class="wide">
-<a class="brand" href="./"><img src="images/quickleaf.svg" width="33" height="33" alt="">Quickleaf</a>
-<nav aria-label="Main"><a href="#tour">Tour</a><a href="#speed">Speed</a><a href="#agents">MCP</a><a href="#faq">FAQ</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></nav>
+<a class="brand" href="./"><img src="images/quickleaf-64.png" width="33" height="33" alt="">Quickleaf</a>
+<nav aria-label="Main"><a href="#tour">Examples</a><a href="#browser">Viewer</a><a href="#agents">AI agents</a><a href="#faq">FAQ</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></nav>
 <a class="pill" href="#download">Downloads ↓</a>
 </div></header>
 <main>
-<div class="notice"><a href="#speed">✧ &nbsp; 4,000 media files. First filename in 30.1 ms. &nbsp; <u>See the test ↗</u></a></div>
+<div class="notice"><a href="#tour">✧ &nbsp; Can you spot a $298 overcharge in 16,001 records? &nbsp; <u>Try it ↓</u></a></div>
 <section id="hero">
 <div class="intro">
-<h1>Browse your world.<br><em>See what’s inside.</em></h1>
-<div class="actions"><div><a class="pill primary" href="#tour">Watch the demo ↓</a><a class="platforms" href="#download">Windows · macOS · Linux</a></div>
-<p>Search across folders. Play a film, check photos and edit notes side by side in Quickleaf.</p></div>
+<h1>Open files together.<br><em>Catch what changed.</em></h1>
+<div class="actions"><div><a class="pill primary" href="#download">Get the free beta</a><a class="platforms" href="#download">Windows · macOS · Linux</a></div>
+<p>A desktop file browser for comparing documents, data and media. Ask your AI agent to find the difference and show you the evidence.</p></div>
 </div>
 </section>
 <section id="tour" class="block">
-<small>Product tour</small>
-<h2>One window. A whole project.</h2>
+<small>Multi-view &nbsp; / &nbsp; Interactive examples</small>
+<h2>Would you approve it?</h2>
+<p class="lead">A bill went up. A chart lost a detail. An alarm sounds late. Pick a job and check the files side by side.</p>
+<div id="jobs" role="group" aria-label="Choose an example">
+<button>Check invoices</button><button>Review a fix</button><button>Compare audio</button>
+</div>
+<div class="desk">
+<div class="rail"><strong><img src="images/quickleaf-64.png" width="24" height="24" alt=""> Quickleaf</strong><span>Multi-view demo</span></div>
+<div id="choices" role="group" aria-label="Inspect a match"></div>
+<div id="panes" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div class="try"><div><small>Ask your agent</small><p id="ask"></p></div>
+<div><a class="pill" href="examples/quickleaf-examples.zip" download>Get the sample files ↓</a><a href="#agents">Connect an agent →</a></div></div>
+<p class="fine">This interactive reconstruction uses sample files and recorded Quickleaf MCP results. The agent interprets the evidence. Try the prompts with version 0.1.7 or later.</p>
+</section>
+<section class="band"><div class="block" id="browser">
+<small>Inside the desktop app</small>
+<h2>Keep the whole job in view.</h2>
+<p class="lead">Select files and press <kbd>Enter</kbd> to open them together. Keep the approved design, both revisions and your review notes in the same window. No agent required.</p>
 <div class="switch" role="group" aria-label="Explore Quickleaf">
-<button aria-pressed="true" aria-controls="together">View together</button>
+<button aria-pressed="true" aria-controls="dashboard">Review a dashboard</button>
+<button aria-pressed="false" aria-controls="together">Check footage</button>
 <button aria-pressed="false" aria-controls="folders">Dissolve folders</button>
 <button aria-pressed="false" aria-controls="access">Connect an agent</button>
 </div>
 <div class="demo" aria-live="polite">
-<figure id="together"><figcaption>Select files and press <kbd>Enter</kbd> to compare them side by side.</figcaption>
+<figure id="dashboard"><figcaption>Open the four files in the sample Dashboard folder to recreate this view in Quickleaf.</figcaption>
+<a href="images/dashboard.png"><img src="images/dashboard.png" alt="The Quickleaf desktop viewer with three reservoir charts and a Markdown review listing the missing marker and corrected volume unit"></a></figure>
+<figure id="together" hidden><figcaption>Follow the footage, reference photo and notes in one window.</figcaption>
 <a href="images/mixed.webp"><img src="images/mixed.webp" alt="A lighthouse film, an aurora photo, field notes and a video of a 3D cabin playing together"></a></figure>
-<figure id="folders" hidden><figcaption>See files from nested folders in one list. Everything stays in place.</figcaption>
+<figure id="folders" hidden><figcaption>Pull every take from nested shoot folders into one list. Each file stays in its original folder.</figcaption>
 <a href="images/dissolve.png"><img src="images/dissolve.png" alt="Files from five folders shown together with their original locations"></a></figure>
 <figure id="access" hidden><figcaption>Choose which files your agent can read. Every session starts read-only.</figcaption>
 <a href="images/agents.png"><img src="images/agents.png" alt="Quickleaf agent settings with a photo and a text file selected"></a></figure>
 </div>
-</section>
-<section class="band" id="speed"><div class="block">
-<small>Quickleaf vs. Windows File Explorer</small>
-<h2>How fast is the first file?</h2>
-<p>Time to the first filename in a folder of 3,200 photos and 800 videos.</p>
-<div class="chart">
-<div>Quickleaf <strong>30.1 ms</strong></div><div class="bar fast"></div>
-<div>Windows File Explorer <strong>537.1 ms</strong></div><div class="bar"></div>
-<details><summary>How we measured</summary><p>Median of six paired trials on one Windows 11 PC. Each app started in the parent folder with the test folder selected for one second. Quickleaf can load a preview during that time.</p><p>We timed each app’s open command to the first filename in Windows UI Automation. The apps used different commands. This excludes startup, screen painting and loading all thumbnails. We used copies of one JPEG and one MP4.</p><a href="media.csv">View the trial data (CSV) ↗</a></details>
-</div></div></section>
+</div></section>
 <section id="agents" class="block split"><div>
 <small id="mcp-version">Quickleaf MCP &middot; Preview of 0.1.7</small>
-<h2>Give your agent<br>a map of each file.</h2>
-<p>Quickleaf turns files into a compact index of passages, cells, timestamps and byte ranges. Your agent can follow a location to the evidence, even when the whole file won&rsquo;t fit in the conversation.</p>
+<h2>Ask for the row, page or frame that proves it.</h2>
+<p>Quickleaf gives your agent a map of each file through the Model Context Protocol (MCP). It can request just the cells, passages, frames or bytes it needs, even when the full file won&rsquo;t fit in the conversation.</p>
 <div class="examples">
-<h3>Try a question</h3>
+<h3>What can it check?</h3>
 <details open name="example"><summary>Where did this passage go?</summary>
 <p>Compare a Word draft with a PDF. <b>objects.trace</b> finds shared passages after line wrapping or reordering and points to both locations.</p></details>
 <details name="example"><summary>Which orders changed?</summary>
 <p>Give <b>objects.reconcile</b> two sheets and a unique order ID column. Get added and removed orders, changed fields and numeric differences even after sorting.</p></details>
 <details name="example"><summary>What changed in this frame?</summary>
 <p>Pick two video timestamps. <b>objects.visualdiff</b> returns a PNG highlighting changed pixels. Use <b>objects.focus</b> to inspect a region up close.</p></details>
-<details name="example"><summary>What does this sensor record say?</summary>
+<details name="example"><summary>Which cue came in late?</summary><p>Use <b>objects.analyze</b> on each recording to get tone regions. Compare the start times and peak frequencies to separate a delay from a pitch change.</p></details>
+<details name="example"><summary>Did a sensor reading go negative?</summary>
 <p>Decode two bytes at offset 4 as a signed little-endian integer. For example, <b>FF F8</b> gives <b>&minus;1793</b>. Repeat across records with a stride.</p>
 <code>objects.decode<br>{"handle":"h1","fields":[{"name":"reading","offset":4,"type":"i16le"}]}</code></details>
 </div>
@@ -72,30 +90,39 @@
 <h3>Connect your agent</h3>
 <ol><li>Open <b>Settings &rarr; AI assistants</b>.</li><li>Choose <b>Selected files</b> or <b>All local files</b>.</li><li>Copy the configuration into your MCP client and restart its Quickleaf server.</li></ol>
 <div class="copy-review">
-<h3>Watch edits in Quickleaf</h3>
+<h3>Watch edits in the file browser</h3>
 <p>Choose <b>Request edited copies...</b> during setup, pick an output folder and leave browser previews on.</p>
-<p>Only you can turn on <b>Allow edited copies for this session</b> in the session window. Your agent can then preview edits in the built-in file browser and save new copies. Originals stay untouched.</p>
+<p>Click <b>Allow edited copies for this session</b> in the session window yourself. MCP cannot enable this setting. Your agent can then preview edits in the built-in file browser and save new copies. Originals stay untouched.</p>
 <p>Try changing one Word paragraph, updating CSV rows by key, cropping a photo or replacing text inside a ZIP member.</p>
 </div>
 <details><summary>Use a local model for captions or speech</summary>
 <p>The <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/local-evidence.py">optional Python example</a> reads one file through MCP. It sends a preview to local Gemma for descriptions and visible text, or decoded audio to local Whisper for an English transcript. <a href="https://github.com/joelneleber/quickleaf-releases#local-model-example">See setup and limits</a>.</p></details>
-<details><summary>Codex terminal command</summary>
-<p>With Quickleaf on your PATH, this grants read access to all files your account can read, including sensitive files and mounted drives.</p>
-<code id="mcp-command">codex mcp add quickleaf -- quickleaf --mcp --all-files --portable-tools</code>
+<details><summary>Codex setup for the invoice example</summary>
+<p>Extract the sample pack. Replace the three example paths with the full paths on your computer. With Quickleaf on your PATH, this command grants read access to those three files.</p>
+<code id="mcp-command">codex mcp add quickleaf -- quickleaf --mcp --portable-tools --grant "C:\Samples\Invoices\old.csv" --grant "C:\Samples\Invoices\new.csv" --grant "C:\Samples\Invoices\terms.docx"</code>
 <button id="copy">Copy command</button></details>
 </div>
 </section>
+<section class="band" id="speed"><div class="block">
+<small>Quickleaf vs. Windows File Explorer</small>
+<h2>Open a shoot with 4,000 files.</h2>
+<p>We timed how long it took the first filename to appear in a folder of 3,200 photos and 800 videos.</p>
+<div class="chart">
+<div>Quickleaf <strong>30.1 ms</strong></div><div class="bar fast"></div>
+<div>Windows File Explorer <strong>537.1 ms</strong></div><div class="bar"></div>
+<details><summary>How we measured</summary><p>Median of six paired trials on one Windows 11 PC. Each app started in the parent folder with the test folder selected for one second. Quickleaf can load a preview during that time.</p><p>We timed each app’s open command to the first filename in Windows UI Automation. The apps used different commands. This excludes startup, screen painting and loading all thumbnails. We used copies of one JPEG and one MP4.</p><a href="media.csv">View the trial data (CSV) ↗</a></details>
+</div></div></section>
 <section class="block" id="faq">
 <small>FAQ</small><h2>Before you install</h2>
 <div class="questions">
-<details><summary>Can I use Quickleaf as my everyday file browser?</summary><p>Yes. Browse folders, move files between panes and open different file types together. You can keep your current file manager installed.</p></details>
+<details><summary>Do I need an AI subscription?</summary><p>No. Browse, search and open files side by side on your desktop. For agent workflows, bring an MCP client and a model of your choice. Your provider may charge for model use.</p></details>
 <details><summary>Does Dissolve folders move my files?</summary><p>No. It combines files from nested folders into one view and shows each file’s original location.</p></details>
 <details><summary>What can my AI agent access?</summary><p>Connecting an agent is optional. Selected files grants the listed paths for the life of the server. Saved configurations grant them again on restart. Editing permission resets each time. All local files lets a trusted client browse folders and read files, including private files and mounted storage, until the server stops. The MCP tools cannot turn on editing. Clients may send data to remote models. Remove the configuration and stop the server to revoke access.</p></details>
 <details><summary>Which formats can I open?</summary><p>Quickleaf includes viewers for images, audio, video, PDFs, spreadsheets, office documents, EPUB, code, text and ZIP archives. All downloads include audio and video playback and PDF viewing.</p></details>
 <details><summary>How do updates work?</summary><p>Quickleaf checks this website for new betas at launch. You can disable notifications in Settings &gt; Welcome. Download and install each update manually. See the <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">installation guide</a>.</p></details>
 </div></section>
 <section class="band" id="download"><div class="block">
-<small>Free public beta</small><h2>Get Quickleaf</h2>
+<small>Free public beta</small><h2>Try it on your own files.</h2>
 <p id="status" role="status">See GitHub Releases below for the latest beta.</p>
 <p>Windows builds are unsigned. Mac builds are ad hoc signed and unnotarized. Your system may block them. Keep your security settings enabled.</p>
 <p>Audio, video and PDF support comes with every download. On Windows, extract the whole ZIP.</p>
@@ -117,8 +144,8 @@
 <a href="https://github.com/joelneleber/quickleaf-releases/releases">GitHub Releases ↗</a> &nbsp; · &nbsp; <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">Installation guide ↗</a>
 </div></section>
 </main>
-<footer class="wide"><a class="brand" href="./"><img src="images/quickleaf.svg" width="31" height="31" alt="">Quickleaf</a>
-<div><small>Product</small><a href="#tour">Tour</a><a href="#speed">Benchmarks</a><a href="#agents">Agents</a></div>
+<footer class="wide"><a class="brand" href="./"><img src="images/quickleaf-64.png" width="31" height="31" alt="">Quickleaf</a>
+<div><small>Product</small><a href="#tour">Examples</a><a href="#speed">Benchmarks</a><a href="#agents">Agents</a></div>
 <div><small>Resources</small><a href="#download">Downloads</a><a href="#faq">FAQ</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></div>
 <div><small>Creator</small><a href="https://joelneleber.com/">joelneleber.com ↗</a></div></footer>
 </body></html>
