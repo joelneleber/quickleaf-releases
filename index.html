@@ -9,9 +9,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="home.css?v=numbers1">
-<script defer src="home.js?v=numbers1"></script>
-<script defer src="site.js?v=numbers1"></script>
+<link rel="stylesheet" href="home.css?v=trace1">
+<script defer src="home.js?v=trace1"></script>
+<script defer src="site.js?v=trace1"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -84,12 +84,8 @@
   <div class="copy"><div class="tag">Everyday tools</div><h2 id="tool-title">Stay in the <br>file browser.</h2>
   <div class="measure">
     <div class="tag">Inside Quickleaf &nbsp; / &nbsp; Windows</div>
-    <dl>
-      <div><dt>to validate the first folder page after hover preloading</dt><dd>0.26 ms</dd></div>
-      <div><dt>to prepare 40 thumbnails in Fast mode</dt><dd>73.3 ms</dd></div>
-      <div><dt>to seek to a new frame in a 1080p clip</dt><dd>66.4 ms</dd></div>
-    </dl>
-    <details><summary>What these medians measure</summary>
+    <p>Hover over a folder to prepare the first page. Switch to Fast mode to load a grid of photos and video thumbnails in parallel.</p>
+    <details><summary>Folder, thumbnail and video timings</summary>
       <p>We timed internal work on Windows with generated local files. These tests exclude screen painting. System load and OS caches varied.</p>
       <p><b>Folders.</b> In five trials on the 0.1.7 source, validating the first page of up to 256 entries in a folder of 4,096 empty files took 1.12 ms from a normal click and 0.26 ms from a click after hover preloading finished. The latter excludes the preload itself.</p>
       <p><b>Gallery.</b> Four rounds with fresh Quickleaf thumbnail caches on the same build. We timed texture creation for 32 copies of a JPEG and eight copies of a video. Fast mode took 73.3 ms, Auto took 110.4 ms and Eco took 358.1 ms. <a href="gallery-017.csv">Gallery trials (CSV)</a></p>
@@ -104,7 +100,55 @@
     <article><i data-icon="box"></i><div><h3>Look inside a ZIP</h3><p>Find a folder, read a text file, or preview a supported image without unpacking the archive.</p></div></article>
   </div>
 </section>
-<section class="wrap performance" id="speed" aria-labelledby="speed-title">
+<section class="wrap performance trace" id="speed" aria-labelledby="trace-title">
+  <div class="race">
+    <div class="result">
+      <div class="tag">Word comparison &nbsp; / &nbsp; Quickleaf MCP</div>
+      <h2 id="trace-title">From seconds to milliseconds.</h2>
+      <p>Two drafts. 3,600 paragraphs. Find the two longest passages that moved, even after the punctuation, capitalization and paragraph breaks changed.</p>
+      <p>Quickleaf and the agent-written Python script agreed on every run. Quickleaf used <b>98.7% less time</b> for the file comparison.</p>
+    </div>
+    <div class="proof">
+      <div class="tag">Verified in both documents</div>
+      <table>
+        <thead><tr><th>Passage</th><th>Original</th><th>Revision</th></tr></thead>
+        <tbody>
+          <tr><th>121 words</th><td>¶ 1,531</td><td>¶ 75</td></tr>
+          <tr><th>89 words</th><td>¶ 278</td><td>¶ 1,421</td></tr>
+        </tbody>
+      </table>
+      <p>Each result identifies the starting paragraph in both drafts. Both methods got all six runs right.</p>
+      <a class="textlink" href="examples/word-trace.zip" download>Try it with the two Word files ↓</a>
+    </div>
+  </div>
+  <details><summary>See the times and reproduce the comparison</summary>
+    <p><b>Median elapsed time</b> &nbsp; 10.44 seconds for the agent-written script and 139 milliseconds for Quickleaf. The first Quickleaf run took 575 ms. All six pairs count.</p>
+    <p>We replayed the only Python solution that got this task right in the five-model test. It uses python-docx and compares each word in one document with every word in the other. Faster Python algorithms exist. This result applies to this script and these synthetic files.</p>
+    <p>Both methods started a fresh Python process on the same Windows PC. We alternated which ran first. Quickleaf also started a fresh 0.1.7 x64 MCP server, opened both documents and ran <code>objects.trace</code>. The clock included reading, computation, returning the answer and shutdown. Neither run included model inference or writing code.</p>
+    <p><a href="trace-results.csv">All 12 timings (CSV)</a> &nbsp; · &nbsp; <a href="examples/word-trace.zip">Test files, scripts and instructions (ZIP)</a></p>
+  </details>
+</section>
+<section class="wrap performance agent-test" id="workflows" aria-labelledby="workflow-title">
+  <div class="race">
+    <div class="result">
+      <div class="tag">Agent workflows &nbsp; / &nbsp; Prototype test</div>
+      <h2 id="workflow-title"><span>3.2&times;</span> as many complete answers</h2>
+      <p>With guided workflows, agents solved 16 jobs. Writing Python from scratch, the same agents solved 5. Five models checked invoices, traced copied passages, compared screenshots and measured an audio change.</p>
+      <a class="textlink" href="agents.html#results">See the results by task &rarr;</a>
+    </div>
+    <div class="comparison">
+      <div class="tag">Fully correct answers</div>
+      <div class="time">Agent writing Python <strong>5 / 20</strong></div>
+      <div class="track-time"><div style="width:25%"></div></div>
+      <div class="time">Agent using Quickleaf tools <strong>7 / 20</strong></div>
+      <div class="track-time"><div style="width:35%"></div></div>
+      <div class="time">Agent using guided workflows <strong>16 / 20</strong></div>
+      <div class="track-time"><div style="width:80%"></div></div>
+      <p>Each model tried each synthetic task once per approach. The guided client ran calculations after the agent chose the workflow and files. This prototype is separate from the public beta.</p>
+    </div>
+  </div>
+</section>
+<details class="wrap performance archive" id="folder-speed" ><summary>Compare folder navigation with Windows File Explorer</summary>
   <div class="race">
     <div class="result">
       <div class="tag">Quickleaf vs. Windows File Explorer</div>
@@ -131,27 +175,7 @@
     <p>These trials used Quickleaf build afc6901, copies of one JPEG and one MP4, and empty text files. The timer excludes startup, screen painting, loading every filename and generating all thumbnails. The percentages compare unrounded medians. Other computers and folders can give different results.</p>
     <p><a href="media.csv">4,000 media files (CSV)</a> &nbsp; &middot; &nbsp; <a href="navigation.csv">Small media and text folders (CSV)</a></p>
   </details>
-</section>
-<section class="wrap performance agent-test" id="workflows" aria-labelledby="workflow-title">
-  <div class="race">
-    <div class="result">
-      <div class="tag">Agent workflows &nbsp; / &nbsp; Prototype test</div>
-      <h2 id="workflow-title"><span>16 of 20</span> jobs solved with guided workflows</h2>
-      <p>That&rsquo;s <b>3.2&times; as many complete answers</b> as the same agents got writing Python. Five models checked invoices, traced copied passages, compared screenshots and measured an audio change.</p>
-      <a class="textlink" href="agents.html#results">See the results by task &rarr;</a>
-    </div>
-    <div class="comparison">
-      <div class="tag">Fully correct answers</div>
-      <div class="time">Agent writing Python <strong>5 / 20</strong></div>
-      <div class="track-time"><div style="width:25%"></div></div>
-      <div class="time">Agent using Quickleaf tools <strong>7 / 20</strong></div>
-      <div class="track-time"><div style="width:35%"></div></div>
-      <div class="time">Agent using guided workflows <strong>16 / 20</strong></div>
-      <div class="track-time"><div style="width:80%"></div></div>
-      <p>Each model tried each synthetic task once per approach. The guided client ran calculations after the agent chose the workflow and files. This prototype is separate from the public beta.</p>
-    </div>
-  </div>
-</section>
+</details>
 <section class="wrap stories">
 <a href="media.html"><b>Review a delivery</b>Watch a 33-second desktop walkthrough &rarr;</a>
 <a href="examples.html#tour"><b>Try three comparisons</b>Explore a chart, an invoice and an audio cue &rarr;</a>

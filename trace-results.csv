@@ -1,0 +1,13 @@
+pair,order,method,elapsed_ms,correct
+1,1,Quickleaf,575.11,True
+1,2,Python,11528.62,True
+2,1,Python,11661.12,True
+2,2,Quickleaf,138.97,True
+3,1,Quickleaf,139.72,True
+3,2,Python,10445.09,True
+4,1,Python,10438.14,True
+4,2,Quickleaf,123.69,True
+5,1,Quickleaf,139.49,True
+5,2,Python,10122.73,True
+6,1,Python,10069.78,True
+6,2,Quickleaf,130.09,True
