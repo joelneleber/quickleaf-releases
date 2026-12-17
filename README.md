@@ -1,6 +1,6 @@
 # Quickleaf
 
-**Open files together. Catch what changed.**
+**Open your world. See what changed.**
 
 [Visit Quickleaf](https://quickleaf.joelneleber.com/) · [Releases](https://github.com/joelneleber/quickleaf-releases/releases) · [Installation guide](INSTALL.md)
 
@@ -17,6 +17,8 @@ Quickleaf is a desktop file browser for Windows, macOS and Linux. Select files a
 Use **Settings > AI assistants > Selected files** to share just the example inputs with your agent. Every session starts read-only. Only a click in Quickleaf can enable edited copies for that session. Check your client's data settings before sharing private files.
 
 This repository hosts the website and public downloads. The free public beta supports Windows x64 and ARM64, Apple Silicon and Intel Macs running macOS 13 or later. Beta 0.1.2 adds Linux x64 and ARM64 as AppImage and DEB packages. All downloads include audio, video and PDF support.
+
+Start with START-HERE.txt in the extracted samples. [Give feedback](https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md) using a public report without private data.
 
 ## Local model example
 

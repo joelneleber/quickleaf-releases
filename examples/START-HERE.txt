@@ -1,0 +1,45 @@
+QUICKLEAF  /  A FIRST REVIEW
+Tested with Quickleaf 0.1.7 beta on Windows x64. Extract the ZIP first.
+Start with Dashboard. No account, model or edit permission is needed.
+
+1. DID THE FIX WORK?
+Open Dashboard in Quickleaf. Select approved.png, release.png, hotfix.png
+and review.md together and press Enter. Compare the unit after 84.6 in
+all three charts. Look for the orange dot above FRI. Check review.md.
+The release changed kL to L and lost the marker. The hotfix restores kL
+but still needs the marker. Hold the export.
+
+2. WHICH INVOICE WENT OVER ITS CAP?
+Open old.csv and new.csv from Invoices. The rows and columns moved.
+Find INV3677 in both exports. The amounts are 1,339 and 1,764 USD
+(rows 1106 and 6835 including the header). Look up INV3677 in terms.docx.
+Clause Q3798 allows 127 USD. The 425 USD increase exceeds that by 298 USD.
+
+3. WHICH SIGNAL MOVED?
+Listen to control.wav and trial.wav in Audio, one after the other at low
+volume. Compare the middle tones. The trial tone starts later and higher.
+Measured starts are 5.120 s and 6.016 s. The pitch rises from 750 to
+1,250 Hz. The delay is 896 ms.
+
+OPTIONAL AGENT CHECK
+In Settings > AI assistants, choose Selected files. Grant just the inputs
+for one exercise. Leave edited copies off. Copy the configuration into
+your MCP client and restart its Quickleaf server. Your client may send
+file contents to its model provider. These samples are synthetic.
+
+Dashboard (three PNGs only)
+Compare both revisions with approved.png using objects.visualdiff at
+threshold 12. Which change remains? Expect 385 changed pixels in hotfix.png.
+
+Invoices (both CSVs and the DOCX)
+Match invoice IDs using objects.reconcile. Find the largest increase and
+use objects.search to locate the matching cap. Cite both rows and the clause.
+
+Audio (both WAVs)
+Compare tone regions from objects.analyze. Which cue moved, and by how much?
+Show both timestamps. The example uses 8 kHz mono and 1,024-sample windows.
+
+The web demos replay recorded results. An agent's answers can vary.
+https://quickleaf.joelneleber.com/#tour
+Report a problem without attaching private files or personal details at
+https://github.com/joelneleber/quickleaf-releases/issues/new

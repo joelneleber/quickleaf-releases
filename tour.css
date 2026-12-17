@@ -56,3 +56,45 @@ blockquote,.finding{padding:16px}
 @media(max-width:430px){#jobs button{max-width:33%}.rail{padding:10px}#choices{padding:8px 0}.tabline span{font-size:12px}}
 
 @media(max-width:750px){.switch{display:grid;grid-template-columns:1fr 1fr;border-radius:24px}}
+
+#hero{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:42px 0 54px;gap:26px;min-height:0}
+#hero:after{background-size:100% 100%}
+#hero .intro{width:min(92%,580px);padding:0;text-align:center}
+#hero h1{font-size:clamp(46px,4.4vw,66px)}
+.intro>p:not(.platforms){font-size:19px;line-height:1.45;max-width:510px;margin:17px auto;text-wrap:balance}
+.start{display:flex;justify-content:center;align-items:center;gap:24px;font-weight:600;font-size:15px}
+.workspace{width:min(58%,810px);box-shadow:0 14px 50px #163f3944;border-radius:12px;overflow:hidden}
+.workspace img{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:40px 0;text-align:left}
+.steps>div{border-top:1px solid #9cbdb6;padding:24px 0}
+.steps h3{font-size:25px;margin-bottom:12px}
+.steps small{margin-bottom:12px}
+#tour{border-top:1px solid var(--line)}
+.method{text-align:left;max-width:970px;margin:24px auto}
+.matrix{text-align:left;font-size:16px;margin:32px auto;max-width:1020px}
+.matrix>div{display:grid;grid-template-columns:1fr 2fr 2fr 1.5fr;gap:24px;border-bottom:1px solid #ccdfda;padding:16px}
+.matrix>div:first-child{background:#183937;color:white;border-radius:12px 12px 0 0}
+#faq .questions{margin-top:32px}
+@media(max-width:1050px){#hero:after{background-size:100% auto}.workspace{width:72%}}
+@media(max-width:800px){
+#hero{padding:32px 0 52px;gap:24px}
+#hero h1{font-size:clamp(32px,9vw,50px)}
+.intro>p:not(.platforms){font-size:17px}
+.workspace{width:94%}
+.steps{grid-template-columns:1fr;gap:0;margin:24px 0}
+.steps>div{padding:18px 0}
+.matrix>div{display:block;padding:18px 0}
+.matrix>div:first-child{display:none}
+.matrix span{display:block;margin-top:8px}
+.matrix span:before{display:block;font-weight:600;color:var(--teal);font-size:13px}
+.matrix span:nth-child(2):before{content:"Desktop review"}
+.matrix span:nth-child(3):before{content:"Verified MCP result"}
+.matrix span:nth-child(4):before{content:"Edited copies"}
+.start{gap:12px;font-size:14px}
+.start .primary{padding:14px}
+.platforms{max-width:235px;margin:14px auto 0}
+}
+
+.platforms span{white-space:nowrap}
+@media(min-width:801px){.platforms span:before{content:" / ";padding:0 5px}}
+@media(max-width:800px){.platforms span{display:block}}

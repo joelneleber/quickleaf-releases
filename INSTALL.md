@@ -21,7 +21,7 @@ For the Linux build instructions and AppImage runtime sources, see Quickleaf-Lin
 
 ## Updates
 
-The beta reads a version file from the Quickleaf website at launch. You can turn off beta notifications in **Settings > Welcome**. To update, quit Quickleaf and replace the old folder, app or AppImage with the new download. For a DEB installation, install the new DEB. No automatic software installation occurs.
+Choose **Settings > General > Check for updates** to check once. Enable **Beta update notifications** to check at launch. To update, quit Quickleaf and replace the old folder, app or AppImage with the new download. For a DEB installation, install the new DEB. No automatic software installation occurs.
 
 ## Included libraries
 
@@ -38,3 +38,7 @@ openssl dgst -sha256 -verify update-key.pem -signature SHA256SUMS.sig SHA256SUMS
 ```
 
 Compare the listed hash for your download with the output of **Get-FileHash** on Windows or **shasum -a 256** on Mac. This verifies the files against the Quickleaf key. It does not establish Microsoft or Apple publisher trust.
+
+## Feedback
+
+[Report a beta problem](https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md). Reports are public. Please omit private files, paths and credentials.

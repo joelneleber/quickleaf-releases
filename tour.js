@@ -44,7 +44,7 @@ const cases = [
   },
   {
     choices:['Friday marker','Volume unit'],
-    ask:'Compare the release and the hotfix with the approved dashboard at a pixel threshold of 12. What did the fix restore, and what is still missing?',
+    ask:'What did the dashboard fix restore? Show me where the hotfix still differs from the approved chart.',
     render(i) {
       const issue=i?'unit':'marker';
       return chart('approved','Reference',issue)+chart('release','Before fix',issue)+chart('hotfix','After fix',issue)+
@@ -54,7 +54,7 @@ const cases = [
   },
   {
     choices:['Middle tone','First tone','Last tone'],
-    ask:'Compare the three tones using 1,024-sample windows at 8 kHz. Which signal moved? Give me both timestamps, the delay and the change in pitch.',
+    ask:'Which cue moved, and by how much? Show the timestamps in both recordings.',
     render(i) {
       const n=[1,0,2][i], [start,end,hz]=tones[n];
       const before=(start*.128).toFixed(3),after=n===1?'6.016':before;
@@ -72,6 +72,11 @@ function showCase(index) {
   choose(tabs,index);
   const job=cases[index];
   promptText.textContent=job.ask;
+  document.querySelector('#method').textContent=[
+    'In Invoices, find INV3677 in old.csv and new.csv. Check rows 1106 and 6835 against terms.docx. We matched the invoice column with objects.reconcile and used objects.search for the clause.',
+    'In Dashboard, compare approved.png, release.png and hotfix.png. Check the unit and Friday marker. We ran objects.visualdiff on all three pairs at threshold 12.',
+    'In Audio, play control.wav and trial.wav separately at low volume. Listen for the middle tone. We compared objects.analyze tone regions using mono 8 kHz recordings and 1,024-sample windows.'
+  ][index];
   options.replaceChildren();
   job.choices.forEach((choice,i)=>{
     const button=document.createElement('button');
@@ -86,3 +91,5 @@ function showCase(index) {
 }
 [...tabs.children].forEach((button,i)=>button.onclick=()=>showCase(i));
 showCase(0);
+
+document.querySelector('#check-dashboard').addEventListener('click',()=>showCase(1));
