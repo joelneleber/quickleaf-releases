@@ -142,3 +142,7 @@ body{background:#fff}
 .archive .race{margin-top:1.5rem}
 @media(max-width:820px){.proof{margin-top:1.4rem}.archive{padding:1rem}.trace h2{font-size:clamp(2rem,8.8vw,3.4rem)}}
 @media(max-width:410px){.proof{padding:.75rem}.proof tbody,.proof thead th{font-size:.85rem}.proof th,.proof td{padding:.75rem .1rem}}
+
+#download-stat{margin-top:1.25rem;font-weight:600}
+#download-total{color:#99e6bf;font-size:1.45rem;font-variant-numeric:tabular-nums}
+#download-stat small{display:block;margin-top:.25rem;color:#c1d9d1;font-size:.86rem;font-weight:400}

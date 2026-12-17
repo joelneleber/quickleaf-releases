@@ -9,9 +9,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="home.css?v=trace1">
+<link rel="stylesheet" href="home.css?v=count1">
 <script defer src="home.js?v=trace1"></script>
 <script defer src="site.js?v=trace1"></script>
+<script defer src="downloads.js?v=1"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -184,6 +185,7 @@
 <section class="download" id="download" aria-labelledby="download-title">
   <div class="wrap section">
   <div class="copy"><img src="images/icon-192.png" width="80" height="80" alt=""><h2 id="download-title">Get Quickleaf.</h2><p>Free desktop beta <span id="version"></span>. No account required.</p>
+  <div id="download-stat" hidden><strong id="download-total"></strong> package downloads <small>Across all releases, including automated checks</small></div>
   <div class="install"><a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">Installation guide</a><a href="https://github.com/joelneleber/quickleaf-releases/releases">All releases &amp; checksums</a></div></div>
   <div class="chooser"><div class="platform" role="group" aria-label="Operating system"><button data-os="Windows">Windows</button><button data-os="macOS">macOS</button><button data-os="Linux">Linux</button></div>
   <div id="how"></div><div id="packages"></div><a href="https://github.com/joelneleber/quickleaf-releases/releases" id="official">Official downloads</a></div>
