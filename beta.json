@@ -1,15 +1,15 @@
 {
-  "version": "0.3.4",
+  "version": "0.3.8",
   "files": {
-    "Quickleaf-Linux-arm64.AppImage": "1417b4db27427545ec280e14d0903ec59dde7c33092a8cbca5ee58bb7d4c9b97",
-    "Quickleaf-Linux-arm64.deb": "fd3c59d0e6ec90ba32479c2ab4df980378b070640e241039f35c43c3c6a4642b",
+    "Quickleaf-Linux-arm64.AppImage": "b8d8bf088b8dde23d8bfbbcbafb8c8dc2f0d740eae0cf671efc77f068004ae10",
+    "Quickleaf-Linux-arm64.deb": "0fa8c252e09f9daa4101a46ac0cc1c1fdb5b8ba26b09185a2498272a07bd5d90",
     "Quickleaf-Linux-libraries.zip": "fb1f0adc50ec874d2683367318c7f075987586f0646d4958958a691c6afefff4",
-    "Quickleaf-Linux-x64.AppImage": "254a1ac8e167215b1089049bbc3061580f2c9395a8e13a1d4a12106fe358d214",
-    "Quickleaf-Linux-x64.deb": "c540ca7b8a428d7b31ff61219b476c7b5612c3959e8a52b29a4ad1c82a992811",
-    "Quickleaf-macOS-Intel.dmg": "42f8cb1b9b2f7bf6cc4d6c5ae2b16b33392d47db73075ae29263818dcdebb752",
-    "Quickleaf-macOS.dmg": "10b7198188e2363f1be47467332eced61b61b0d7f84575a8bdb935a4ddb9b348",
+    "Quickleaf-Linux-x64.AppImage": "0eedd1f77f5b0c466445648bd42d0a1bcd91f38538e8b6d55f8baab2839d4399",
+    "Quickleaf-Linux-x64.deb": "2743771bd14a05c200153ce1ba1d1a4dd8835ce990fca126e5c97bcf48fa9ce9",
+    "Quickleaf-macOS-Intel.dmg": "50ee8b667934ab43be90404233d8810b7d7c989b90868cb15fb4c8e16c42553d",
+    "Quickleaf-macOS.dmg": "0c35ca68b8a5b8b1eb5aee0f5318d158e5f49c5cf60658dcbe22a23ac32e5017",
     "Quickleaf-media-sources.zip": "1a35962bd4e37930f3c4d6874a38696df1a1e8f0f7b6b2a764c4ee4357baca88",
-    "Quickleaf-Windows-arm64.zip": "327a2ea2c413d476fa25b33e59bcefc92b4624f7715ec73b1b1e7d96052445ea",
-    "Quickleaf-Windows-x64.zip": "265a26320480e8d60a29b6c8fdc35573541fbac5444c1cd66124da4203484cbd"
+    "Quickleaf-Windows-arm64.zip": "fe6e0144ad95fe4b555d6f581cfed9d5d3a1e455f894012f229eb6ba96e82a5a",
+    "Quickleaf-Windows-x64.zip": "35949c6cff3875405bff118eee9843d794731055f582799d055e2fc1b1655f76"
   }
 }
