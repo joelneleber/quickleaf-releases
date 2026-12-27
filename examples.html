@@ -10,47 +10,60 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=world2">
-<script defer src="examples.js"></script>
-<script defer src="tour.js?v=world2"></script>
-<link rel="stylesheet" href="tour.css?v=world2">
-<link rel="stylesheet" href="reviews.css?v=review1">
+<link rel="stylesheet" href="style.css?v=guide3">
+<script defer src="examples.js?v=guide3"></script>
+<script defer src="tour.js?v=guide3"></script>
+<link rel="stylesheet" href="tour.css?v=guide3">
+<link rel="stylesheet" href="reviews.css?v=guide3">
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
 <header><div class="wide">
-<a class="brand" href="./"><img src="images/quickleaf-64.png" width="33" height="33" alt="">Quickleaf</a>
-<nav aria-label="Main"><a href="#browser">First review</a><a href="#tour">Examples</a><a href="#agents">AI agents</a><a href="#formats">Formats</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></nav>
-<a class="pill" href="./#download">Downloads ↓</a>
+<a class="brand" href="./"><img src="images/icon-192.png" width="33" height="33" alt="">Quickleaf</a>
+<nav aria-label="Main"><a href="examples.html" aria-current="page">Examples</a><a href="media.html">Media review</a><a href="agents.html">AI agents</a><a href="./#types">File types</a></nav>
+<a class="pill" href="./#download">Download</a>
 </div></header>
-<main>
+<main id="main">
 <section class="block" id="browser">
-<small>First review &nbsp; / &nbsp; No AI needed</small>
-<h2>Did the fix actually work?</h2>
-<p class="lead">A designer sent a corrected chart. Before you approve it, check two details against the original.</p>
-<div class="steps">
-<div><small>01 &nbsp; Gather</small><h3>Open the four files.</h3><p><a href="examples/quickleaf-examples.zip" download>Download the samples</a> and extract the ZIP. In Quickleaf, select all four files in Dashboard and press <kbd>Enter</kbd>.</p></div>
-<div><small>02 &nbsp; Compare</small><h3>Check the unit.</h3><p>Look at the number in each chart. The release shows 84.6 L. The approved chart and the hotfix both say 84.6 kL.</p></div>
-<div><small>03 &nbsp; Decide</small><h3>Look above Friday.</h3><p>The orange marker is still missing in the hotfix. Check the notes in review.md and send the chart back for one more correction.</p></div>
+<div class="opening">
+<div>
+<small>Examples &nbsp; / &nbsp; Visual review</small>
+<h1>Did the fix<br><em>actually work?</em></h1>
+<p>A designer sent a revised chart. Compare it with the approved version before you sign off. You can try this example right here.</p>
+<div class="actions"><a class="pill" href="#compare">Compare charts ↓</a><a href="media.html">Watch the walkthrough</a></div>
 </div>
-<p><a class="pill" href="media.html">Watch the 33-second review</a></p>
-<p style="margin-top:18px"><a href="#tour" id="check-dashboard">See how an agent checks the same files ↓</a></p>
+<a href="images/dashboard.png"><img class="cover" src="images/dashboard.png" width="1490" height="960" alt="Quickleaf showing three editions of a reservoir chart beside the review notes. Open full size."></a>
+</div>
+<nav class="contents" aria-label="On this page"><a href="#compare">Chart review</a><a href="#tour">Interactive examples</a><a href="#viewer">Finding files</a><a href="#agents">Agent setup</a><a href="#formats">Tested formats</a></nav>
+<div id="compare">
+<h2>Spot the difference.</h2>
+<p class="lead">Check the unit after 84.6 and the marker above Friday. Select a chart to see it at full size.</p>
+<div class="pair">
+<figure><figcaption>Approved</figcaption><a href="examples/approved.png"><img src="examples/approved.png" width="660" height="320" alt="Approved chart with 84.6 kL and an orange inspection dot over Friday"></a></figure>
+<figure><figcaption>Hotfix</figcaption><a href="examples/hotfix.png"><img src="examples/hotfix.png" width="660" height="320" alt="Revised chart with 84.6 kL and an unmarked Friday point"></a></figure>
+</div>
+<details class="answer"><summary>Reveal the answer</summary>
+<p>The first release showed 84.6 L. The hotfix restored 84.6 kL but missed the orange inspection dot above Friday. Ask for one more correction.</p>
+<a href="#tour" id="check-dashboard">See the measured differences ↓</a></details>
+<p class="lead"><a href="examples/quickleaf-examples.zip" download>Download the sample ZIP</a> to try this on your desktop. Extract the ZIP, select all four files in Dashboard and press <kbd>Enter</kbd> in Quickleaf.</p>
+</div>
 </section>
 <section id="tour" class="block">
-<small>Optional AI &nbsp; / &nbsp; Interactive examples</small>
+<small>Interactive examples</small>
 <h2>Ask for the evidence.</h2>
-<p class="lead">Pick a job and inspect the result. These demos replay findings from the sample files. No model runs on this page.</p>
+<p class="lead">Choose a comparison, then select a detail to inspect. These recorded results use synthetic files. No model runs on this page.</p>
 <div id="jobs" role="group" aria-label="Choose an example">
 <button>Check invoices</button><button>Review a fix</button><button>Compare audio</button>
 </div>
 <div class="desk">
-<div class="rail"><strong><img src="images/quickleaf-64.png" width="24" height="24" alt=""> Quickleaf</strong><span>Multi-view demo</span></div>
+<div class="rail"><strong><img src="images/icon-192.png" width="24" height="24" alt=""> Quickleaf</strong><span>Multi-view demo</span></div>
 <div id="choices" role="group" aria-label="Inspect a match"></div>
 <div id="panes" aria-live="polite" aria-atomic="true"></div>
 </div>
 <details class="method"><summary>Files, manual steps and measurement details</summary><p id="method"></p></details>
 <div class="try"><div><small>Ask your agent</small><p id="ask"></p></div>
 <div><a class="pill" href="examples/quickleaf-examples.zip" download>Get the sample files ↓</a><a href="#agents">Connect an agent →</a></div></div>
-<p class="fine">This interactive reconstruction uses sample files and recorded Quickleaf MCP results. The agent interprets the evidence. Try the prompts with version 0.1.7 or later.</p>
+<p class="fine">These Quickleaf MCP results were recorded with the 0.1.7 beta. Check your agent’s interpretation against the source files.</p>
 </section>
 <section class="band"><div class="block" id="viewer">
 <small>Finding files</small>
@@ -58,8 +71,8 @@
 <p class="lead">Keep the originals in their folders. Gather just the files you need for this review.</p>
 <div class="steps">
 <div><small>Browse</small><h3>See every take.</h3><p>Choose <b>Dissolve folders</b> to bring files from subfolders into one list. Choose <b>Show folders</b> to restore the hierarchy.</p></div>
-<div><small>Search</small><h3>Find the note.</h3><p>Right-click the Dashboard folder and choose <b>Search inside files</b>. Search for Friday to locate the review note. Check for partial results on large folders.</p></div>
-<div><small>Collect</small><h3>Make a shortlist.</h3><p>Right-click files and choose <b>Add to collection</b>. Press <kbd>Ctrl+Shift+B</kbd> to open the collection. It holds up to 64 files. The list clears on exit.</p></div>
+<div><small>Search</small><h3>Find the note.</h3><p>Open Dashboard, press <kbd>Ctrl+K</kbd> and choose <b>Search inside files</b>. Search for Friday to locate the review note. Check for partial results on large folders.</p></div>
+<div><small>Collect</small><h3>Make a shortlist.</h3><p>Right-click files and choose <b>Add to collection</b>. Press <kbd>Ctrl+Shift+B</kbd> to open the collection. Each collection holds up to 64 files. The list clears on exit.</p></div>
 </div>
 <div class="switch" role="group" aria-label="Explore Quickleaf">
 <button aria-pressed="true" aria-controls="dashboard">Review a dashboard</button>
@@ -71,7 +84,7 @@
 <figure id="dashboard"><figcaption>Open the four files in the sample Dashboard folder to recreate this view in Quickleaf.</figcaption>
 <a href="images/dashboard.png"><img src="images/dashboard.png" alt="The Quickleaf desktop viewer with three reservoir charts and a Markdown review listing the missing marker and corrected volume unit"></a></figure>
 <figure id="together" hidden><figcaption>Follow the footage, reference photo and notes in one window.</figcaption>
-<a href="images/mixed.webp"><img src="images/mixed.webp" alt="A lighthouse film, an aurora photo, field notes and a video of a 3D cabin playing together"></a></figure>
+<a href="images/mixed.webp"><img src="images/mixed.webp" alt="A lighthouse film, an aurora photo, field notes and a video of a 3D cabin playing together"></a><button id="preview-motion" hidden>Pause preview</button></figure>
 <figure id="folders" hidden><figcaption>Pull every take from nested shoot folders into one list. Each file stays in its original folder.</figcaption>
 <a href="images/dissolve.png"><img src="images/dissolve.png" alt="Files from five folders shown together with their original locations"></a></figure>
 <figure id="access" hidden><figcaption>Choose which files your agent can read. Every session starts read-only.</figcaption>
@@ -79,7 +92,7 @@
 </div>
 </div></section>
 <section id="agents" class="block split"><div>
-<small id="mcp-version">Quickleaf MCP &middot; 0.1.7</small>
+<small id="mcp-version">Agent setup &nbsp; / &nbsp; Quickleaf MCP</small>
 <h2>Ask for the row, page or frame that proves it.</h2>
 <p>Quickleaf gives your agent a map of each file through the Model Context Protocol (MCP). It can request just the cells, passages, frames or bytes it needs, even when the full file won&rsquo;t fit in the conversation.</p>
 <div class="examples">
@@ -100,7 +113,9 @@
 <div class="setup">
 <small>Read-only by default</small>
 <h3>Connect your agent</h3>
-<ol><li>Open <b>Settings &rarr; AI assistants</b>.</li><li>Choose <b>Selected files</b> or <b>All local files</b>.</li><li>Copy the configuration into your MCP client and restart its Quickleaf server.</li></ol>
+<ol><li>Open <b>Settings &rarr; AI assistants</b>.</li><li>Choose <b>Selected files</b> and grant the sample inputs for one exercise. Leave edited copies off.</li><li>Copy the configuration into your MCP client and restart its Quickleaf server.</li></ol>
+<p>Your client may send file contents to its model provider. <b>All local files</b> allows access to private files and mounted storage. Use this option only with a trusted client.</p>
+<p>Remove the configuration and stop the server to revoke access. Saved configurations grant access again on restart.</p>
 <div class="copy-review">
 <h3>Watch edits in the file browser</h3>
 <p>Choose <b>Request edited copies...</b> during setup, pick an output folder and leave browser previews on.</p>
@@ -112,41 +127,41 @@
 <details><summary>Codex setup for the invoice example</summary>
 <p>Extract the sample pack. Replace the three example paths with the full paths on your computer. With Quickleaf on your PATH, this command grants read access to those three files.</p>
 <code id="mcp-command">codex mcp add quickleaf -- quickleaf --mcp --portable-tools --grant "C:\Samples\Invoices\old.csv" --grant "C:\Samples\Invoices\new.csv" --grant "C:\Samples\Invoices\terms.docx"</code>
-<button id="copy">Copy command</button></details>
+<button id="copy" aria-live="polite">Copy command</button></details>
 </div>
 </section>
 <section class="band" id="formats"><div class="block">
-<small>File support &nbsp; / &nbsp; 0.1.7 beta</small>
-<h2>What can you check?</h2>
-<p class="lead">We checked the sample pack and additional test files on the Windows x64 release. The last column describes optional MCP exports from the release documentation. We kept editing off during these checks.</p>
-<div class="matrix">
-<div><strong>Files</strong><strong>Desktop review</strong><strong>Verified MCP result</strong><strong>Edited copies</strong></div>
-<div><b>PNG</b><span>View three charts together.</span><span>Compare equal-sized images pixel by pixel.</span><span>Crop a region.</span></div>
-<div><b>Markdown</b><span>Read formatted notes beside the charts.</span><span>Read the note text.</span><span>Replace text.</span></div>
-<div><b>CSV</b><span>Inspect rows and columns.</span><span>Match shuffled rows by invoice ID and report changed amounts.</span><span>Update UTF-8 rows by key.</span></div>
-<div><b>DOCX</b><span>Read pages or reflow text. Page layout can differ from Word.</span><span>Find a clause in 8,000 paragraphs.</span><span>Change paragraph text.</span></div>
-<div><b>WAV</b><span>Listen to each recording.</span><span>Measure tone starts and peak frequencies.</span><span>No audio editing in this example.</span></div>
-</div>
+<small>Historical tests &nbsp; / &nbsp; Windows x64 · 0.1.7 beta</small>
+<h2>Which operations were tested?</h2>
+<p class="lead">For current search filters, visit the <a href="./#types">file type catalog</a>. These results cover the 0.1.7 sample pack and additional test files. The last column describes optional MCP exports from the release documentation. We kept editing off during these checks.</p>
+<table class="matrix"><caption>File operations in the 0.1.7 beta</caption><thead><tr><th scope="col">Files</th><th scope="col">Desktop review</th><th scope="col">Verified MCP result</th><th scope="col">Edited copies</th></tr></thead>
+<tbody>
+<tr><th scope="row">PNG</th><td>View three charts together.</td><td>Compare equal-sized images pixel by pixel.</td><td>Crop a region.</td></tr>
+<tr><th scope="row">Markdown</th><td>Read formatted notes beside the charts.</td><td>Read the note text.</td><td>Replace text.</td></tr>
+<tr><th scope="row">CSV</th><td>Inspect rows and columns.</td><td>Match shuffled rows by invoice ID and report changed amounts.</td><td>Update UTF-8 rows by key.</td></tr>
+<tr><th scope="row">DOCX</th><td>Read pages or reflow text. Page layout can differ from Word.</td><td>Find a clause in 8,000 paragraphs.</td><td>Change paragraph text.</td></tr>
+<tr><th scope="row">WAV</th><td>Listen to each recording.</td><td>Measure tone starts and peak frequencies.</td><td>No audio editing in this example.</td></tr>
+</tbody></table>
 <details class="more-formats"><summary>More formats, from PDF to binary</summary>
-<div class="matrix">
-<div><strong>Files</strong><strong>Desktop review</strong><strong>Verified MCP result</strong><strong>Edited copies</strong></div>
-<div><b>PDF</b><span>Read pages and search a text layer.</span><span>Retrieve text and preview a page. Scans may need separate OCR.</span><span>No PDF editor.</span></div>
-<div><b>XLSX, ODS</b><span>Jump to cells and sort the displayed grid.</span><span>Find a second-sheet value and read cached formula results in XLSX. Read repeated columns in ODS.</span><span>Read-only workbook view.</span></div>
-<div><b>TSV</b><span>Inspect cells or switch to inline editing.</span><span>Read multiline cells and continue across rows.</span><span>Update UTF-8 rows by key.</span></div>
-<div><b>PPTX, ODP</b><span>Read slides. Complex layouts may open as text.</span><span>Search and retrieve slide text.</span><span>Replace PPTX text in slides and notes.</span></div>
-<div><b>ODT, EPUB</b><span>Read pages or reflowed sections.</span><span>Find a passage and read its context.</span><span>No format-specific export.</span></div>
-<div><b>ZIP</b><span>Browse folders and preview entries.</span><span>Find text in a readable member.</span><span>Replace text in a named UTF-8 member.</span></div>
-<div><b>MP4, MKV, WebM</b><span>Play supported video streams.</span><span>Read duration and dimensions and inspect pixels in a frame.</span><span>No video timeline editor.</span></div>
-<div><b>MP3, FLAC, Ogg, Opus</b><span>Listen to supported audio streams.</span><span>Check channels, sample rate, duration and tags.</span><span>No audio mixing.</span></div>
-<div><b>JPEG</b><span>Inspect a photo.</span><span>Read dimensions and check pixel colors.</span><span>Crop or rotate to a PNG without source metadata.</span></div>
-<div><b>Binary</b><span>Inspect unfamiliar files as bytes.</span><span>Retrieve exact bytes by offset.</span><span>Patch fixed-width ranges in a BIN copy. Checksums are not repaired.</span></div>
-</div></details>
+<table class="matrix"><caption>File operations in the 0.1.7 beta</caption><thead><tr><th scope="col">Files</th><th scope="col">Desktop review</th><th scope="col">Verified MCP result</th><th scope="col">Edited copies</th></tr></thead>
+<tbody>
+<tr><th scope="row">PDF</th><td>Read pages and search a text layer.</td><td>Retrieve text and preview a page. Scans may need separate OCR.</td><td>No PDF editor.</td></tr>
+<tr><th scope="row">XLSX, ODS</th><td>Jump to cells and sort the displayed grid.</td><td>Find a second-sheet value and read cached formula results in XLSX. Read repeated columns in ODS.</td><td>Read-only workbook view.</td></tr>
+<tr><th scope="row">TSV</th><td>Inspect cells or switch to inline editing.</td><td>Read multiline cells and continue across rows.</td><td>Update UTF-8 rows by key.</td></tr>
+<tr><th scope="row">PPTX, ODP</th><td>Read slides. Complex layouts may open as text.</td><td>Search and retrieve slide text.</td><td>Replace PPTX text in slides and notes.</td></tr>
+<tr><th scope="row">ODT, EPUB</th><td>Read pages or reflowed sections.</td><td>Find a passage and read its context.</td><td>No format-specific export.</td></tr>
+<tr><th scope="row">ZIP</th><td>Browse folders and preview entries.</td><td>Find text in a readable member.</td><td>Replace text in a named UTF-8 member.</td></tr>
+<tr><th scope="row">MP4, MKV, WebM</th><td>Play supported video streams.</td><td>Read duration and dimensions and inspect pixels in a frame.</td><td>No video timeline editor.</td></tr>
+<tr><th scope="row">MP3, FLAC, Ogg, Opus</th><td>Listen to supported audio streams.</td><td>Check channels, sample rate, duration and tags.</td><td>No audio mixing.</td></tr>
+<tr><th scope="row">JPEG</th><td>Inspect a photo.</td><td>Read dimensions and check pixel colors.</td><td>Crop or rotate to a PNG without source metadata.</td></tr>
+<tr><th scope="row">Binary</th><td>Inspect unfamiliar files as bytes.</td><td>Retrieve exact bytes by offset.</td><td>Patch fixed-width ranges in a BIN copy. Checksums are not repaired.</td></tr>
+</tbody></table></details>
 <details class="method"><summary>How we tested MCP on Windows</summary><p>We ran 202 automated checks against the 0.1.7 Windows x64 package. All passed. The suite covered 23 data checks, 37 document checks, two sets of 45 media checks and 26 overview checks under each of two tool naming conventions. These checks exercise file operations directly. They do not measure model accuracy or validate every codec, layout or file variant.</p></details>
 <p class="fine">Desktop checks covered the PNG and Markdown review. Other desktop capabilities follow the release documentation. We haven’t repeated these examples on every platform. A model can misinterpret a result, so check the source files.</p>
 </div></section>
 </main>
-<footer class="wide"><a class="brand" href="./"><img src="images/quickleaf-64.png" width="31" height="31" alt="">Quickleaf</a>
-<div><small>Product</small><a href="media.html">Media review</a><a href="agents.html">Invoice walkthrough</a><a href="#tour">Examples</a><a href="./#speed">Benchmarks</a><a href="#agents">Agents</a></div>
-<div><small>Resources</small><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Give feedback</a><a href="./#download">Downloads</a><a href="./#faq">FAQ</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></div>
-<div><small>Creator</small><a href="https://joelneleber.com/">joelneleber.com ↗</a></div></footer>
+<footer class="wide">
+<a class="brand" href="./"><img src="images/icon-192.png" width="36" height="36" alt="">Quickleaf</a>
+<nav aria-label="Resources"><a href="./#faq">FAQ</a><a href="examples.html#tour">Examples</a><a href="media.html">Media review</a><a href="agents.html">AI agents</a><a href="https://joelneleber.com/">Creator</a><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Feedback</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav>
+</footer>
 </body></html>

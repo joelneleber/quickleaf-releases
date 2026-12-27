@@ -4,14 +4,22 @@
 <meta name="theme-color" content="#f7fdf8">
 <title>Quickleaf — Open your world.</title>
 <meta name="description" content="Search across nested folders, preview with Space and open different file types together. Quickleaf is a free desktop beta for Windows, macOS and Linux.">
+<link rel="canonical" href="https://quickleaf.joelneleber.com/">
+<meta property="og:title" content="Quickleaf — Open your world.">
+<meta property="og:description" content="Search nested folders, preview with Space and open files side by side on Windows, macOS and Linux.">
+<meta property="og:image" content="https://quickleaf.joelneleber.com/images/files.png">
+<meta property="og:image:alt" content="Quickleaf showing the Alpine Journal folder with an aurora photo selected">
+<meta property="og:url" content="https://quickleaf.joelneleber.com/">
+<meta property="og:type" content="website">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="home.css?v=count1">
-<script defer src="home.js?v=trace1"></script>
-<script defer src="site.js?v=trace1"></script>
+<link rel="stylesheet" href="home.css?v=folders5">
+<script defer src="catalog.js?v=040"></script>
+<script defer src="home.js?v=folders5"></script>
+<script defer src="site.js?v=ridge3"></script>
 <script defer src="downloads.js?v=1"></script>
 </head>
 <body>
@@ -19,33 +27,34 @@
 <main><div class="top" id="top">
 <header class="wrap">
   <a class="brand" href="#top"><img width="50" height="50" alt="" src="images/icon-192.png">Quickleaf</a>
-  <nav aria-label="Main" id="nav"><a href="#browse">Browse</a><a href="#types">File types</a><a href="#tools">Features</a><a href="#speed">Speed</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav>
-  <a class="btn topcta" href="#download">Download</a>
   <button type="button" id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+  <nav aria-label="Main" id="nav"><a href="examples.html">Examples</a><a href="media.html">Media review</a><a href="agents.html">AI agents</a><a href="#types">File types</a></nav>
+  <a class="btn topcta" href="#download">Download</a>
 </header>
 <div id="main">
 <section class="wrap hero" id="hero" aria-labelledby="headline">
   <div class="pitch">
+    <a class="release" href="#tools"><span>0.4.0</span> What’s new in Quickleaf <b>→</b></a>
     <h1 id="headline">Open your<br><span>world.</span></h1>
-    <p>Quickleaf is a desktop file browser with <a href="#types">1,000 searchable file extensions.</a> Search across folders and open videos, photos and notes side by side.</p>
-    <div class="ctas"><a class="btn primary" href="#download">Download free beta</a><a class="btn outline" href="#browse"><i data-icon="tree"></i>Try it here</a></div>
-    <div class="systems">Windows<span>·</span>macOS<span>·</span>Linux<span class="divider"></span><span class="optional">No account needed &middot; AI optional</span></div>
+    <p>Search across folders, preview with <kbd>Space</kbd> and open photos, videos and notes side by side in one free desktop file browser.</p>
+    <div class="ctas"><a class="btn primary" href="#download"><i data-icon="download"></i>Download beta</a><a class="btn outline" href="#browse"><i data-icon="tree"></i>Try the demo</a></div>
+    <div class="systems">Windows<span>·</span>macOS<span>·</span>Linux<span class="divider"></span><span class="optional">No account needed</span></div>
   </div>
   <div class="product">
     <div class="stage" id="stage">
-      <button class="zoom" id="zoom" aria-label="Enlarge Quickleaf screenshot">
-      <img width="1040" height="714" id="screen" src="images/mixed.webp" fetchpriority="high" alt="Quickleaf showing a lighthouse film, an aurora image, field notes and a cabin video together">
+      <button class="zoom" id="zoom" aria-label="Enlarge the file browser screenshot">
+      <img width="1120" height="584" id="screen" src="images/files.png" fetchpriority="high" alt="Alpine Journal in Quickleaf with a preview of Aurora.png alongside the file list">
       <canvas hidden id="still" aria-hidden="true"></canvas>
       </button>
     </div>
     <div class="switcher">
       <div class="modes" aria-label="Quickleaf screenshots" role="group">
-        <button data-shot="mixed" aria-pressed="true"><i data-icon="grid"></i>Multi-view</button>
-        <button data-shot="files" aria-pressed="false"><i data-icon="folder"></i>Browser</button>
+        <button data-shot="files" aria-pressed="true"><i data-icon="folder"></i>Browser</button>
+        <button data-shot="mixed" aria-pressed="false"><i data-icon="grid"></i>Multi-view</button>
         <button data-shot="video" aria-pressed="false"><i data-icon="video"></i>Video</button>
         <button data-shot="data" aria-pressed="false"><i data-icon="table"></i>Data</button>
       </div>
-      <button id="motion" aria-label="Pause preview" title="Pause preview"><i data-icon="pause"></i></button>
+      <button id="motion" hidden aria-label="Pause preview" title="Pause preview"><i data-icon="pause"></i></button>
       <button id="expand" title="Enlarge screenshot" aria-label="Enlarge screenshot"><i data-icon="expand"></i></button>
     </div>
   </div>
@@ -54,35 +63,67 @@
 <section class="wrap section tour" id="browse" aria-labelledby="tree-title">
   <div class="copy"><div class="tag">Dissolve folders</div>
     <h2 id="tree-title">Five folders.<br>One view.</h2>
-    <p>Folders are the branches of a file tree. Files are the leaves. Quickleaf takes you straight to them.</p>
-    <p>Choose <b>Dissolve folders</b> to see all ten files at once. Filter by <button id="videos" type="button">.mp4</button> to find both videos and see which folder each came from.</p>
+    <p>Explore the North Ridge project. Switch between folders in Columns view, or see every file together without moving a thing.</p>
+    <p>Choose <b>Dissolve folders</b> to see all ten files. Try <button id="videos" type="button">.mp4</button> to find both videos and see which folder each came from.</p>
     <button id="real" class="textlink"><i data-icon="photo"></i>See it in Quickleaf</button>
   </div>
   <div class="try">
-    <div class="demo-head"><span><i data-icon="folder"></i>North Ridge</span><span class="sample">Interactive example</span></div>
+    <div class="demo-head"><span><i data-icon="folder"></i>North Ridge</span><div class="layouts" role="group" aria-label="Folder layout"><button id="tree" aria-pressed="true">Tree</button><button id="columns" aria-pressed="false">Columns</button></div></div>
     <div class="bar"><label class="input"><i data-icon="search"></i><input id="filter" type="search" autocomplete="off" spellcheck="false" aria-label="Filter the sample files" placeholder="Try .mp4 or night"></label>
     <button class="btn" id="flat" aria-pressed="false"><i data-icon="tree"></i><span>Dissolve folders</span></button></div>
     <div id="branches" tabindex="0" aria-label="Sample folders and files" role="region"></div>
     <div class="info"><span id="count" role="status"></span><button id="reset">Reset example</button></div>
   </div>
 </section>
-<section class="types" id="types" aria-labelledby="type-title"><div class="wrap section">
-  <div class="typeintro"><div class="tag">File type catalog</div>
-  <h2 id="type-title">1,000 extensions.<br>21 categories.</h2>
-  <p>Search the filters built into Quickleaf. Type a filename or choose a category. Select an extension to see its search filter and available examples.</p></div>
-  <div class="lookup">
-    <div class="finder">
-      <label class="input"><i data-icon="search"></i><input type="search" id="q" placeholder="Search .pdf, video, Excel…" aria-label="Search the extension catalog" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
-      <div class="catpick"><select id="cat" aria-label="Filter by category"><option value="">All categories</option></select><i data-icon="down"></i></div>
-    </div>
-    <div class="results"><div class="list"><div class="catalog-bar"><div id="matchcount" role="status"></div><button id="clear-types" hidden>Clear filters</button></div>
-    <div id="hits" role="region" aria-label="Matching extensions"></div></div>
-    <div id="cap" aria-live="polite"></div></div>
+<section class="wrap guides" aria-labelledby="guides-title">
+  <div class="tag">Guided examples</div>
+  <h2 id="guides-title">Try a real file review.</h2>
+  <div class="stories">
+    <a href="examples.html"><img loading="lazy" src="examples/approved.png" alt=""><span><b>Spot a chart error</b>Compare three exports and check the units before you approve the final chart.<em>Try the examples →</em></span></a>
+    <a href="media.html"><img loading="lazy" src="images/dashboard.png" alt=""><span><b>Review a delivery</b>Follow a desktop walkthrough from scattered notes to a side-by-side check.<em>Watch the walkthrough →</em></span></a>
+    <a href="agents.html"><img loading="lazy" src="images/agents.png" alt=""><span><b>Trace an invoice</b>See how an optional AI assistant can connect a spreadsheet row to a contract clause.<em>Explore AI tools →</em></span></a>
   </div>
-  <p class="note">Quickleaf can search by all 1,000 extensions. Previews depend on the file’s contents and available decoders. You can also type your own extension into Quickleaf’s search filters.</p>
+</section>
+<section class="types" id="types" aria-labelledby="type-title"><div class="wrap section">
+  <div class="typeintro"><div class="tag">Interactive file browser</div>
+    <h2 id="type-title">Explore file types.</h2>
+    <p>Open a folder or search 10,485 extensions. Click or tap an extension to see its preview.</p>
+  </div>
+  <div class="type-browser" role="region" aria-label="Quickleaf file type browser">
+    <div class="type-toolbar">
+      <div class="crumbs">
+        <button id="type-back" aria-label="Back to file types" title="Back" disabled><i data-icon="back"></i></button>
+        <button id="type-root"><img src="images/icon-192.png" width="26" height="26" alt="">File types</button>
+        <span id="type-path"></span>
+      </div>
+      <label class="type-search"><i data-icon="search"></i><input type="search" id="q" placeholder="Search all file types" aria-label="Search all file types" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <div class="type-views" role="group" aria-label="View">
+        <button id="icons-view" aria-label="Icons" title="Icons" aria-pressed="true"><i data-icon="grid"></i></button>
+        <button id="list-view" aria-label="List" title="List" aria-pressed="false"><i data-icon="list"></i></button>
+      </div>
+    </div>
+    <div class="type-body">
+      <div class="type-files">
+        <div class="type-actions">
+          <span id="matchcount" role="status"></span>
+          <button id="clear-types" hidden>Clear search</button>
+          <label class="type-order"><i data-icon="sort"></i><select id="type-sort" aria-label="Sort file types">
+            <option value="featured">Featured</option><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option>
+          </select><i data-icon="down"></i></label>
+        </div>
+        <div id="hits" role="group" aria-label="File type folders"></div>
+      </div>
+      <div class="type-inspector" hidden><button id="close-inspector" aria-label="Close file details"><i data-icon="close"></i></button><div id="cap" aria-live="polite"></div></div>
+    </div>
+    <div class="type-footer"><span id="type-status"></span><label><input id="guided" type="checkbox"> Viewing guides only</label></div>
+  </div>
+  <dialog id="type-dialog" aria-label="File type preview"><button id="dismiss-type" aria-label="Close preview"><i data-icon="close"></i></button></dialog>
+  <p class="note">These samples illustrate file types. Quickleaf can search every listed extension. Actual previews depend on the file and available decoders. <a href="examples.html#formats">Tested formats and limits</a> · <a href="catalog-notices.txt">Catalog sources</a></p>
 </div></section>
 <section class="wrap section features" id="tools" aria-labelledby="tool-title">
-  <div class="copy"><div class="tag">Everyday tools</div><h2 id="tool-title">Stay in the <br>file browser.</h2>
+  <div class="copy"><div class="tag">New in 0.4.0</div><h2 id="tool-title">A faster way<br> through folders.</h2>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to find a command or rerun a saved search. On Mac, use Command in place of Ctrl.</p>
+  <a class="textlink" href="https://github.com/joelneleber/quickleaf-releases/releases/tag/v0.4.0-beta">Read the release notes →</a>
   <div class="measure">
     <div class="tag">Inside Quickleaf &nbsp; / &nbsp; Windows</div>
     <p>Hover over a folder to prepare the first page. Switch to Fast mode to load a grid of photos and video thumbnails in parallel.</p>
@@ -95,13 +136,42 @@
   </div>
 </div>
   <div class="featurelist">
-    <article><i data-icon="search"></i><div><h3>Search by what you remember</h3><p>Try <code>videos 1080p &gt;5min</code> in a folder. Quickleaf checks the resolution and length of clips it can read, even in subfolders.</p></div></article>
-    <article><i data-icon="photo"></i><div><h3>Flip through a whole shoot</h3><p>Press <kbd>Space</kbd> to preview a file and use the arrow keys to keep going. Select several files and press <kbd>Enter</kbd> to open them together.</p></div></article>
-    <article><i data-icon="split"></i><div><h3>Work in two folders at once</h3><p>Drag files between panes and confirm the destination. Batch rename a selection with <kbd>F2</kbd> and check every new name before applying it.</p></div></article>
-    <article><i data-icon="box"></i><div><h3>Look inside a ZIP</h3><p>Find a folder, read a text file, or preview a supported image without unpacking the archive.</p></div></article>
+    <article><i data-icon="split"></i><div><h3>Keep parent folders in sight</h3><p>Press <kbd>Ctrl</kbd> + <kbd>3</kbd> for Columns. Use the right arrow to enter a folder and the left arrow to go back. Click a sibling folder to switch branches.</p></div></article>
+    <article><i data-icon="search"></i><div><h3>Save a search you use often</h3><p>Try <code>videos 1080p &gt;5min</code> to find long clips. Name the search in Search filters and run it again from the command palette.</p></div></article>
+    <article><i data-icon="folder"></i><div><h3>Pick up where you left off</h3><p>Settings → Browsing can reopen up to eight local tabs and resume searches. Saved paths and filters are plain text, so leave this off on shared machines.</p></div></article>
+    <article><i data-icon="box"></i><div><h3>Review a transfer before copying</h3><p>Compare folders to find missing files. Check the direction and selection carefully. Sync skips existing files and has no Undo. Open Activity to pause or reorder queued transfers.</p></div></article>
   </div>
 </section>
-<section class="wrap performance trace" id="speed" aria-labelledby="trace-title">
+<section class="wrap performance" id="speed" aria-labelledby="speed-title"><div id="folder-speed"></div>
+  <div class="race">
+    <div class="result">
+      <div class="tag">Folder navigation · Windows 11</div>
+      <h2 id="speed-title"><span id="saving">94.4%</span> less time to the first filename</h2>
+      <p id="case-note">In a folder of 3,200 photos and 800 videos, Quickleaf cut the median wait by just over half a second.</p>
+    </div>
+    <div class="comparison">
+      <div class="cases" role="group" aria-label="Compare folder contents">
+        <button type="button" aria-pressed="true" data-test="large">4,000 media files</button>
+        <button type="button" aria-pressed="false" data-test="small">40 media files</button>
+        <button type="button" aria-pressed="false" data-test="text">4,096 text files</button>
+      </div>
+      <div id="timings" aria-live="polite" aria-atomic="true">
+        <div class="time">Quickleaf <strong id="ql-ms">30.1 ms</strong></div>
+        <div class="track-time"><div id="ql-bar"></div></div>
+        <div class="time">Windows File Explorer <strong id="win-ms">537.1 ms</strong></div>
+        <div class="track-time explorer"></div>
+      </div>
+      <p>Median of six paired trials on one Windows 11 PC using Quickleaf build afc6901. Shorter bars mean less waiting.</p>
+    </div>
+  </div>
+  <details><summary>How we compared the two apps</summary>
+    <p>Each app opened the same folder. The order alternated across six pairs per folder. We timed the open command until Windows UI Automation reported the first filename onscreen. Each folder was selected for one second before opening, which allowed Quickleaf to preload a preview. The apps used different navigation commands.</p>
+    <p>These trials used Quickleaf build afc6901, copies of one JPEG and one MP4, and empty text files. The timer excludes startup, screen painting, loading every filename and generating all thumbnails. The percentages compare unrounded medians. Other computers and folders can give different results.</p>
+    <p><a href="media.csv">4,000 media files (CSV)</a> &nbsp; &middot; &nbsp; <a href="navigation.csv">Small media and text folders (CSV)</a></p>
+  </details>
+</section>
+<details class="research"><summary>See the document comparison and AI benchmarks</summary>
+<section class="wrap performance trace" id="trace" aria-labelledby="trace-title">
   <div class="race">
     <div class="result">
       <div class="tag">Word comparison &nbsp; / &nbsp; Quickleaf MCP</div>
@@ -149,46 +219,14 @@
     </div>
   </div>
 </section>
-<details class="wrap performance archive" id="folder-speed" ><summary>Compare folder navigation with Windows File Explorer</summary>
-  <div class="race">
-    <div class="result">
-      <div class="tag">Quickleaf vs. Windows File Explorer</div>
-      <h2 id="speed-title"><span id="saving">94.4%</span> less time to the first filename</h2>
-      <p id="case-note">In a folder of 3,200 photos and 800 videos, Quickleaf cut the median wait by just over half a second.</p>
-    </div>
-    <div class="comparison">
-      <div class="cases" role="group" aria-label="Compare folder contents">
-        <button type="button" aria-pressed="true" data-test="large">4,000 media files</button>
-        <button type="button" aria-pressed="false" data-test="small">40 media files</button>
-        <button type="button" aria-pressed="false" data-test="text">4,096 text files</button>
-      </div>
-      <div id="timings" aria-live="polite" aria-atomic="true">
-        <div class="time">Quickleaf <strong id="ql-ms">30.1 ms</strong></div>
-        <div class="track-time"><div id="ql-bar"></div></div>
-        <div class="time">Windows File Explorer <strong id="win-ms">537.1 ms</strong></div>
-        <div class="track-time explorer"></div>
-      </div>
-      <p>Median of six paired trials on one Windows 11 PC. Shorter bars mean less waiting.</p>
-    </div>
-  </div>
-  <details><summary>How we compared the two apps</summary>
-    <p>Each app opened the same folder. The order alternated across six pairs per folder. We timed the open command until Windows UI Automation reported the first filename onscreen. Each folder was selected for one second before opening, which allowed Quickleaf to preload a preview. The apps used different navigation commands.</p>
-    <p>These trials used Quickleaf build afc6901, copies of one JPEG and one MP4, and empty text files. The timer excludes startup, screen painting, loading every filename and generating all thumbnails. The percentages compare unrounded medians. Other computers and folders can give different results.</p>
-    <p><a href="media.csv">4,000 media files (CSV)</a> &nbsp; &middot; &nbsp; <a href="navigation.csv">Small media and text folders (CSV)</a></p>
-  </details>
 </details>
-<section class="wrap stories">
-<a href="media.html"><b>Review a delivery</b>Watch a 33-second desktop walkthrough &rarr;</a>
-<a href="examples.html#tour"><b>Try three comparisons</b>Explore a chart, an invoice and an audio cue &rarr;</a>
-<a href="examples.html#formats"><b>Check file support</b>See tested operations and limits &rarr;</a>
-</section>
 <section class="download" id="download" aria-labelledby="download-title">
   <div class="wrap section">
-  <div class="copy"><img src="images/icon-192.png" width="80" height="80" alt=""><h2 id="download-title">Get Quickleaf.</h2><p>Free desktop beta <span id="version"></span>. No account required.</p>
+  <div class="copy"><img src="images/icon-192.png" width="80" height="80" alt=""><h2 id="download-title">Get Quickleaf.</h2><p>Free desktop beta<span id="version"></span>. No account required.</p>
   <div id="download-stat" hidden><strong id="download-total"></strong> package downloads <small>Across all releases, including automated checks</small></div>
   <div class="install"><a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">Installation guide</a><a href="https://github.com/joelneleber/quickleaf-releases/releases">All releases &amp; checksums</a></div></div>
   <div class="chooser"><div class="platform" role="group" aria-label="Operating system"><button data-os="Windows">Windows</button><button data-os="macOS">macOS</button><button data-os="Linux">Linux</button></div>
-  <div id="how"></div><div id="packages"></div><a href="https://github.com/joelneleber/quickleaf-releases/releases" id="official">Official downloads</a></div>
+  <div id="how"></div><div id="packages"></div><a href="https://github.com/joelneleber/quickleaf-releases/releases" id="official">View downloads on GitHub →</a></div>
   </div></section>
 <div class="wrap checks"><a id="sums" hidden>Download checksums</a><details hidden id="package-check">
 <summary>Check a downloaded package on this device</summary>
@@ -202,14 +240,15 @@
 </div><section class="wrap section" id="faq">
 <div class="tag">FAQ</div><h2>Before you install</h2><p><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Report a problem or suggest a change</a>. Reports are public. Leave out private files, paths and credentials.</p>
 <div class="questions">
+<details><summary>How do I compare files?</summary><p>Select several files and press <kbd>Enter</kbd> to open them together. For a quick look at just one, press <kbd>Space</kbd> and use the arrow keys to move through the folder. <a href="examples.html#browser">Walk through a comparison</a>.</p></details>
 <details><summary>Do I need an AI subscription?</summary><p>No. Browse, search and open files side by side on your desktop. For agent workflows, bring an MCP client and a model of your choice. Your provider may charge for model use.</p></details>
 <details><summary>Does Dissolve folders move my files?</summary><p>No. It combines files from nested folders into one view and shows each file’s original location.</p></details>
-<details><summary>What can my AI agent access?</summary><p>Connecting an agent is optional. Selected files grants the listed paths for the life of the server. Saved configurations grant them again on restart. Editing permission resets each time. All local files lets a trusted client browse folders and read files, including private files and mounted storage, until the server stops. The MCP tools cannot turn on editing. Clients may send data to remote models. Remove the configuration and stop the server to revoke access.</p></details>
+<details><summary>What can my AI agent access?</summary><p>Connecting an agent is optional. The <b>Selected files</b> setting grants access to the listed paths for the life of the server. Saved configurations grant them again on restart. Editing permission resets each time. The <b>All local files</b> setting lets a trusted client browse folders and read files, including private files and mounted storage, until the server stops. The MCP tools cannot turn on editing. Clients may send data to remote models. Remove the configuration and stop the server to revoke access.</p></details>
 <details><summary>What stays on my computer?</summary><p>Collections clear when you quit. Settings can persist. Under Settings &gt; Browsing, you can opt in to saving local folder tabs, pins and saved searches. Those paths and queries are stored in plain text. Local browsing can write settings and caches. Your MCP client decides where model requests go.</p></details>
 <details><summary>Which formats can I open?</summary><p>Quickleaf includes viewers for images, audio, video, PDFs, spreadsheets, office documents, EPUB, code, text and ZIP archives. All downloads include audio and video playback and PDF viewing.</p></details>
-<details><summary>How do updates work?</summary><p>Choose <b>Settings &gt; General &gt; Check for updates</b> to check once. Enable <b>Beta update notifications</b> for launch checks. Download and install each update manually. See the <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">installation guide</a>.</p></details>
+<details><summary>How do updates work?</summary><p>Choose <b>Settings &gt; General &gt; Check for updates</b> to check once. Enable <b>Beta update notifications</b> for launch checks. On compatible Windows installations, choose <b>Download and verify</b>, then <b>Install and restart on quit</b>. Finish your work and quit normally. For other platforms or changed libraries, download the full package. See the <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/INSTALL.md">installation guide</a>.</p></details>
 </div></section>
-</main><footer class="wrap"><a class="brand" href="#top"><img src="images/quickleaf-64.png" width="36" height="36" alt="">Quickleaf</a>
-<nav aria-label="Resources"><a href="#faq">FAQ</a><a href="agents.html">AI &amp; MCP</a><a href="media.html">Media review</a><a href="https://joelneleber.com/">Creator</a><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Feedback</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav></footer>
-<dialog id="enlarged"><div class="dialoghead"><span id="imagelabel"></span><button id="close" aria-label="Close enlarged view"><i data-icon="close"></i></button></div><div id="detail"></div></dialog>
+</main><footer class="wrap"><a class="brand" href="#top"><img src="images/icon-192.png" width="36" height="36" alt="">Quickleaf</a>
+<nav aria-label="Resources"><a href="#browse">Demo</a><a href="#tools">What’s new</a><a href="#speed">Speed</a><a href="#faq">FAQ</a><a href="agents.html">AI &amp; MCP</a><a href="media.html">Media review</a><a href="https://joelneleber.com/">Creator</a><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Feedback</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav></footer>
+<dialog id="enlarged" aria-labelledby="imagelabel"><div class="dialoghead"><span id="imagelabel"></span><button id="close" aria-label="Close enlarged view"><i data-icon="close"></i></button></div><div id="detail"></div></dialog>
 </body></html>

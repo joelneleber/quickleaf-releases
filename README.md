@@ -1,12 +1,14 @@
 # Quickleaf
 
-**Open your world. See what changed.**
+**Open your world.**
 
 [Visit Quickleaf](https://quickleaf.joelneleber.com/) · [Releases](https://github.com/joelneleber/quickleaf-releases/releases) · [Installation guide](INSTALL.md)
 
-Quickleaf is a desktop file browser for Windows, macOS and Linux. Select files and press **Enter** to compare them side by side. With Quickleaf 0.1.7 or later, connect an MCP agent to check the details and point you to the evidence.
+Quickleaf is a desktop file browser for Windows, macOS and Linux. Use **Dissolve folders** to gather files into one view without moving them. Press **Space** to preview a file, or select several and press **Enter** to compare them side by side.
 
-[Try the interactive examples](https://quickleaf.joelneleber.com/#tour) or [download the sample pack](https://quickleaf.joelneleber.com/examples/quickleaf-examples.zip).
+[Try the folder demo](https://quickleaf.joelneleber.com/#browse) · [Search 10,485 extensions](https://quickleaf.joelneleber.com/#types) · [See what changed in 0.4.0](https://quickleaf.joelneleber.com/#tools)
+
+[Try the interactive examples](https://quickleaf.joelneleber.com/examples.html#tour) or [download the sample pack](https://quickleaf.joelneleber.com/examples/quickleaf-examples.zip).
 
 ![Three dashboard exports and review notes open together in Quickleaf](images/dashboard.png)
 
@@ -16,7 +18,7 @@ Quickleaf is a desktop file browser for Windows, macOS and Linux. Select files a
 
 Use **Settings > AI assistants > Selected files** to share just the example inputs with your agent. Every session starts read-only. Only a click in Quickleaf can enable edited copies for that session. Check your client's data settings before sharing private files.
 
-This repository hosts the website and public downloads. The free public beta supports Windows x64 and ARM64, Apple Silicon and Intel Macs running macOS 13 or later. Beta 0.1.2 adds Linux x64 and ARM64 as AppImage and DEB packages. All downloads include audio, video and PDF support.
+This repository hosts the website and public downloads. The free public beta supports Windows x64 and ARM64, Apple Silicon and Intel Macs running macOS 13 or later. Linux x64 and ARM64 downloads come as AppImage and DEB packages. All downloads include audio, video and PDF support.
 
 Start with START-HERE.txt in the extracted samples. [Give feedback](https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md) using a public report without private data.
 

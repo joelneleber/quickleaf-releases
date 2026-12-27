@@ -19,7 +19,7 @@ function ledger(newer, selected) {
     `<table><caption>Matched increases</caption><thead><tr><th>Row</th><th>Invoice</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table>`);
 }
 function chart(name, label, issue) {
-  return pane(name+'.png',label,`<div class="plot"><img src="examples/${name}.png" alt="North reservoir, ${name==='release'?'84.6 L':'84.6 kL'}, ${name==='approved'?'with':'without'} Friday marker">${issue?'<i class="'+issue+'"></i>':''}</div>`);
+  return pane(name+'.png',label,`<div class="plot"><img width="660" height="320" src="examples/${name}.png" alt="North reservoir, ${name==='release'?'84.6 L':'84.6 kL'}, ${name==='approved'?'with':'without'} Friday marker">${issue?'<i class="'+issue+'"></i>':''}</div>`);
 }
 const tones = [[9,24,500],[40,61,750],[90,102,1000]];
 function recording(name, selected) {
@@ -72,11 +72,11 @@ function showCase(index) {
   choose(tabs,index);
   const job=cases[index];
   promptText.textContent=job.ask;
-  document.querySelector('#method').textContent=[
-    'In Invoices, find INV3677 in old.csv and new.csv. Check rows 1106 and 6835 against terms.docx. We matched the invoice column with objects.reconcile and used objects.search for the clause.',
+  const methods=[
+    '',
     'In Dashboard, compare approved.png, release.png and hotfix.png. Check the unit and Friday marker. We ran objects.visualdiff on all three pairs at threshold 12.',
     'In Audio, play control.wav and trial.wav separately at low volume. Listen for the middle tone. We compared objects.analyze tone regions using mono 8 kHz recordings and 1,024-sample windows.'
-  ][index];
+  ];
   options.replaceChildren();
   job.choices.forEach((choice,i)=>{
     const button=document.createElement('button');
@@ -84,12 +84,17 @@ function showCase(index) {
     button.onclick=()=>{
       choose(options,i);
       desk.innerHTML=job.render(i);
+      const [id,oldRow,,newRow]=invoices[i];
+      document.querySelector('#method').textContent=index===0
+        ? `In Invoices, find ${id} in old.csv at row ${oldRow} and new.csv at row ${newRow}, counting the header. Check its cap in terms.docx. We matched the invoice column with objects.reconcile and used objects.search for the clause.`
+        : methods[index];
     };
     options.append(button);
   });
   options.firstElementChild.click();
 }
 [...tabs.children].forEach((button,i)=>button.onclick=()=>showCase(i));
-showCase(0);
+const initialCase = new URLSearchParams(location.search).get('example');
+showCase(initialCase==='audio'?2:initialCase==='chart'?1:0);
 
 document.querySelector('#check-dashboard').addEventListener('click',()=>showCase(1));

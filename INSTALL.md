@@ -21,7 +21,9 @@ For the Linux build instructions and AppImage runtime sources, see Quickleaf-Lin
 
 ## Updates
 
-Choose **Settings > General > Check for updates** to check once. Enable **Beta update notifications** to check at launch. To update, quit Quickleaf and replace the old folder, app or AppImage with the new download. For a DEB installation, install the new DEB. No automatic software installation occurs.
+Choose **Settings > General > Check for updates** to check once. Enable **Beta update notifications** to check at launch. On compatible portable Windows installations, choose **Download and verify** and then **Install and restart on quit**. Finish editing and quit normally. Quickleaf keeps a backup of the previous executable. If verification fails, keep the existing installation and check the release source.
+
+For other platforms, read-only installations or runtime library changes, quit Quickleaf and replace the old folder, app or AppImage with the new download. For a DEB installation, install the new DEB. No automatic software installation occurs.
 
 ## Included libraries
 

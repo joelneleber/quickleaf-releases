@@ -31,9 +31,9 @@ function enablePackageCheck(version, files, packages) {
 
 let packagesList=[],base='';
 const setup={
- Windows:'Choose x64 for Intel or AMD, or ARM64 for Windows on Arm. Extract the entire ZIP. This beta is unsigned and Windows may block it. Keep security protections enabled.',
+ Windows:'Choose x64 for Intel or AMD, or ARM64 for Windows on Arm. This beta is unsigned and Windows may block it. Verify the ZIP, extract the entire folder and open quickleaf.exe. Keep security protections enabled.',
  macOS:'Requires macOS 13 or later. Check About This Mac for your chip. The beta is ad hoc signed and unnotarized. macOS may block it. Keep security protections enabled.',
- Linux:'Requires a desktop with glibc 2.36 or newer. Make the AppImage executable or install the DEB on Debian or Ubuntu.'
+ Linux:'Requires a desktop with glibc 2.36 or newer and ALSA. Make the AppImage executable or install the DEB on Debian or Ubuntu.'
 };
 function choose(os){
  all('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
@@ -44,6 +44,7 @@ function choose(os){
   const arch=os==='macOS'?name.includes('Intel')?'Intel Mac':'Apple Silicon':name.includes('arm64')?'ARM64':'Intel / AMD x64';
   const format=name.split('.').pop();
   const link=textEl('a',arch,'pkg');link.href=base+name;
+  link.setAttribute('aria-label','Download Quickleaf for '+os+' '+arch+' ('+format+')');
   link.append(textEl('span','Download '+(format==='AppImage'?format:format.toUpperCase()),''));
   packages.append(link);
  }
@@ -56,7 +57,7 @@ const isMobile=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||(/Mac/.t
 choose(isMobile?'Windows':/Mac/i.test(platform)?'macOS':/linux/i.test(platform)?'Linux':'Windows');
 
 async function showDownloads(){
-  if (location.protocol === 'http:' && location.hostname !== 'localhost') return;
+  if (location.protocol === 'http:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return;
   const repo = 'joelneleber/quickleaf-releases';
   const response = await fetch('./beta.json', {credentials:'omit', cache:'no-store'});
   if (!response.ok) throw new Error('Beta check failed');
@@ -76,7 +77,7 @@ async function showDownloads(){
   const valid=name=>/^[a-f0-9]{64}$/.test(files[name]);
   if(!names.every(valid)) throw new Error('Missing package');
   packagesList=names;
-  $('#version').textContent=version;
+  $('#version').textContent=' '+version;
   $('#sums').href=base+'SHA256SUMS';
   $('#sums').hidden=false;
   if(valid('Quickleaf-media-sources.zip')) $('#media-source').href=base+'Quickleaf-media-sources.zip';

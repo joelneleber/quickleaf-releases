@@ -6,1012 +6,11 @@ function restoreLink() {
 restoreLink();
 window.addEventListener('hashchange',restoreLink);
 const localArt={"forest.webp": "images/forest.webp", "icon-192.png": "images/icon-192.png", "favicon-32x32.png": "images/favicon-32x32.png", "files.png": "images/files.png", "video.png": "images/video.png", "mixed.webp": "images/mixed.webp", "data.png": "images/data.png", "quickleaf-64.png": "images/quickleaf-64.png", "dissolve.png": "images/dissolve.png"};
-const catalog = [
-["3dl","Data","Autodesk color lookup table"],
-["3g2","Video",""],
-["3gp","Video",""],
-["3gpp","Video",""],
-["7z","Archive",""],
-["aac","Audio",""],
-["abc","Data","ABC music notation"],
-["abw","Legacy","AbiWord document"],
-["ac","Data","AC3D polygon"],
-["ac3","Audio",""],
-["ac4","Audio",""],
-["acb","Design","Adobe color book"],
-["aco","Design","Photoshop swatches"],
-["act","Design","Adobe color table"],
-["ada","Code","Ada"],
-["adb","Code","Ada body"],
-["adjlist","Data","Graph adjacency list"],
-["adoc","Project","AsciiDoc article"],
-["ads","Code","Ada specification"],
-["adts","Audio",""],
-["afm","Data","Adobe font metrics"],
-["agda","Code","Agda"],
-["ahk","Code",""],
-["ai","Design","PostScript illustration"],
-["aif","Audio",""],
-["aifc","Audio",""],
-["aiff","Audio",""],
-["alac","Audio",""],
-["alc","Science","Alchemy format"],
-["amf","Engineering","Additive manufacturing geometry"],
-["amr","Audio",""],
-["ape","Audio",""],
-["appxmanifest","Developer","Windows app manifest"],
-["ar","Legacy","Unix ar archive"],
-["arff","Data","Weka attribute relation table"],
-["arrow","Database","Arrow IPC table"],
-["arw","Image",""],
-["as","Code","ActionScript"],
-["asc","Data","Esri ASCII grid"],
-["asciidoc","Project","AsciiDoc guide"],
-["ase","Design","Adobe swatch exchange"],
-["asf","Video",""],
-["aspx","Project","ASP.NET Web Forms"],
-["ass","Data","Advanced SubStation Alpha"],
-["astro","Project","Astro component"],
-["asx","Music","Windows Media metafile"],
-["asy","Engineering","LTspice symbol"],
-["atom","Project","Atom syndication feed"],
-["atsp","Science","TSPLIB ATSP"],
-["au","Audio",""],
-["automount","Developer","systemd automount"],
-["aux","Publishing","LaTeX reference data"],
-["av1","Video",""],
-["avi","Video",""],
-["avif","Image",""],
-["avpr","Database","Avro protocol"],
-["avsc","Database","Avro schema"],
-["axaml","Developer","Avalonia interface"],
-["bas","Code","Visual Basic module"],
-["bash","Code",""],
-["bat","Code",""],
-["bbl","Publishing","BibTeX bibliography output"],
-["bdf","Data","Bitmap Distribution Format"],
-["bed","Data","BED intervals"],
-["bedgraph","Data","BedGraph signal"],
-["bgf","Science","MSI BGF format"],
-["bib","Project","BibTeX bibliography"],
-["bibtex","Publishing","BibTeX references"],
-["bilw","Mapping","Raster world file"],
-["bin","Binary",""],
-["bln","Data","Surfer blanking polygon"],
-["blp","Design","Blizzard texture"],
-["blw","Mapping","Raster world file"],
-["bmp","Image",""],
-["bmpw","Mapping","Raster world file"],
-["bpw","Mapping","Raster world file"],
-["brd","Engineering","EAGLE board"],
-["bson","Database","BSON document"],
-["bvh","Data","Biovision motion capture"],
-["bw","Design","SGI L"],
-["bz2","Legacy","Bzip2 compressed file"],
-["c","Code",""],
-["cab","Legacy","Microsoft Cabinet"],
-["caf","Audio",""],
-["can","Science","Canonical SMILES format"],
-["cb7","Legacy","7-Zip comic book"],
-["cbor","Database","CBOR document"],
-["cbr","Legacy","RAR comic book"],
-["cbt","Legacy","Tar comic book"],
-["cbz","Legacy","ZIP comic book"],
-["cc","Code","C++"],
-["cdl","Data","NetCDF Common Data Language"],
-["cff","Publishing","Compact Font Format"],
-["cfg","Code",""],
-["cif","Data","Crystallographic information"],
-["cir","Engineering","SPICE netlist"],
-["cjs","Code",""],
-["ckt","Engineering","SPICE netlist"],
-["cl","Code","Common Lisp"],
-["clj","Code","Clojure"],
-["cljc","Code","Clojure portable source"],
-["cljs","Code","ClojureScript"],
-["cls","Project","LaTeX document class"],
-["clu","Science","Pajek partition"],
-["cmake","Project","CMake module"],
-["cmd","Code",""],
-["cml","Science","Chemical Markup Language"],
-["cnc","Engineering","G-code paths"],
-["cnf","Project","MySQL client options"],
-["code-snippets","Developer","VS Code snippets"],
-["code-workspace","Project","Visual Studio Code workspace"],
-["coffee","Code","CoffeeScript"],
-["col","Science","DIMACS graph coloring"],
-["colorscheme","Design","Konsole color scheme"],
-["comp","Project","GLSL compute shader"],
-["conf","Project","HOCON configuration"],
-["config","Project",".NET application configuration"],
-["cp","Code","C++"],
-["cpg","Mapping","Shapefile code page"],
-["cpio","Legacy","Unix CPIO archive"],
-["cpp","Code","C++"],
-["cppm","Code","C++20 module"],
-["cr","Code","Crystal"],
-["cr2","Image",""],
-["cr3","Image",""],
-["creole","Project","WikiCreole"],
-["cs","Code","C#"],
-["csd","Music","Csound score and orchestra"],
-["cshtml","Project","Razor view"],
-["csl","Publishing","Citation Style Language"],
-["csp","Data","CineSpace color lookup table"],
-["csproj","Project","C# project"],
-["css","Code",""],
-["cssr","Science","CSD CSSR format"],
-["csv","Spreadsheet",""],
-["csvw","Database","CSV metadata"],
-["csx","Code","C# script"],
-["cts","Code","TypeScript CommonJS"],
-["cu","Code","CUDA C++"],
-["cua","Science","Harwell-Boeing sparse matrix"],
-["cube","Data","IRIDAS color lookup table"],
-["cue","Music","Cue sheet"],
-["cuh","Code","CUDA C++ header"],
-["cup","Data","SeeYou waypoints"],
-["cur","Image",""],
-["cxx","Code","C++"],
-["cxxm","Code","C++20 module"],
-["czml","Mapping","Cesium scene"],
-["d","Code","D"],
-["dae","Engineering","COLLADA scene"],
-["dart","Code","Dart"],
-["dat","Science","AMPL parameters"],
-["data","Science","C4.5 observations"],
-["db","Database","SQLite database"],
-["db3","Database","SQLite database"],
-["dbf","Database","dBASE table"],
-["dbk","Publishing","DocBook article"],
-["dbml","Database","DBML table"],
-["dcx","Design","Multi-page PCX"],
-["dds","Image",""],
-["deb","Legacy","Debian binary package"],
-["desktop","Project","Desktop directory metadata"],
-["dff","Music","DSDIFF sound"],
-["di","Code","D interface"],
-["dib","Image",""],
-["dif","Database","Data Interchange Format"],
-["diff","Developer","Unified diff"],
-["dimacs","Science","DIMACS satisfiability"],
-["dist","Data","PHYLIP distance matrix"],
-["dita","Project","DITA topic"],
-["ditamap","Project","DITA map"],
-["dl","Data","UCINET adjacency matrix"],
-["dng","Image",""],
-["doc","Document",""],
-["dockerignore","Developer","Docker context exclusions"],
-["docx","Document","Word"],
-["dot","Science","Graphviz graph"],
-["dotx","Legacy","Word template"],
-["drl","Engineering","Excellon drill map"],
-["dsf","Music","DSD stream file"],
-["dsv","Database","Delimited records"],
-["dtd","Project","XML document type definition"],
-["dts","Audio",""],
-["dust","Project","Dust.js template"],
-["dv","Video",""],
-["dvr-ms","Video",""],
-["dx","Science","JCAMP-DX spectrum"],
-["dxf","Data","Drawing Exchange Format"],
-["dzn","Science","MiniZinc data"],
-["eac3","Audio",""],
-["ecsv","Data","Enhanced character-separated values"],
-["edge","Data","TetGen edge list"],
-["edgelist","Data","Network edge pairs"],
-["editorconfig","Developer","EditorConfig rules"],
-["edl","Data","CMX 3600 edit list"],
-["ejs","Project","Embedded JavaScript template"],
-["el","Code","Emacs Lisp"],
-["ele","Data","TetGen tetrahedra"],
-["elm","Code","Elm"],
-["eml","Legacy","Internet message"],
-["emlx","Legacy","Apple Mail message"],
-["ent","Science","Protein Data Bank format"],
-["entitlements","Developer","Apple app entitlements"],
-["env","Project","Dotenv settings"],
-["enw","Publishing","EndNote tagged references"],
-["eps","Design","Encapsulated PostScript"],
-["eps2","Design","Encapsulated PostScript"],
-["eps3","Design","Encapsulated PostScript"],
-["epsf","Design","Encapsulated PostScript"],
-["epsi","Design","Encapsulated PostScript"],
-["epub","Document",""],
-["erb","Project","Embedded Ruby template"],
-["erl","Code","Erlang"],
-["es","Code","ECMAScript"],
-["es6","Code","ECMAScript"],
-["ex","Code","Elixir"],
-["example","Code",""],
-["exc","Engineering","Excellon drill map"],
-["exe","Windows",""],
-["exr","Image",""],
-["exs","Code","Elixir"],
-["exyz","Science","Extended XYZ cartesian coordinates format"],
-["f","Code","Fortran fixed form"],
-["f03","Code","Fortran free form"],
-["f08","Code","Fortran free form"],
-["f18","Code","Fortran free form"],
-["f4v","Video",""],
-["f77","Code","Fortran fixed form"],
-["f90","Code","Fortran free form"],
-["f95","Code","Fortran free form"],
-["face","Data","TetGen boundary faces"],
-["fb2","Legacy","FictionBook"],
-["fea","Publishing","OpenType feature definition"],
-["feather","Database","Feather columnar data"],
-["ffmeta","Music","FFmpeg metadata"],
-["ffmetadata","Music","FFmpeg metadata"],
-["fit","Science","FITS astronomy image"],
-["fits","Science","FITS astronomy image"],
-["flac","Audio",""],
-["flv","Video",""],
-["fnt","Publishing","BMFont character metrics"],
-["fo","Project","XSL formatting objects"],
-["fodg","Legacy","Flat OpenDocument graphics"],
-["fodp","Legacy","Flat OpenDocument presentation"],
-["fods","Legacy","Flat OpenDocument spreadsheet"],
-["fodt","Legacy","Flat OpenDocument text"],
-["for","Code","Fortran fixed form"],
-["forth","Code","Forth"],
-["fract","Science","Free Form Fractional format"],
-["frag","Project","GLSL fragment shader"],
-["frt","Code","Forth"],
-["fs","Code","F#"],
-["fsi","Code","F# signature"],
-["fsproj","Project","F# project"],
-["fsx","Code","F# script"],
-["fth","Code","Forth"],
-["ftl","Project","FreeMarker template"],
-["fts","Science","FITS astronomy image"],
-["fun","Code","Standard ML functor"],
-["g","Engineering","G-code paths"],
-["g1","Engineering","Gerber inner copper 1"],
-["g2","Engineering","Gerber inner copper 2"],
-["g3","Engineering","Gerber inner copper 3"],
-["g4","Engineering","Gerber inner copper 4"],
-["g6","Data","Graph6 graph collection"],
-["gamin","Science","GAMESS Input"],
-["gau","Science","Gaussian Input"],
-["gbl","Engineering","Gerber bottom copper"],
-["gbo","Engineering","Gerber bottom legend"],
-["gbp","Engineering","Gerber bottom paste"],
-["gbr","Engineering","Gerber artwork"],
-["gbs","Engineering","Gerber bottom solder mask"],
-["gc","Engineering","G-code paths"],
-["gco","Engineering","G-code paths"],
-["gcode","Engineering","G-code paths"],
-["gd","Code","GDScript"],
-["gdf","Data","GUESS graph data"],
-["geojson","Data","GeoJSON"],
-["geojsonl","Mapping","GeoJSON sequence"],
-["geojsons","Mapping","GeoJSON sequence"],
-["geom","Project","GLSL geometry shader"],
-["georss","Mapping","GeoRSS"],
-["geotiff","Mapping","GeoTIFF"],
-["ger","Engineering","Gerber photoplot"],
-["gexf","Science","GEXF network"],
-["gff3","Data","General Feature Format 3"],
-["gfs","Mapping","GML feature schema"],
-["gfw","Mapping","Raster world file"],
-["ggr","Design","GIMP gradient"],
-["gif","Image",""],
-["gifw","Mapping","Raster world file"],
-["gitconfig","Developer","Git configuration"],
-["gitignore","Developer","Git ignore rules"],
-["gitmodules","Developer","Git submodules"],
-["gjc","Science","Gaussian Input"],
-["gjf","Science","Gaussian Input"],
-["gko","Engineering","Gerber outline"],
-["glade","Developer","GTK interface"],
-["gleam","Code","Gleam"],
-["glif","Publishing","UFO glyph outline"],
-["glsl","Project","GLSL fragment shader"],
-["gltf","Data","glTF scene"],
-["glyphs","Publishing","Glyphs font source"],
-["gm1","Engineering","Gerber mechanical 1"],
-["gml","Data","Graph Modeling Language"],
-["gmt","Data","GMT multisegment line"],
-["gnumeric","Legacy","Gnumeric spreadsheet"],
-["go","Code","Go"],
-["gpl","Data","GIMP color palette"],
-["gpr","Science","Ghemical format"],
-["gpx","Mapping","GPS exchange"],
-["gql","Project","GraphQL query"],
-["gradle","Project","Gradle build script"],
-["graph","Science","METIS adjacency graph"],
-["graphml","Science","GRAPHML network"],
-["graphql","Project","GraphQL schema"],
-["grd","Data","Surfer ASCII grid"],
-["gro","Data","GROMACS coordinate snapshot"],
-["groovy","Code","Groovy"],
-["gs","Code","Google Apps Script"],
-["gsh","Code","Groovy"],
-["gtf","Data","Gene Transfer Format"],
-["gtl","Engineering","Gerber top copper"],
-["gto","Engineering","Gerber top legend"],
-["gtp","Engineering","Gerber top paste"],
-["gts","Engineering","Gerber top solder mask"],
-["gv","Science","Graphviz graph"],
-["gvy","Code","Groovy"],
-["gy","Code","Groovy"],
-["gz","Archive",""],
-["gzmat","Science","Gaussian Z-Matrix Input"],
-["h","Code",""],
-["h264","Video",""],
-["h265","Video",""],
-["haml","Project","Haml template"],
-["handlebars","Project","Handlebars conditional"],
-["har","Database","HTTP archive"],
-["hb","Science","Harwell-Boeing sparse matrix"],
-["hbs","Project","Handlebars list"],
-["hcl","Developer","HashiCorp configuration"],
-["hdp","Image",""],
-["hdr","Image",""],
-["heic","Image","HEIF image"],
-["heif","Image",""],
-["hevc","Video",""],
-["hex","Data","Lospec hex palette"],
-["hh","Code","C++ header"],
-["hin","Science","HyperChem HIN format"],
-["hkl","Science","SHELX reflections"],
-["hlsl","Project","HLSL pixel shader"],
-["hpg","Engineering","HP-GL plot"],
-["hpgl","Engineering","HP-GL plot"],
-["hpgl2","Engineering","HP-GL plot"],
-["hpl","Engineering","HP-GL plot"],
-["hpp","Code",""],
-["hrl","Code","Erlang header"],
-["hs","Code","Haskell"],
-["htm","Code",""],
-["html","Code",""],
-["hx","Code","Haxe"],
-["hxx","Code","C++ header"],
-["icb","Design","Truevision Targa"],
-["icc","Design","ICC sRGB color profile"],
-["icm","Design","ICC sRGB color profile"],
-["icml","Publishing","InCopy markup"],
-["icns","Design","Apple icon"],
-["ico","Image",""],
-["ics","Legacy","Calendar event"],
-["idr","Code","Idris"],
-["idx","Publishing","LaTeX index entries"],
-["ifb","Legacy","Calendar freebusy"],
-["ifc","Engineering","IFC building geometry"],
-["ifcxml","Engineering","IFC XML geometry"],
-["iff","Design","Amiga planar bitmap"],
-["igc","Mapping","Glider flight log"],
-["ilbm","Design","Amiga planar bitmap"],
-["ily","Music","LilyPond music fragment"],
-["im","Design","Image Tools raster"],
-["iml","Project","IntelliJ module"],
-["inchi","Data","International Chemical Identifier"],
-["ind","Publishing","MakeIndex output"],
-["ini","Code",""],
-["inl","Code","C++ inline implementation"],
-["ins","Science","SHELX crystal instructions"],
-["ipac","Data","IPAC astronomical table"],
-["ipp","Code","C++ template implementation"],
-["itermcolors","Design","iTerm2 color preset"],
-["ixx","Code","C++20 module"],
-["j2","Project","Jinja2 text"],
-["j2c","Design","JPEG 2000 codestream"],
-["j2k","Design","JPEG 2000 codestream"],
-["j2w","Mapping","Raster world file"],
-["jade","Project","Jade template"],
-["jar","Legacy","Java archive"],
-["jats","Publishing","Journal article XML"],
-["java","Code",""],
-["jcamp","Science","JCAMP-DX spectrum"],
-["jdx","Data","JCAMP-DX spectrum"],
-["jfif","Image",""],
-["jgw","Mapping","Raster world file"],
-["jgwx","Mapping","Raster world file"],
-["jinja","Project","Jinja template"],
-["jinja2","Project","Jinja2 HTML"],
-["jl","Code","Julia"],
-["jng","Design","JPEG network graphics"],
-["jp2","Design","JPEG 2000 image"],
-["jpc","Design","JPEG 2000 codestream"],
-["jpeg","Image",""],
-["jpf","Design","JPEG 2000 image"],
-["jpg","Image",""],
-["jpgw","Mapping","Raster world file"],
-["jpw","Mapping","Raster world file"],
-["jpx","Design","JPEG 2000 image"],
-["js","Code","JavaScript"],
-["json","Text",""],
-["json5","Database","JSON5 settings"],
-["jsonc","Code",""],
-["jsonl","Text",""],
-["jsonld","Database","JSON linked data"],
-["jsonlines","Database","Line-delimited JSON"],
-["jsonschema","Database","JSON Schema"],
-["jsonseq","Database","JSON text sequence"],
-["jsp","Project","JavaServer Pages view"],
-["jsx","Code",""],
-["jxr","Image",""],
-["kar","Music","MIDI karaoke"],
-["kbm","Music","Scala keyboard mapping"],
-["kicad_dru","Engineering","KiCad design rules"],
-["kicad_mod","Engineering","KiCad footprint"],
-["kicad_pcb","Engineering","KiCad board"],
-["kicad_sch","Engineering","KiCad schematic"],
-["kicad_sym","Engineering","KiCad symbol library"],
-["kicad_wks","Engineering","KiCad drawing sheet"],
-["kml","Mapping","Keyhole Markup Language"],
-["kmz","Mapping","Keyhole Markup Language package"],
-["krn","Data","Humdrum kern score"],
-["kt","Code","Kotlin"],
-["kts","Code","Kotlin script"],
-["lab","Data","Timed audio labels"],
-["las","Data","Log ASCII Standard well profile"],
-["latex","Publishing","LaTeX source"],
-["launch","Project","Eclipse launch settings"],
-["lbm","Design","Amiga planar bitmap"],
-["ldif","Legacy","LDAP interchange"],
-["lean","Code","Lean"],
-["less","Project","Less stylesheet"],
-["lib","Engineering","SPICE subcircuits"],
-["liblinear","Science","Sparse feature vectors"],
-["libsvm","Data","LIBSVM feature rows"],
-["link","Developer","systemd link settings"],
-["liquid","Project","Liquid template"],
-["lisp","Code","Common Lisp"],
-["lnk","Windows","Windows shortcut"],
-["loc","Mapping","GPS waypoint"],
-["lock","Code",""],
-["lof","Publishing","LaTeX list of figures"],
-["log","Text",""],
-["lot","Publishing","LaTeX list of tables"],
-["lp","Science","Linear programming model"],
-["lrc","Data","Timestamped lyrics"],
-["lsp","Code","Common Lisp"],
-["ltx","Project","LaTeX letter"],
-["lua","Code","Lua"],
-["luau","Code","Luau"],
-["ly","Music","LilyPond score"],
-["lzh","Legacy","LHA archive"],
-["lzma","Legacy","LZMA stream"],
-["m","Code","Objective-C"],
-["m1v","Video",""],
-["m2t","Video",""],
-["m2ts","Video",""],
-["m2v","Video",""],
-["m3u","Music","Extended M3U playlist"],
-["m3u8","Music","Extended M3U playlist"],
-["m4a","Audio",""],
-["m4b","Audio",""],
-["m4v","Video",""],
-["mak","Project","NMake rules"],
-["man","Project","roff manual page"],
-["manifest","Developer","Windows assembly manifest"],
-["map","Mapping","MapServer configuration"],
-["markdown","Text",""],
-["mat","Science","MATLAB 4 matrix"],
-["maxhelp","Music","Max help patch"],
-["maxpat","Music","Max patch"],
-["maxproj","Music","Max project"],
-["mbox","Legacy","Mailbox archive"],
-["mbtiles","Database","MBTiles map database"],
-["md","Text","Markdown"],
-["mdl","Science","MDL MOL format"],
-["mdown","Text",""],
-["mdx","Text",""],
-["mediawiki","Project","MediaWiki markup"],
-["mei","Music","Music Encoding Initiative"],
-["mesh","Data","Medit tetrahedral mesh"],
-["mf","Publishing","METAFONT glyph program"],
-["mht","Legacy","MIME web archive"],
-["mhtml","Legacy","MIME web archive"],
-["mid","Data","MapInfo attributes"],
-["midi","Music","Standard MIDI sequence"],
-["midicsv","Data","MIDI event table"],
-["mif","Data","MapInfo geometry"],
-["mjml","Project","MJML email layout"],
-["mjpeg","Video",""],
-["mjpg","Video",""],
-["mjs","Code",""],
-["mk","Project","GNU Make include"],
-["mka","Audio",""],
-["mkd","Text",""],
-["mkdn","Text",""],
-["mkv","Video",""],
-["ml","Code","OCaml"],
-["ml2","Science","Sybyl Mol2 format"],
-["mli","Code","OCaml interface"],
-["mm","Code","Objective-C++"],
-["mml","Publishing","MathML expression"],
-["mmp","Music","LMMS project"],
-["mmpz","Music","Compressed LMMS project"],
-["mng","Design","Multiple-image network graphics"],
-["mod","Music","ProTracker module"],
-["mods","Publishing","Library of Congress MODS"],
-["mol","Data","MDL molfile"],
-["mol2","Data","Tripos molecular coordinates"],
-["molden","Science","Molden format"],
-["molf","Science","Molden format"],
-["mopcrt","Science","MOPAC Cartesian format"],
-["mopin","Science","MOPAC Internal"],
-["mount","Developer","systemd mount"],
-["mov","Video",""],
-["mp1","Audio",""],
-["mp2","Audio",""],
-["mp3","Audio",""],
-["mp4","Video",""],
-["mpa","Audio",""],
-["mpack","Database","MessagePack document"],
-["mpeg","Video",""],
-["mpegts","Video",""],
-["mpf","Engineering","G-code paths"],
-["mpg","Video",""],
-["mpl2","Data","MPL2 subtitles"],
-["mpo","Design","Multi-picture JPEG"],
-["mps","Science","Mathematical Programming System"],
-["mpv","Video",""],
-["mscx","Music","MuseScore score"],
-["mscz","Music","Compressed MuseScore"],
-["msgpack","Database","MessagePack document"],
-["msh","Data","Gmsh mesh"],
-["msi","Windows",""],
-["msp","Design","Microsoft Paint bitmap"],
-["mtl","Engineering","Wavefront materials"],
-["mts","Video",""],
-["mtx","Data","Matrix Market sparse matrix"],
-["musicxml","Music","MusicXML score"],
-["mustache","Project","Mustache template"],
-["mxf","Video",""],
-["mxl","Music","Compressed MusicXML"],
-["mzn","Science","MiniZinc model"],
-["n3","Database","Notation3 graph"],
-["names","Science","C4.5 attribute definitions"],
-["nav","Publishing","Beamer navigation data"],
-["nbib","Publishing","MEDLINE tagged references"],
-["nc","Engineering","G-code paths"],
-["ncc","Engineering","G-code paths"],
-["ncx","Publishing","EPUB navigation control"],
-["ndjson","Text",""],
-["nef","Image",""],
-["neigh","Data","TetGen neighbor table"],
-["net","Data","Pajek network"],
-["netdev","Developer","systemd virtual device"],
-["netlist","Engineering","SPICE netlist"],
-["network","Developer","systemd network settings"],
-["nex","Data","NEXUS tree collection"],
-["ngc","Engineering","G-code paths"],
-["nim","Code","Nim"],
-["ninja","Project","Ninja build manifest"],
-["njk","Project","Nunjucks template"],
-["nme","Mapping","NMEA position report"],
-["nmea","Data","NMEA position fixes"],
-["node","Data","TetGen vertex table"],
-["npmignore","Developer","npm package exclusions"],
-["npy","Science","NumPy array"],
-["nq","Database","N-Quads graph"],
-["nrw","Image",""],
-["nt","Database","N-Triples graph"],
-["nuspec","Developer","NuGet package manifest"],
-["nw","Science","NWChem input format"],
-["nwk","Data","Newick tree"],
-["obj","Data","Wavefront mesh"],
-["odf","Legacy","OpenDocument formula"],
-["odg","Legacy","OpenDocument graphics"],
-["odin","Code","Odin"],
-["odp","Document","OpenDocument presentation"],
-["ods","Spreadsheet","OpenDocument spreadsheet"],
-["odt","Document","OpenDocument text"],
-["off","Data","Object File Format"],
-["oga","Audio",""],
-["ogg","Audio",""],
-["ogv","Video",""],
-["opb","Science","Pseudo-Boolean optimization"],
-["opf","Publishing","Open Packaging Format"],
-["opml","Project","OPML outline"],
-["opus","Audio",""],
-["ora","Design","OpenRaster layered image"],
-["orc","Database","ORC columnar data"],
-["orcainp","Science","ORCA input format"],
-["orf","Image",""],
-["org","Project","Org mode"],
-["osc","Mapping","OpenStreetMap change"],
-["osm","Mapping","OpenStreetMap"],
-["otc","Publishing","OpenType collection"],
-["otf","Publishing","OpenType CFF font"],
-["otg","Legacy","OpenDocument graphics template"],
-["otp","Legacy","OpenDocument presentation template"],
-["ots","Legacy","OpenDocument spreadsheet template"],
-["ott","Legacy","OpenDocument text template"],
-["ov2","Mapping","TomTom points of interest"],
-["owl","Database","OWL vocabulary"],
-["p","Code","Pascal"],
-["pal","Data","JASC color palette"],
-["pam","Image",""],
-["parquet","Database","Parquet columnar data"],
-["pas","Code","Pascal"],
-["pat","Design","GIMP pattern"],
-["patch","Developer","Unified patch"],
-["path","Developer","systemd path"],
-["pax","Legacy","POSIX extended archive"],
-["pbm","Image",""],
-["pcd","Data","Point Cloud Data"],
-["pcss","Project","PostCSS nested stylesheet"],
-["pcx","Design","PC Paintbrush"],
-["pd","Music","Pure Data patch"],
-["pdb","Data","Protein Data Bank coordinates"],
-["pdbqt","Science","AutoDock PDBQT format"],
-["pdf","Document",""],
-["pef","Image",""],
-["pfm","Design","Portable float map"],
-["pgm","Image",""],
-["pgw","Mapping","Raster world file"],
-["pgwx","Mapping","Raster world file"],
-["php","Code",""],
-["pl","Code","Perl"],
-["plist","Project","Apple property list"],
-["pls","Music","PLS playlist"],
-["plt","Data","OziExplorer track"],
-["ply","Data","Stanford polygon mesh"],
-["pm","Code","Perl module"],
-["png","Image",""],
-["pngw","Mapping","Raster world file"],
-["pnm","Image",""],
-["po","Developer","Gettext translations"],
-["pod","Project","Plain Old Documentation"],
-["poly","Data","Triangle planar boundary"],
-["pom","Project","Maven project object model"],
-["poscar","Data","VASP crystal geometry"],
-["postcss","Project","PostCSS custom media"],
-["pot","Developer","Gettext catalog template"],
-["potx","Legacy","PowerPoint template"],
-["pp","Code","Pascal"],
-["pp3","Design","RawTherapee processing profile"],
-["ppm","Image",""],
-["ppsx","Legacy","PowerPoint slideshow"],
-["ppt","Document",""],
-["pptx","Document","PowerPoint"],
-["pqr","Science","PQR format"],
-["prefs","Project","Eclipse preferences"],
-["pri","Project","qmake project include"],
-["prisma","Database","Prisma model"],
-["prj","Data","Coordinate reference system"],
-["prn","Database","Fixed width records"],
-["pro","Code","Prolog"],
-["proj","Mapping","PROJ coordinate reference system"],
-["proj4","Mapping","PROJ coordinate reference system"],
-["projjson","Mapping","PROJJSON"],
-["properties","Project","Java properties"],
-["props","Project","MSBuild properties"],
-["proto","Database","Protocol Buffers schema"],
-["ps","Design","PostScript"],
-["ps1","Code","PowerShell"],
-["ps2","Design","PostScript"],
-["ps3","Design","PostScript"],
-["psb","Design","Photoshop large document"],
-["psd","Design","Photoshop document"],
-["psv","Database","Pipe-separated records"],
-["pts","Data","Laser scan points"],
-["pug","Project","Pug template"],
-["purs","Code","PureScript"],
-["pvd","Engineering","ParaView collection"],
-["pvti","Engineering","Parallel VTK ImageData"],
-["pvtp","Engineering","Parallel VTK PolyData"],
-["pvtr","Engineering","Parallel VTK RectilinearGrid"],
-["pvts","Engineering","Parallel VTK StructuredGrid"],
-["pvtu","Engineering","Parallel VTK UnstructuredGrid"],
-["pxd","Code","Cython declarations"],
-["pxi","Code","Cython include"],
-["py","Code","Python"],
-["pyi","Code","Python type stub"],
-["pyx","Code","Cython"],
-["qbs","Project","Qt Build Suite project"],
-["qcin","Science","Q-Chem input format"],
-["qgs","Mapping","QGIS project"],
-["qgz","Mapping","QGIS project package"],
-["qlr","Mapping","QGIS layer definition"],
-["qoi","Image",""],
-["qpj","Mapping","QGIS coordinate system"],
-["qpt","Mapping","QGIS layout template"],
-["qrc","Project","Qt resource collection"],
-["qss","Design","Qt style sheet"],
-["r","Code","R"],
-["ra","Audio",""],
-["raf","Image",""],
-["raku","Code","Raku"],
-["rakumod","Code","Raku module"],
-["rar","Archive",""],
-["ras","Design","Sun raster"],
-["raw","Image","Headerless raw data"],
-["rb","Code","Ruby"],
-["rdf","Database","RDF vocabulary"],
-["rdfs","Database","RDFS vocabulary"],
-["re","Code","ReasonML"],
-["reb","Code","Rebol"],
-["red","Code","Red"],
-["rei","Code","ReasonML interface"],
-["res","Code","ReScript"],
-["resi","Code","ReScript interface"],
-["resw","Developer","Windows resource strings"],
-["resx","Developer",".NET resource strings"],
-["rgb","Design","SGI RGB"],
-["rgba","Design","SGI RGBA"],
-["ris","Publishing","RIS reference exchange"],
-["rkt","Code","Racket"],
-["rm","Video",""],
-["rmi","Music","RIFF MIDI"],
-["rmvb","Video",""],
-["rng","Project","RELAX NG schema"],
-["rpp","Music","REAPER project"],
-["rq","Project","SPARQL ask query"],
-["rra","Science","Harwell-Boeing sparse matrix"],
-["rs","Code","Rust"],
-["rsa","Science","Harwell-Boeing sparse matrix"],
-["rss","Project","RSS 2.0 feed"],
-["rst","Project","reStructuredText"],
-["rtf","Document","Rich Text Format"],
-["rua","Science","Harwell-Boeing sparse matrix"],
-["rw2","Image",""],
-["s1p","Data","Touchstone reflection data"],
-["s2p","Data","Touchstone transmission data"],
-["s3db","Database","SQLite database"],
-["s3p","Data","Touchstone splitter data"],
-["s4p","Data","Touchstone four-port data"],
-["s6","Data","Sparse6 graph collection"],
-["sass","Project","Indented Sass"],
-["sbv","Data","SubViewer caption pairs"],
-["sc","Code","Scala script"],
-["scad","Engineering","OpenSCAD model"],
-["scala","Code","Scala"],
-["scc","Data","Scenarist closed captions"],
-["sch","Project","Schematron rules"],
-["scl","Data","Scala tuning scale"],
-["scm","Code","Scheme"],
-["sco","Music","Csound score"],
-["scss","Code",""],
-["sd","Science","MDL MOL format"],
-["sdf","Data","Structure data file"],
-["service","Developer","systemd service"],
-["sfd","Publishing","FontForge spline font"],
-["sfz","Music","SFZ sample mapping"],
-["sgi","Design","SGI RGB"],
-["sh","Code","Shell"],
-["shp","Mapping","ESRI shapefile"],
-["shproj","Developer","Visual Studio shared project"],
-["shtml","Code",""],
-["shx","Mapping","Shapefile index"],
-["sig","Code","Standard ML signature"],
-["skos","Database","SKOS vocabulary"],
-["sl3","Database","SQLite database"],
-["sla","Publishing","Scribus page layout"],
-["sld","Mapping","Styled Layer Descriptor"],
-["slice","Developer","systemd slice"],
-["slim","Project","Slim template"],
-["slk","Database","SYLK spreadsheet"],
-["sln","Project","Visual Studio solution"],
-["sls","Code","Scheme library"],
-["smesh","Data","TetGen surface mesh"],
-["smf","Music","Standard MIDI File"],
-["smi","Data","SMILES molecule table"],
-["smil","Music","SMIL timeline"],
-["smiles","Science","SMILES format"],
-["sml","Code","Standard ML"],
-["snd","Audio",""],
-["socket","Developer","systemd socket"],
-["sol","Code","Solidity"],
-["sp","Engineering","SPICE netlist"],
-["sparql","Project","SPARQL select query"],
-["spc","Engineering","SPICE netlist"],
-["spi","Engineering","SPICE netlist"],
-["spi1d","Data","Sony one-dimensional LUT"],
-["spi3d","Data","Sony three-dimensional LUT"],
-["spice","Engineering","SPICE netlist"],
-["sql","Code","SQL statements"],
-["sqlite","Database","SQLite database"],
-["sqlite3","Database","SQLite database"],
-["sqlitedb","Database","SQLite database"],
-["sqlproj","Developer","SQL Server project"],
-["srdf","Engineering","SRDF semantic groups"],
-["srj","Database","SPARQL JSON results"],
-["srt","Text","SubRip subtitles"],
-["srw","Image",""],
-["srx","Database","SPARQL XML results"],
-["ss","Code","Scheme"],
-["ssa","Data","SubStation Alpha"],
-["sss","Project","SugarSS stylesheet"],
-["ssv","Database","Semicolon-separated records"],
-["stc","Legacy","OpenOffice.org Calc-template"],
-["std","Legacy","OpenOffice.org Draw-template"],
-["step","Engineering","STEP geometry"],
-["sti","Legacy","OpenOffice.org Impress-template"],
-["stl","Data","ASCII stereolithography"],
-["storyboard","Developer","Interface Builder storyboard"],
-["stp","Engineering","STEP geometry"],
-["strings","Developer","Apple localized strings"],
-["stringsdict","Developer","Apple plural rules"],
-["stw","Legacy","OpenOffice.org Writer-template"],
-["sty","Project","LaTeX package"],
-["styl","Project","Stylus stylesheet"],
-["sub","Data","MicroDVD subtitles"],
-["subckt","Engineering","SPICE subcircuits"],
-["sun","Design","Sun raster"],
-["svelte","Project","Svelte component"],
-["svg","Image","Scalable Vector Graphics"],
-["svgz","Design","Compressed SVG"],
-["svm","Science","Sparse feature vectors"],
-["svmlight","Science","Sparse feature vectors"],
-["swap","Developer","systemd swap"],
-["swift","Code",""],
-["sxc","Legacy","OpenOffice.org Calc"],
-["sxd","Legacy","OpenOffice.org Draw"],
-["sxi","Legacy","OpenOffice.org Impress"],
-["sxw","Legacy","OpenOffice.org Writer"],
-["sylk","Database","SYLK spreadsheet"],
-["tab","Mapping","MapInfo table"],
-["tap","Engineering","G-code paths"],
-["tar","Archive",""],
-["target","Developer","systemd target"],
-["targets","Project","MSBuild target"],
-["tbz","Legacy","Bzip2 tar archive"],
-["tbz2","Legacy","Bzip2 tar archive"],
-["tcl","Code","Tcl"],
-["tcx","Mapping","Training Center XML"],
-["tei","Publishing","Text Encoding Initiative"],
-["tesc","Project","GLSL tessellation control shader"],
-["tese","Project","GLSL tessellation evaluation shader"],
-["tex","Project","LaTeX document"],
-["texi","Project","Texinfo manual"],
-["texinfo","Publishing","GNU Texinfo source"],
-["textgrid","Data","Praat interval annotations"],
-["textile","Project","Textile markup"],
-["tf","Developer","Terraform module"],
-["tfstate","Developer","Terraform state"],
-["tfvars","Developer","Terraform input variables"],
-["tfw","Mapping","Raster world file"],
-["tfwx","Mapping","Raster world file"],
-["tga","Image",""],
-["tgz","Legacy","Gzip tar archive"],
-["tif","Image",""],
-["tiff","Image",""],
-["tifw","Mapping","Raster world file"],
-["timer","Developer","systemd timer"],
-["tlz","Legacy","LZMA tar archive"],
-["tmtheme","Design","TextMate theme"],
-["toc","Music","CD table of contents"],
-["toml","Text",""],
-["topojson","Data","TopoJSON"],
-["tour","Science","TSPLIB TOUR"],
-["tpl","Project","Smarty template"],
-["tpp","Code","C++ template implementation"],
-["trig","Database","TriG graph"],
-["trix","Database","TriX graph"],
-["ts","Code","TypeScript / MPEG transport stream"],
-["tsp","Science","TSPLIB TSP"],
-["tsv","Spreadsheet",""],
-["tsx","Code",""],
-["tta","Audio",""],
-["ttc","Publishing","TrueType collection"],
-["ttf","Publishing","TrueType font"],
-["ttl","Database","Turtle graph"],
-["ttx","Publishing","FontTools XML font"],
-["twig","Project","Twig template"],
-["txt","Text",""],
-["txyz","Science","Tinker XYZ format"],
-["txz","Legacy","XZ tar archive"],
-["typ","Project","Typst document"],
-["tzst","Legacy","Zstandard tar archive"],
-["ui","Developer","Qt Designer form"],
-["unixyz","Science","UniChem XYZ format"],
-["urdf","Engineering","URDF linkage"],
-["url","Code",""],
-["ustar","Legacy","POSIX ustar archive"],
-["v","Code","V"],
-["vala","Code","Vala"],
-["vb","Code","Visual Basic .NET"],
-["vbproj","Project","Visual Basic project"],
-["vbr","Design","GIMP generated brush"],
-["vcard","Legacy","vCard contact"],
-["vcf","Legacy","vCard contact"],
-["vcs","Legacy","Calendar event"],
-["vcxitems","Project","Visual C++ shared items"],
-["vcxproj","Project","Visual C++ project"],
-["vec","Science","Pajek vector"],
-["vert","Project","GLSL vertex shader"],
-["vm","Project","Velocity template"],
-["vob","Video",""],
-["voc","Music","Creative Voice"],
-["vot","Science","Virtual Observatory table"],
-["votable","Science","Virtual Observatory table"],
-["vpl","Publishing","TeX virtual property list"],
-["vrp","Science","TSPLIB VRP"],
-["vrt","Mapping","GDAL virtual raster"],
-["vsixmanifest","Developer","Visual Studio extension manifest"],
-["vti","Engineering","VTK ImageData"],
-["vtk","Data","VTK polygon data"],
-["vtm","Engineering","VTK multiblock"],
-["vtp","Engineering","VTK PolyData"],
-["vtr","Engineering","VTK RectilinearGrid"],
-["vts","Engineering","VTK StructuredGrid"],
-["vtt","Text","WebVTT subtitles"],
-["vtu","Engineering","VTK UnstructuredGrid"],
-["vue","Code",""],
-["vw","Science","Vowpal Wabbit observations"],
-["wav","Audio",""],
-["wax","Music","Windows Media metafile"],
-["wbmp","Design","Wireless bitmap"],
-["wcnf","Science","Weighted DIMACS clauses"],
-["wdp","Image",""],
-["webm","Video",""],
-["webmanifest","Project","Web app manifest"],
-["webp","Image",""],
-["wgsl","Project","WebGPU fragment shader"],
-["whl","Legacy","Python wheel"],
-["wig","Data","Wiggle signal"],
-["wixproj","Developer","WiX installer project"],
-["wkb","Mapping","Well-known binary"],
-["wkt","Data","Well-known text geometry"],
-["wld","Mapping","Raster world file"],
-["wma","Audio",""],
-["wmv","Video",""],
-["woff","Publishing","Web Open Font Format 1"],
-["woff2","Publishing","Web Open Font Format 2"],
-["wpl","Music","Windows Media playlist"],
-["wpt","Data","OziExplorer waypoints"],
-["wrl","Data","VRML 2 geometry"],
-["wtv","Video",""],
-["wv","Audio",""],
-["wvx","Music","Windows Media metafile"],
-["x","Data","DirectX text mesh"],
-["x3d","Engineering","X3D scene"],
-["xaml","Developer","WPF interface"],
-["xbm","Design","X11 bitmap"],
-["xbrl","Database","XBRL instance"],
-["xbrlj","Database","XBRL JSON facts"],
-["xcconfig","Project","Xcode build settings"],
-["xcprivacy","Developer","Apple privacy manifest"],
-["xcscheme","Developer","Xcode scheme"],
-["xcstrings","Developer","Xcode string catalog"],
-["xctestplan","Developer","Xcode test plan"],
-["xdefaults","Design","X11 color resources"],
-["xdmf","Engineering","XDMF mesh"],
-["xdy","Publishing","Xindy index style"],
-["xhtml","Code",""],
-["xib","Developer","Interface Builder objects"],
-["xln","Engineering","Excellon drill map"],
-["xls","Spreadsheet",""],
-["xlsx","Spreadsheet","Excel"],
-["xltx","Legacy","Excel template"],
-["xmf","Engineering","XDMF mesh"],
-["xml","Text",""],
-["xmp","Design","XMP photo metadata"],
-["xpm","Design","X11 pixmap"],
-["xproj","Developer","Visual Studio .NET Core project"],
-["xq","Project","XQuery expression"],
-["xrdb","Design","X11 color resources"],
-["xrdml","Science","X-ray diffraction XML"],
-["xresources","Design","X11 color resources"],
-["xsd","Project","XML Schema"],
-["xsf","Data","XCrySDen crystal structure"],
-["xsl","Project","XSLT stylesheet"],
-["xslfo","Publishing","XSL formatting objects"],
-["xslt","Project","XSLT transform"],
-["xspf","Music","XSPF playlist"],
-["xvg","Data","Grace numerical series"],
-["xy","Science","XY spectrum"],
-["xye","Science","Diffraction with uncertainty"],
-["xyz","Data","XYZ molecular geometry"],
-["xz","Legacy","XZ stream"],
-["yaml","Text",""],
-["yml","Text",""],
-["zabw","Legacy","Compressed AbiWord document"],
-["zig","Code","Zig"],
-["zip","Archive",""],
-["zpl","Music","Zune playlist"],
-["zst","Legacy","Zstandard stream"]
-];
-
-"use strict";
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const paths={
+ back:'M20 12H4M11 5l-7 7 7 7',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+ sort:'M4 6h16M4 12h11M4 18h6',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
  tree:'M4 3v14a2 2 0 0 0 2 2h6M4 7h8M12 4h8v6h-8zM12 16h8v6h-8z',
  folder:'M2 7V5a1 1 0 0 1 1-1h6l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 9h20',
  pause:'M8 5v14M16 5v14',play:'M6 4v16l13-8z',menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5 5 19',
@@ -1024,10 +23,29 @@ const paths={
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
 all('i[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
-function menu(show){$('#nav').classList.toggle('show',show);$('#menu').setAttribute('aria-expanded',String(show))}
-$('#menu').onclick=()=>menu(!$('#nav').classList.contains('show'));
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const nav=$('#nav'), menuButton=$('#menu');
+function menu(show){
+  nav.classList.toggle('show',show);
+  menuButton.setAttribute('aria-expanded',String(show));
+}
+menuButton.onclick=()=>menu(!nav.classList.contains('show'));
+document.addEventListener('click',e=>{if(!menuButton.contains(e.target))menu(false)});
+document.addEventListener('focusin',e=>{
+  if(!nav.contains(e.target)&&e.target!==menuButton) menu(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&nav.classList.contains('show')){
+    menu(false);
+    menuButton.focus();
+  }
+});
+function revealBenchmark(){
+  if(!['#trace','#workflows'].includes(location.hash)) return;
+  $('.research').open=true;
+  $(location.hash).scrollIntoView();
+}
+window.addEventListener('hashchange',revealBenchmark);
+revealBenchmark();
 const shots={
  mixed:['mixed.webp','Multi-view','Two videos, a night sky photo and field notes open in Quickleaf'],
  files:['files.png','File browser','Alpine Journal in Quickleaf with a preview of Aurora.png alongside the file list'],
@@ -1036,7 +54,7 @@ const shots={
  dissolve:['dissolve.png','Dissolve folders','Ten files from five North Ridge subfolders, with original paths and an aurora image preview']
 };
 const screenImage=$('#screen'),still=$('#still'),motion=$('#motion'),dlg=$('#enlarged');
-let shot='mixed', paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shot=$('[data-shot][aria-pressed="true"]').dataset.shot, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function freeze(){
  const stop=shot==='mixed'&&paused;
  if(stop&&screenImage.complete&&screenImage.naturalWidth){
@@ -1074,6 +92,30 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 $('#real').onclick=()=>full('dissolve');
 const groups={'Briefs':['Field notes.txt','Trip report.md'],'Footage':['Expedition.mp4'],'Illustrations':['Canyon.png','Headland.png','Night sky.png','River bend.png'],'Models':['Cabin spin.mp4'],'Trail logs':['Expedition.json','Trail log.csv']};
 const folders=Object.keys(groups),sampleFiles=folders.flatMap(dir=>groups[dir].map(file=>({file,dir})));
+let columns=false, branch='Illustrations';
+for(const id of ['tree','columns']){
+ $('#'+id).onclick=()=>{columns=id==='columns';flat=false;drawTree()};
+}
+function drawColumns(found,matches){
+ if(!found.includes(branch)) branch=found[0];
+ const left=document.createElement('div'),right=document.createElement('div');
+ right.setAttribute('aria-live','polite');
+ for(const name of found){
+  const button=textEl('button',name);
+  button.setAttribute('aria-pressed',String(name===branch));
+  button.onclick=()=>{
+   branch=name;
+   drawTree();
+   tree.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  };
+  left.append(button);
+ }
+ right.append(textEl('strong',branch));
+ for(const {file,dir} of matches){
+  if(dir===branch) right.insertAdjacentHTML('beforeend',row(file,dir,true));
+ }
+ tree.append(left,right);
+}
 let flat=false;const opened=new Set(),tree=$('#branches'),filter=$('#filter'),toggle=$('#flat');
 function row(file,dir,child){
  const type=file.endsWith('.mp4')?'video':file.endsWith('.png')?'photo':file.endsWith('.csv')?'table':'file';
@@ -1083,11 +125,15 @@ function drawTree(){
  tree.replaceChildren();
  const query=filter.value.toLowerCase().trim();
  const matches=sampleFiles.filter(x=>(x.file+' '+x.dir).toLowerCase().includes(query));
- toggle.querySelector('span').textContent=flat?'Show folders':'Dissolve folders';
+ toggle.querySelector('span').textContent=flat?(columns?'Show columns':'Show folders'):'Dissolve folders';
  toggle.setAttribute('aria-pressed',String(flat));
  const found=folders.filter(f=>matches.some(m=>m.dir===f));
  if(!matches.length)tree.innerHTML='<p class="empty">No matches in North Ridge. Try “night” or “.mp4”.</p>';
- if(flat){
+ tree.classList.toggle('columns',columns&&!flat&&found.length>0);
+ $('#tree').setAttribute('aria-pressed',String(!flat&&!columns));
+ $('#columns').setAttribute('aria-pressed',String(!flat&&columns));
+ if(columns&&!flat&&found.length) drawColumns(found,matches);
+ else if(flat){
   tree.innerHTML+=matches.slice().sort((a,b)=>a.file.localeCompare(b.file)).map(x=>row(x.file,x.dir,false)).join('');
  }else for(const dir of found){
   const i=folders.indexOf(dir),files=matches.filter(x=>x.dir===dir);
@@ -1113,11 +159,11 @@ $('#videos').onclick=()=>{
 };
 toggle.onclick=()=>{flat=!flat;drawTree();tree.scrollTop=0};
 filter.oninput=()=>{opened.clear();if(filter.value.trim())folders.forEach(f=>opened.add(f));drawTree();tree.scrollTop=0};
-$('#reset').onclick=()=>{opened.clear();filter.value='';flat=false;drawTree();tree.scrollTop=0};
+$('#reset').onclick=()=>{opened.clear();filter.value='';flat=false;columns=false;branch='Illustrations';drawTree();tree.scrollTop=0};
 drawTree();
 
 "use strict";
-const capabilities={};
+const capabilities=Object.create(null);
 function support(ext,action,limit=''){for(const key of ext.split(' '))capabilities[key]=[action,limit]}
 support('pdf','Flip through page thumbnails, search for a phrase, and switch to selectable text.','Scanned pages need a text layer for search. Quickleaf does not run OCR.');
 support('docx pptx odt odp epub','Read the text, tables, and embedded images alongside your other files.','Quickleaf can reflow the contents. Page layout may differ from the source app.');
@@ -1138,101 +184,394 @@ support('exe','Check version details when available without running the program.
 support('msi','Check basic installer information and inspect the raw bytes without starting installation.');
 support('txt','Search through the text, select an excerpt, or switch to a byte view.','Text is interpreted as UTF-8.');
 support('py rs java js css cpp c go rb sh','Read the source with line numbers. Search for a term without executing the code.');
-const q=$('#q'),cat=$('#cat'),hits=$('#hits'),cap=$('#cap');
-support('psd psb','Check image dimensions, channel count, bit depth, and color mode.','The inspector reads the file header. It does not provide a Photoshop layer editor.');
+support('psd psb','Preview a supported Photoshop composite and inspect the image dimensions.','The preview depends on stored image data. Use a layer editor to inspect individual layers.');
 support('ttf otf ttc otc woff woff2','Preview sample text and browse individual glyphs without installing a supported font.','Some outlines and compressed variants may show only metadata.');
-support('sqlite sqlite3 db db3 s3db sl3 sqlitedb mbtiles','Check the page size and number of pages in a SQLite database without running a query.','Requires a valid SQLite header. The inspector may only see part of the schema.');
-support('7z cb7','Inspect the archive header for the version and directory size.','Header inspection only. This view does not unpack the archive.');
-support('rar cbr','Check the archive header to identify a RAR container.','Header inspection only. Use a compatible extractor for the contents.');
+support('sqlite sqlite3 db db3 s3db sl3 sqlitedb mbtiles','Browse rows from a supported SQLite database in a table.','A .db suffix can describe other formats. Encrypted databases and unsupported structures may show only file details.');
+support('arrow feather parquet orc','Inspect tabular data from a supported file in the spreadsheet viewer.','Check the visible row count before drawing conclusions. Large files or complex types can give a partial view.');
+support('7z tar ar cab lzh','Browse a supported archive and select an entry to inspect its contents.','Encryption, compression and size limits can restrict the preview to a listing.');
+support('rar cbr cb7','Inspect supported archive members, including stored comic pages.','Some compression methods and encrypted entries prevent page previews.');
 support('step stp ifc','Inspect the schema and entity records in a STEP exchange file.','This checks readable records in supported variants. It does not reconstruct a complete CAD assembly.');
 support('mid midi smf kar','Check MIDI format, track count, and timing information in a standard MIDI file.','The inspector reads the records stored in the file.');
-support('gpx tcx kml','Inspect the coordinates stored in a supported track or map file.','The inspector uses embedded data. It does not fetch companion files.');
+support('gpx tcx kml','Follow a track on a map drawn from the coordinates in the file.','The view uses embedded data and skips external references.');
+support('obj glb dae ply stl','Rotate and zoom a supported 3D mesh to inspect the shape.','A preview may omit materials, textures or parts of the scene.');
+support('fbx 3mf','Inspect the first supported surface in a 3D model.','Check the original design tool for the complete scene.');
+support('heic heif avif','Open a supported still image and zoom in to check the details.','Requires a compatible decoder. Some variants may only show file information.');
+support('xml yaml yml toml ipynb','Read the source and search for a value.','A notebook opens as text. Its cells do not run.');
+support('doc ppt','Read extracted content from a supported legacy Office file.','Some formatting and embedded objects may be missing.');
+support('xls','Check stored spreadsheet values in a grid.','Formatting and formulas can differ from the original workbook.');
 support('bin','Look for readable strings or search the raw bytes in hexadecimal.');
 support('dotx ott otp potx ppsx','Read supported template or slide contents including text and embedded images.','Page layout can differ from the original application.');
 support('ots xltx','Inspect a spreadsheet template and its stored values.','Quickleaf does not recalculate formulas.');
-const featured = ['pdf','mp4','xlsx','zip','psd','docx','csv','md','gltf','sqlite','ttf','exe'];
+const q=$('#q'),hits=$('#hits'),cap=$('#cap'),guided=$('#guided');
+const featured = ['pdf','mp4','xlsx','zip','psd','docx','csv','md','gltf','sqlite','ttf','exe','png','jpg','mp3','json','py','svg'];
 const byExtension = new Map(catalog.map(row => [row[0],row]));
 const categories = [...new Set(catalog.map(row => row[1]))].sort();
-for (const name of categories) cat.add(new Option(name,name));
+
 function textEl(tag,text,cl) {
   const el=document.createElement(tag);
   el.textContent=text;
   if (cl) el.className=cl;
   return el;
 }
-let active;
-function pick(button) {
-  if(active){active.tabIndex=-1;active.setAttribute('aria-pressed','false')}
-  active=button;button.tabIndex=0;
-  button.setAttribute('aria-pressed','true');
+// The illustrations describe file families. They are not decoder results.
+const examples={
+  Image:['photo','Photographs, illustrations and raster graphics','jpg png svg avif'],
+  Video:['video','Films, screen recordings and video clips','mp4 mov webm mkv'],
+  Audio:['play','Recordings and compressed audio tracks','wav mp3 flac ogg'],
+  Document:['file','Reports, presentations and digital books','pdf docx pptx epub'],
+  Spreadsheet:['table','Workbooks and tables of values','xlsx csv ods tsv'],
+  Archive:['box','Collections of files packed into one container','zip tar 7z rar'],
+  Code:['file','Program source and scripts','py js rs css','def trail(km):\n    return km * 0.621\n\ntrail(12)'],
+  '3D':['box','Models, scenes and mesh data','glb 3dm 3d2'],
+  Design:['photo','Creative projects, artwork and color palettes','psd ai ase acb'],
+  Database:['table','Stored records and columnar data','sqlite db parquet arrow'],
+  Mapping:['tree','GPS tracks and geographic features','gpx kml tcx'],
+  Text:['file','Plain text, notes and structured records','txt md json log','# Field notes\n\nSunrise at North Ridge.\nThe trail turns east.'],
+  Backup:['folder','Saved copies and recovery files','bak sav','North Ridge/\n  notes.bak\n  fieldwork.sav'],
+  Binary:['grid','Raw bytes and binary payloads','bin','0000  51 75 69 63 6B\n0005  6C 65 61 66 0A\n000A  00 00 01 10 00'],
+  Chemical:['tree','Molecular structures and chemical records','cdx cmdf csml'],
+  Data:['table','Structured data and specialized file formats','geojson 3dl arff','{\n  "station": "Ridge",\n  "elevation": 2180\n}'],
+  Developer:['split','Build tools, manifests and patches','diff dockerignore appxmanifest','@@ trail.md @@\n- North pass\n+ South pass'],
+  'Disk image':['grid','Disk copies and virtual storage volumes','2mg adf ahd','Volume 01\n├─ Boot\n└─ Files'],
+  Encoded:['file','Encoded and encrypted file containers','aes aaa','U3VucmlzZSBhdA==\nTm9ydGggUmlkZ2U='],
+  Engineering:['box','Technical drawings, circuits and tool paths','brd cnc amf cir'],
+  Executable:['play','Application packages and runnable files','appimage','Application\n  Entry point\n  Resources'],
+  Font:['file','Typeface resources and font metrics','dfont fon afm'],
+  Game:['grid','Saved games and game resources','0adsave 32x','Level 04   North Ridge\n◆ ◆ ◆ ◇ ◇\nCheckpoint saved'],
+  Legacy:['folder','Older formats and specialist containers','abw cab cbr eml','FIELD NOTES   1/3\n─────────────────\n12 JUN   North Ridge'],
+  Message:['file','Email messages and delivery reports','mime u8msg u8hdr','From   Field team\nTo     Base camp\nRe     Trail survey'],
+  Music:['play','Musical events, playlists and notation','midi kar cue','Track 01  ▰▰  ▰  ▰\nTrack 02    ▰▰  ▰▰\nTrack 03  ▰   ▰   ▰'],
+  Other:['file','Uncommon extensions with mixed uses','000 323 3dc','File details\nType     Unknown\nSize     12 KB'],
+  Plugin:['grid','Add-ons for desktop applications','8bi aaxplugin','Application\n  ├─ Effects\n  └─ Add-ons'],
+  Project:['folder','Workspaces and project definitions','code-workspace cmake adoc','Ridge project/\n  ├─ assets/\n  └─ source/'],
+  Publishing:['file','Typography, book layout and references','ttf otf bibtex'],
+  Science:['table','Scientific datasets and model inputs','cml alc bgf'],
+  Settings:['split','Preferences and configuration files','a2theme 3dz','[display]\ntheme = forest\nzoom = 100'],
+  System:['grid','Operating system resources and drivers','sys 386','System/\n  ├─ Drivers\n  └─ Resources'],
+  Web:['grid','Browser resources and web assets','browser br','<main>\n  <h1>North Ridge</h1>\n</main>'],
+  Windows:['grid','Windows applications, shortcuts and installers','exe lnk msi','Quickleaf.lnk\n  → quickleaf.exe']
+};
+const illustrations={
+  '3D':'M80 10 133 37 133 84 80 111 27 84 27 37Z M27 37 80 64 133 37 M80 64V111 M80 10V57L27 84 M80 57 133 84 M27 37 80 111 133 37 27 37',
+  Mapping:'M12 15 55 28 106 12 148 25V102L106 89 55 105 12 92Z M55 28V105 M106 12V89 M23 76Q66 40 74 64T131 40 M126 40a5 5 0 1 0 10 0a5 5 0 1 0 -10 0',
+  Chemical:'M23 46 49 31 75 46V76L49 91 23 76Z M75 46 101 31 127 46 127 76 101 91 75 76 M30 49 49 38 M30 73 49 84 M68 50V72 M101 39 120 50 M101 84 120 73 M127 46 146 35 M23 76 7 85',
+  Engineering:'M16 85H144V35H16Z M30 70H130V50H30Z M16 23H144 M16 15V30 M144 15V30 M48 35V85 M112 35V85 M8 60H152 M80 27V93',
+  Science:'M12 15V103H150 M15 85Q32 85 40 50T65 70T95 44T127 51L148 23 M15 95 40 80 65 89 95 65 127 71 148 50'
+};
+function sample(name){
+  const view=textEl('div','','sample-view');
+  view.setAttribute('aria-hidden','true');
+  const [,,suffixes,snippet]=examples[name];
+  if(name==='Image'||name==='Video'){
+    const img=new Image();
+    img.alt='';img.src=name==='Image'?'images/forest.webp':'images/video.png';
+    view.append(img);
+  }else if(name==='Audio'){
+    const bars=textEl('div','','wave');
+    for(let n=0;n<58;n++){
+      const bar=document.createElement('i');
+      bar.style.height=(8+Math.abs(Math.sin(n*.12)*Math.cos(n*.71))*85)+'%';
+      bars.append(bar);
+    }
+    view.append(bars);
+  }else if(name==='Design'){
+    for(const color of ['#f4dfaa','#f3a472','#7cceb1','#21917d','#185664']){
+      const chip=textEl('span','','swatch');
+      chip.style.background=color;view.append(chip);
+    }
+  }else if(illustrations[name]){
+    view.innerHTML='<svg viewBox="0 0 160 120"><path d="'+illustrations[name]+'"/></svg>';
+  }else if(name==='Spreadsheet'||name==='Database'){
+    const table=document.createElement('table');
+    const rows=name==='Spreadsheet'?[['Trail','km','Gain'],['Ridge','8.2','640 m'],['Valley','4.5','120 m']]:[['id','station','region'],['01','Summit','North'],['02','Lake','West']];
+    for(const row of rows){
+      const tr=table.insertRow();
+      for(const value of row)tr.insertCell().textContent=value;
+    }
+    view.append(table);
+  }else if(name==='Font'||name==='Publishing'){
+    view.append(textEl('span',name==='Font'?'Aa 01':'Chapter I','specimen'));
+  }else if(name==='Document'){
+    view.append(textEl('div','North Ridge','paper'));
+  }else if(name==='Archive'){
+    view.append(textEl('pre','▣  Expedition.zip\n    ├─ Photos/\n    └─ Notes/'));
+  }else view.append(textEl('pre',snippet||suffixes));
+  return view;
+}
+const groupsByName=new Map(categories.map(name=>[name,catalog.filter(row=>row[1]===name)]));
+
+// Some catalog groups reflect file history rather than the current viewer.
+const sampleFamilies=new Map();
+for(const [family,extensions] of Object.entries({
+  '3D':'obj stl gltf dae ply fbx 3mf',
+  Font:'ttf otf ttc otc woff woff2',
+  Mapping:'geojson',
+  Archive:'cb7 cbr cab lzh ar',
+  Music:'mid',
+  Document:'doc ppt dotx ott otp potx ppsx',
+  Spreadsheet:'ots xltx',
+  'Disk image':'iso',
+  Design:'psb',
+  Message:'eml'
+})){
+  for(const ext of extensions.split(' '))sampleFamilies.set(ext,family);
+}
+const snippets=new Map(Object.entries({
+  csv:'trail,km,gain_m\nRidge,8.2,640\nValley,4.5,120',
+  tsv:'trail    km     gain_m\nRidge    8.2    640\nValley   4.5    120',
+  json:'{\n  "trail": "Ridge",\n  "gain_m": 640\n}',
+  yaml:'trail: Ridge\nstops:\n  - Lake\n  - Summit',
+  yml:'route:\n  start: Lake\n  end: Summit',
+  toml:'[trail]\nname = "Ridge"\nkm = 8.2',
+  xml:'<trail>\n  <name>Ridge</name>\n  <km>8.2</km>\n</trail>',
+  log:'07:00  INFO  Started\n07:12  WARN  Low signal\n07:15  INFO  Connected',
+  txt:'North Ridge • June 7\n\nFollow the creek east.\nTurn at the old bridge.',
+  py:'def miles(km):\n    return km * 0.621\n\nprint(miles(8.2))',
+  js:'const trail = "Ridge";\nconst km = 8.2;\nconsole.log(trail, km);',
+  css:'.trail {\n  color: #006d55;\n  padding: 1rem;\n}',
+  html:'<article>\n  <h1>Field notes</h1>\n  <p>June 7</p>\n</article>',
+  rs:'fn miles(km: f64) -> f64 {\n    km * 0.621\n}',
+  sh:'#!/bin/sh\ntrail="Ridge"\necho "$trail"',
+  c:'int main(void) {\n    return 0;\n}',
+  cpp:'int main() {\n  std::cout << "Ridge";\n}',
+  go:'package main\nfunc main() {\n  println("Ridge")\n}',
+  rb:'trails = ["Ridge", "Lake"]\ntrails.each { |t| puts t }',
+  java:'class Trail {\n  String name = "Ridge";\n}',
+  exe:'File information\nApplication   Quickleaf\nVersion       0.4.0',
+  msi:'Package information\nType      Installer\nPlatform  x64',
+  obj:'v 0.0 0.0 0.0\nv 1.0 0.0 0.0\nv 0.0 1.0 0.0\nf 1 2 3',
+  gpx:'<trk>\n  <name>Ridge</name>\n  <trkseg />\n</trk>',
+  kml:'<Placemark>\n  <name>Lake</name>\n</Placemark>'
+}));
+const fileNames=Object.assign(Object.create(null),{
+  pdf:'Field guide',docx:'Trip report',csv:'Trail log',xlsx:'Elevation',png:'Reservoir',
+  jpg:'North Ridge',mp4:'Expedition',zip:'Fieldwork',md:'Notes',json:'Route',
+  ttf:'Serif',mp3:'Dawn',gltf:'Cabin',sqlite:'Stations',psd:'Palette',py:'Distance',
+  exe:'Quickleaf',svg:'Coast'
+});
+function extensionSample(ext,family){
+  const view=textEl('div','','sample-view extension-sample');
+  view.setAttribute('aria-hidden','true');
+  const seed=Array.from(ext).reduce((n,c)=>(31*n+c.charCodeAt(0))>>>0,0);
+  view.style.setProperty('--accent','hsl('+seed%360+' 72% 79%)');
+  view.append(textEl('div',(fileNames[ext]||'Sample')+'.'+ext,'file-label'));
+  const body=textEl('div','','file-body');
+  view.append(body);
+  if(snippets.has(ext)){
+    body.append(textEl('pre',snippets.get(ext)));
+  }else if(['md','markdown','docx','doc','odt','epub'].includes(ext)){
+    const article=textEl('div','','extract');
+    article.append(textEl('b',ext==='epub'?'Chapter 1':'North Ridge'),
+      textEl('span',ext==='md'?'•  Follow the river':'June 7 · Field journal'),
+      textEl('span',ext==='md'?'•  Turn at the bridge':'We reached the lake at dawn.'));
+    body.append(article);
+  }else if(['ppt','pptx','odp','potx','ppsx','otp'].includes(ext)){
+    body.append(textEl('div','North Ridge','slide'));
+  }else if(family==='Image'&&capabilities[ext]){
+    const image=new Image();
+    image.alt='';
+    image.src=ext==='png'?'examples/approved.png':ext==='svg'?'images/coast.svg':
+      ext==='ico'?'images/icon-192.png':'images/forest.webp';
+    if(ext==='ico') image.style.objectFit='contain';
+    image.style.objectPosition=(seed%100)+'% bottom';
+    body.append(image);
+  }else if(family==='Archive'&&capabilities[ext]){
+    const items=ext==='zip'?['Photos/','Notes/']:ext==='tar'?['src/','README.md']:['Cover.png','Page 01.png'];
+    body.append(textEl('pre','▣ '+(fileNames[ext]||'Sample')+'.'+ext+'\n  ├─ '+items[0]+'\n  └─ '+items[1]));
+  }else if(capabilities[ext]){
+    const illustration=sample(family);
+    body.append(...illustration.childNodes);
+    if(family==='Audio'){
+      body.querySelectorAll('i').forEach((bar,i)=>{
+        bar.style.height=(9+80*Math.abs(Math.sin(i*.14+seed%11)*Math.cos(i*.79+seed%13)))+'%';
+      });
+    }
+    if(family==='Font'){
+      body.firstChild.textContent=['Aa 01','Ridge','Ag 42','Qq 09'][seed%4];
+      body.firstChild.style.fontFamily=seed%2?'Georgia,serif':'DM,sans-serif';
+    }
+    if(family==='Video'){
+      body.append(textEl('span','▶  00:'+String(seed%60).padStart(2,'0'),'timecode'));
+    }
+  }else{
+    const file=textEl('span','','file-symbol');
+    file.innerHTML=icon(examples[family][0]);
+    const filter=textEl('div','','file-filter');
+    filter.append(textEl('small','Search in Quickleaf'),textEl('code','ext:'+ext));
+    body.append(file,filter);
+  }
+  return view;
+}
+
+function previewExtension(button){
   const [ext,group,title]=byExtension.get(button.dataset.ext);
   const [action,limit]=capabilities[ext] || [
     'Open Search filters, choose File types and select .'+ext+' to find matching files across subfolders.',
     'This entry confirms a search filter. Preview and editing support depend on the file.'
   ];
-  cap.replaceChildren(textEl('div',group,'cat'), textEl('strong','.'+ext,'ext'));
+  const family=sampleFamilies.get(ext)||group;
+  cap.replaceChildren(extensionSample(ext,family),textEl('div',group+' · '+(capabilities[ext]?'Viewing guide':'Search filter'),'cat'), textEl('strong','.'+ext,'ext'));
   if(title) cap.append(textEl('h3',title));
   cap.append(textEl('p',action));
   if(limit) cap.append(textEl('p',limit,'limits'));
 }
-function findTypes(){
+const browserPanel=$('.type-browser'), backButton=$('#type-back'), sortTypes=$('#type-sort');
+const typeDialog=$('#type-dialog'), inspector=$('.type-inspector');
+const compactTypes=matchMedia('(max-width:820px)');
+let folder='', selectedItem, folderSelection='Image';
+let previewedItem;
+function hideInspector(){
+  inspector.hidden=true;
+  previewedItem?.setAttribute('aria-pressed','false');
+  previewedItem=null;
+  cap.replaceChildren();
+}
+function closeInspector(){
+  hideInspector();
+  selectedItem?.focus({preventScroll:true});
+  revealTypeSelection();
+}
+$('#close-inspector').onclick=closeInspector;
+function selectItem(button){
+  if(selectedItem) selectedItem.tabIndex=-1;
+  selectedItem=button;
+  button.tabIndex=0;
+}
+function openItem(button){
+  if(button.dataset.group){
+    folderSelection=folder=button.dataset.group;
+    renderTypes();
+    selectedItem?.focus({preventScroll:true});
+
+  }else{
+    selectItem(button);
+    previewedItem?.setAttribute('aria-pressed','false');
+    previewedItem=button;
+    button.setAttribute('aria-pressed','true');
+    previewExtension(button);
+    if(compactTypes.matches){
+      typeDialog.append(cap);
+      typeDialog.showModal();
+    }else{
+      inspector.hidden=false;
+      inspector.scrollTop=0;
+      revealTypeSelection();
+    }
+  }
+}
+$('#dismiss-type').onclick=()=>typeDialog.close();
+typeDialog.onclose=()=>{inspector.append(cap);hideInspector()};
+compactTypes.addEventListener('change',()=>{if(typeDialog.open) typeDialog.close();else hideInspector()});
+function goBack(){
+  if(q.value) q.value='';
+  else folder='';
+  renderTypes();
+  selectedItem?.focus({preventScroll:true});
+  revealTypeSelection();
+}
+backButton.onclick=goBack;
+$('#type-root').onclick=()=>{q.value='';goBack()};
+$('#clear-types').onclick=()=>{q.value='';renderTypes();q.focus()};
+function revealTypeSelection(){
+  if(!selectedItem) return;
+  const item=selectedItem.getBoundingClientRect(), pane=hits.getBoundingClientRect();
+  if(item.top<pane.top) hits.scrollTop+=item.top-pane.top;
+  else if(item.bottom>pane.bottom) hits.scrollTop+=item.bottom-pane.bottom;
+}
+for(const view of ['icons','list']){
+  $('#'+view+'-view').onclick=()=>{
+    browserPanel.classList.toggle('as-list',view==='list');
+    $('#icons-view').setAttribute('aria-pressed',String(view==='icons'));
+    $('#list-view').setAttribute('aria-pressed',String(view==='list'));
+    revealTypeSelection();
+  };
+}
+function typeButton({name,group,detail,isFolder}){
+  const button=document.createElement('button');
+  button.tabIndex=-1;
+  if(!isFolder){
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-controls','cap');
+  }
+  button.dataset[isFolder?'group':'ext']=name;
+  const glyph=textEl('span','',isFolder?'folder-shape':'file-shape');
+  if(isFolder){
+    glyph.innerHTML=icon(examples[group][0]);
+  }else{
+    const hues={__proto__:null,pdf:4,docx:215,xlsx:148,pptx:23,mp4:264,zip:40};
+    const hue=hues[name]??Array.from(name).reduce((n,c)=>(n*31+c.charCodeAt(0))%360,0);
+    glyph.style.setProperty('--hue',hue);
+    glyph.setAttribute('aria-hidden','true');
+    if(name.length<=4) glyph.append(textEl('b',name.toUpperCase()));
+    else glyph.innerHTML=icon(examples[sampleFamilies.get(name)||group][0]);
+  }
+  const label=isFolder?name:'.'+name;
+  button.append(glyph,textEl('span',label,'type-name'),textEl('span',detail,'type-detail'));
+  button.title=label+' · '+detail;
+  return button;
+}
+function renderTypes(){
+  hideInspector();
+  let listing;
   const term=q.value.trim().toLowerCase().replace(/^\./,'');
-  const suffix=term.split('.').pop();
-  const query=byExtension.has(term)?term:byExtension.has(suffix)?suffix:term;
+  const root=!folder&&!term;
+  const suffix=term.includes('/')?term:term.split('.').pop();
+  const filename=term.includes('.')&&!byExtension.has(term)&&byExtension.has(suffix);
+  const query=filename?suffix:term;
+  const exact=filename||(q.value.trim().startsWith('.')&&byExtension.has(term));
   const words=query.split(/\s+/);
-  const found=catalog.filter(([ext,group,title])=>
-    (!cat.value||group===cat.value) && words.every(w=>(ext+' '+group+' '+title).toLowerCase().includes(w)));
-  const count=found.length;
-  hits.classList.toggle('short',count<=12);
-  $('#matchcount').textContent=count.toLocaleString('en-US')+(count===1?' extension':' extensions');
-  $('#clear-types').hidden=!q.value&&!cat.value;
-  hits.replaceChildren();
+  const filter=([ext])=>!guided.checked||capabilities[ext];
+  if(root){
+    listing=Object.keys(examples).flatMap(name=>{
+      const count=groupsByName.get(name).filter(filter).length;
+      return count?[{name,group:name,isFolder:true,detail:count.toLocaleString('en-US')+(count===1?' extension':' extensions')}]:[];
+    });
+  }else{
+    const rows=term?catalog:groupsByName.get(folder);
+    const found=rows.filter(row=>filter(row)&&(exact?row[0]===query:!term||
+      words.every(w=>row.join(' ').toLowerCase().includes(w))));
+    const rank=([ext])=>ext===query?-1:(query&&!ext.startsWith(query)?100:0)+
+      (featured.includes(ext)?featured.indexOf(ext):capabilities[ext]?30:40);
+    if(sortTypes.value==='featured')found.sort((a,b)=>rank(a)-rank(b));
+    listing=found.map(([name,group,title])=>({name,group,detail:title||group}));
+  }
+  if(sortTypes.value!=='featured'){
+    const direction=sortTypes.value==='name'?1:-1;
+    listing.sort((a,b)=>direction*a.name.localeCompare(b.name,'en'));
+  }
+  backButton.disabled=!folder&&!q.value;
+  $('#type-path').textContent=term?'Search':folder;
+  $('#clear-types').hidden=!q.value;
+  const noun=root?'folder':'extension';
+  $('#matchcount').textContent=listing.length.toLocaleString('en-US')+' '+noun+(listing.length===1?'':'s');
+  hits.setAttribute('aria-label',root?'File type folders':'Extensions');
   hits.scrollTop=0;
-  if(!count){
-    cap.replaceChildren(textEl('h3','No matching extensions'),textEl('p','Try another extension or clear the filters.'));
-    hits.append(textEl('p','No matches in this selection.','empty'));
+  hits.replaceChildren(...listing.map(typeButton));
+  selectedItem=null;
+  $('#type-status').textContent=root?'Open a folder':'Select a file type';
+  if(!listing.length){
+    cap.replaceChildren();
+    hits.append(textEl('p','No matches. Try another extension or turn off the viewing guide filter.','no-types'));
     return;
   }
-  const fragment=document.createDocumentFragment();
-  function group(label,rows){
-    if(!rows.length) return;
-    const section=document.createElement('section');
-    const heading=textEl('h3',label);
-    section.append(heading);
-    for(const [ext] of rows){
-      const button=textEl('button','.'+ext);
-      button.dataset.ext=ext;button.tabIndex=-1;
-      button.setAttribute('aria-controls','cap');
-      button.setAttribute('aria-pressed','false');
-      section.append(button);
-    }
-    fragment.append(section);
-  }
-  if(query || cat.value){
-    const rank=([ext])=>ext===query?0:ext.startsWith(query)?1:2;
-    group(cat.value||'Search results',found.sort((a,b)=>rank(a)-rank(b)));
-  }else{
-    group('Common formats',featured.map(ext=>byExtension.get(ext)));
-    for(const name of categories) group(name,found.filter(([ext,g])=>g===name&&!featured.includes(ext)));
-  }
-  hits.append(fragment);
-  pick(hits.querySelector('button'));
+  const previousFolder=root&&hits.querySelector('[data-group="'+folderSelection+'"]');
+  selectItem(previousFolder||hits.firstElementChild);
 }
-hits.onclick=e=>{if(e.target.matches('button[data-ext]')) pick(e.target)};
+hits.onfocusin=e=>{if(e.target.matches('button'))selectItem(e.target)};
+hits.onclick=e=>{const b=e.target.closest('button');if(b)openItem(b)};
 hits.onkeydown=e=>{
-  const buttons=Array.from(hits.querySelectorAll('button'));
-  const i=buttons.indexOf(e.target);
-  if(i<0) return;
-  const columns=getComputedStyle(e.target.parentNode).gridTemplateColumns.split(' ').length;
-  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
-  if(!delta) return;
+  const columns=getComputedStyle(hits).gridTemplateColumns.split(' ').length;
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+  if(!step) return;
   e.preventDefault();
-  const next=buttons[i+delta];
-  if(next){pick(next);next.focus()}
+  hits.children[Array.from(hits.children).indexOf(e.target)+step]?.focus();
 };
-$('#clear-types').onclick=()=>{q.value='';cat.value='';findTypes();q.focus()};
-q.oninput=cat.onchange=findTypes;
-findTypes();
+browserPanel.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!inspector.hidden){e.preventDefault();closeInspector();return}
+  if(e.key==='Escape'&&!backButton.disabled){e.preventDefault();goBack()}
+});
+q.oninput=guided.onchange=sortTypes.onchange=renderTypes;
+renderTypes();
 
 const trials = {
   large: [30.065, 537.055, 'In a folder of 3,200 photos and 800 videos, Quickleaf cut the median wait by just over half a second.'],

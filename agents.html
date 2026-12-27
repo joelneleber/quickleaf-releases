@@ -10,35 +10,44 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=world2">
+<link rel="stylesheet" href="style.css?v=guide3">
 
 
-<link rel="stylesheet" href="tour.css?v=world2">
-<link rel="stylesheet" href="reviews.css?v=results1">
+<link rel="stylesheet" href="tour.css?v=guide3">
+<link rel="stylesheet" href="reviews.css?v=guide3">
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
 <header><div class="wide">
-<a class="brand" href="./"><img src="images/quickleaf-64.png" width="33" height="33" alt="">Quickleaf</a>
-<nav aria-label="Main"><a href="./">Quickleaf</a><a href="media.html">Media review</a><a href="agents.html">AI agents</a><a href="examples.html#formats">Formats</a></nav>
-<a class="pill" href="./#download">Downloads ↓</a>
+<a class="brand" href="./"><img src="images/icon-192.png" width="33" height="33" alt="">Quickleaf</a>
+<nav aria-label="Main"><a href="examples.html">Examples</a><a href="media.html">Media review</a><a href="agents.html" aria-current="page">AI agents</a><a href="./#types">File types</a></nav>
+<a class="pill" href="./#download">Download</a>
 </div></header>
-<main class="story">
-<small>Quickleaf for AI agents &nbsp; / &nbsp; MCP</small>
+<main id="main" class="story">
+<div class="opening">
+<div><small>AI agents &nbsp; / &nbsp; Invoice review</small>
 <h1>16,001 records.<br><em>One clause to check.</em></h1>
-<p>The latest invoice export has a different sort order, a different column order and new invoices. Use a connected agent to find the biggest increase and trace it to the contract.</p>
-<a class="pill" href="examples/quickleaf-examples.zip" download>Get the sample files ↓</a> <a href="examples.html#agents">Connect your client</a>
-<div class="receipt"><div>Old export · row 1106<b>$1,339</b>INV3677</div><div>New export · row 6835<b>$1,764</b>Same invoice</div><div>Terms · Q3798<b>$127</b>Allowed increase</div></div>
-<section><h2>Grant three files.</h2><div><p>Extract the ZIP. In Quickleaf 0.1.7 beta, open <b>Settings → AI assistants → Selected files</b>. Choose old.csv, new.csv and terms.docx from Invoices. Leave edited copies off.</p><p>Copy the configuration to your MCP client and restart its Quickleaf server. The client may send content to a remote model. This example uses synthetic files.</p></div></section>
-<blockquote>Match the two exports by invoice ID. Which amount increased the most? Find the matching adjustment cap in the terms. Cite both rows, quote the clause and calculate the excess.</blockquote>
-<section><h2>Check the rows.</h2><div><p>Use <b>objects.reconcile</b> with the invoice column as the key. Compare the amounts on matched records. There are three additions, two removals and four changed invoices. The largest increase is $425.</p><p>Open the two exports together. Check INV3677 on rows 1106 and 6835, counting the header as row one.</p></div></section>
-<section><h2>Read the clause.</h2><div><p>Search terms.docx for INV3677 with <b>objects.search</b>. The text reads “INV3677 adjustment cap 127 USD under clause Q3798.”</p><p>The increase exceeds the cap by <b>$298</b>. Flag that amount for review. These figures were reproduced with the Windows x64 release. An agent’s interpretation can vary.</p></div></section>
-<section><h2>Finish the session.</h2><div><p>Remove the configuration and stop the server to revoke access. A saved configuration can grant access again when the server restarts.</p><p><a href="examples.html#tour">Inspect the example results</a> or <a href="media.html">compare a delivery by hand</a>.</p></div></section>
+<p>Two invoice exports have different row and column orders. Use a connected agent to find the biggest increase and check it against the contract.</p>
+<div class="actions"><a class="pill" href="examples/quickleaf-examples.zip" download>Download samples ↓</a><a href="examples.html#agents">Connect your client</a></div></div>
+<div class="receipt">
+<small>Invoice INV3677</small>
+<div>Old export · row 1,106<b>$1,339</b></div>
+<div>New export · row 6,835<b>$1,764</b></div>
+<div>Increase<b>$425</b></div>
+<div>Cap · clause Q3798<b>$127</b></div>
+</div></div>
+<nav class="contents" aria-label="On this page"><a href="#grant">Grant access</a><a href="#rows">Compare rows</a><a href="#terms">Check terms</a><a href="#finish">End session</a><a href="#results">Model results</a></nav>
+<section id="grant"><h2>Share three files.</h2><div><p>Extract the ZIP. In Quickleaf, open <b>Settings → AI assistants → Selected files</b>. Choose old.csv, new.csv and terms.docx from Invoices. Leave edited copies off.</p><p>Copy the configuration to your MCP client and restart its Quickleaf server. The client may send content to a remote model. This example uses synthetic files.</p></div></section>
+<blockquote><small>Ask your agent</small>Match the two exports by invoice ID. Which amount increased the most? Find the matching adjustment cap in the terms. Cite both rows, quote the clause and calculate the excess.</blockquote>
+<section id="rows"><h2>Check the rows.</h2><div><p>Use <b>objects.reconcile</b> with the invoice column as the key. Compare the amounts on matched records. There are three additions, two removals and four changed invoices. The largest increase is $425.</p><p>Open the two exports together. Check INV3677 on rows 1106 and 6835, counting the header as row one.</p></div></section>
+<section id="terms"><h2>Read the clause.</h2><div><p>Search terms.docx for INV3677 with <b>objects.search</b>. The text reads “INV3677 adjustment cap 127 USD under clause Q3798.”</p><p>The increase exceeds the cap by <b>$298</b>. Flag that amount for review. These figures were reproduced with the 0.1.7 Windows x64 release. An agent’s interpretation can vary.</p></div></section>
+<section id="finish"><h2>Finish the session.</h2><div><p>Remove the configuration and stop the server to revoke access. A saved configuration can grant access again when the server restarts.</p><p><a href="examples.html#tour">Inspect the example results</a> or <a href="media.html">compare a delivery by hand</a>.</p></div></section>
 <div class="trial" id="results">
 <small>Agent comparison &nbsp; / &nbsp; Synthetic files</small>
 <h2>What could the agents finish?</h2>
-<p>Each cell counts how many of the same five models returned every requested value correctly. The invoice task required the largest increase, both row numbers, the clause, the excess and the counts of added, removed and changed invoices.</p>
-<table>
-<thead><tr><th scope="col">Task</th><th scope="col">Python</th><th scope="col">Quickleaf tools</th><th scope="col">Guided prototype</th></tr></thead>
+<p>Each cell counts how many of the same five models returned every requested value correctly using Python, individual Quickleaf tools or the guided prototype. The invoice task required the largest increase, both row numbers, the clause, the excess and the counts of added, removed and changed invoices.</p>
+<table><caption>Models returning a complete answer per task and method</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Python</th><th scope="col">Tools</th><th scope="col">Guided</th></tr></thead>
 <tbody>
 <tr><th scope="row">Check invoices against a contract</th><td>0/5</td><td>0/5</td><td>4/5</td></tr>
 <tr><th scope="row">Trace two reused Word passages</th><td>1/5</td><td>4/5</td><td>4/5</td></tr>
@@ -47,9 +56,9 @@
 </tbody>
 <tfoot><tr><th scope="row">Complete answers</th><td>5/20</td><td>7/20</td><td>16/20</td></tr></tfoot>
 </table>
-<p><a href="./#speed">Replay the Word comparison</a> to see how the successful Python script and Quickleaf found both passages. This replay measures file processing separately from model reasoning.</p>
+<p><a href="./#trace">Replay the Word comparison</a> to see how the successful Python script and Quickleaf found both passages. This replay measures file processing separately from model reasoning.</p>
 <p>The prototype gave agents four named workflows. An agent had to pick the right one and assign the correct files to each role. The client then ran Quickleaf tools and calculated the answer. Four models solved all four tasks this way. One missed every task.</p>
-<p><b>Availability.</b> The public 0.1.7 beta includes individual MCP tools. The guided workflow client is experimental.</p>
+<p><b>Availability.</b> The public beta includes individual MCP tools. The guided workflow client is experimental.</p>
 <details><summary>Test design, timing and limits</summary>
 <p>We ran Qwen 3 4B, Granite 4.1 8B and Gemma 4 12B locally, plus two hosted models labeled A and B in the trial data. Each tried four tasks once per approach. All used the same generated files and questions. The Python agents wrote code with scientific, document and imaging libraries available and could retry once on execution errors. The prompts and execution budgets differed by approach. Tool-using agents had up to three rounds of calls to gather evidence and compute an answer.</p>
 <p>The tests used two shuffled exports and a Word agreement, two 1,800-paragraph drafts, three 960 × 640 test images and two 15.36-second recordings. The screenshot test used different images from the dashboard tutorial. The workflow client assumed a specific clause pattern, a fix that only restored pixels, and three ordered tones. An earlier workflow variant using ordered inputs scored 15/20.</p>
@@ -59,8 +68,8 @@
 </details>
 </div>
 </main>
-<footer class="wide"><a class="brand" href="./"><img src="images/quickleaf-64.png" width="31" height="31" alt="">Quickleaf</a>
-<div><small>Product</small><a href="examples.html#tour">Examples</a><a href="./#speed">Benchmarks</a><a href="examples.html#agents">Agents</a></div>
-<div><small>Resources</small><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Give feedback</a><a href="./#download">Downloads</a><a href="./#faq">FAQ</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub ↗</a></div>
-<div><small>Creator</small><a href="https://joelneleber.com/">joelneleber.com ↗</a></div></footer>
+<footer class="wide">
+<a class="brand" href="./"><img src="images/icon-192.png" width="36" height="36" alt="">Quickleaf</a>
+<nav aria-label="Resources"><a href="./#faq">FAQ</a><a href="examples.html#tour">Examples</a><a href="media.html">Media review</a><a href="agents.html">AI agents</a><a href="https://joelneleber.com/">Creator</a><a href="https://github.com/joelneleber/quickleaf-releases/issues/new?template=beta.md">Feedback</a><a href="https://github.com/joelneleber/quickleaf-releases">GitHub</a></nav>
+</footer>
 </body></html>
