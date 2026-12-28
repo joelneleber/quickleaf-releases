@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Media review | Quickleaf</title>
-<meta name="description" content="Find notes across folders and compare a reference and two revisions in Quickleaf.">
+<meta name="description" content="Follow a 22-second illustrated Quickleaf walkthrough. Open three charts together and catch a missing inspection marker.">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -15,6 +15,8 @@
 
 <link rel="stylesheet" href="tour.css?v=guide3">
 <link rel="stylesheet" href="reviews.css?v=guide3">
+<link rel="stylesheet" href="embed.css?v=2">
+<script src="embed.js?v=2"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -25,17 +27,20 @@
 </div></header>
 <main id="main" class="story">
 <div class="opening">
-<div><small>Media review &nbsp; / &nbsp; 33-second video</small>
+<div><small>Media review &nbsp; / &nbsp; 22-second video</small>
 <h1>Three exports.<br><em>One more fix.</em></h1>
-<p>Gather a reference, two revisions and the delivery notes in one window. Review the handoff without moving the originals or connecting an AI model.</p>
+<p>Did the hotfix restore both the unit and Friday’s marker?</p>
 <div class="actions"><a class="pill" href="examples/quickleaf-examples.zip" download>Download samples ↓</a><a href="examples.html#compare">Compare charts</a></div></div>
-<figure><video controls preload="metadata" playsinline poster="images/dashboard.png" aria-label="Reviewing charts together in Quickleaf" aria-describedby="recording"><source src="examples/review.mp4" type="video/mp4"></video>
-<figcaption id="recording">Silent Windows recording with captions. The recording uses an earlier development build. Follow the steps below for Quickleaf 0.4.0. <a href="examples/review.mp4" download>Download video</a></figcaption></figure>
+<figure><video controls preload="metadata" playsinline poster="images/review-v2.jpg" aria-label="Illustrated walkthrough of a three-chart review in Quickleaf" aria-describedby="recording"><source src="examples/review-v2.mp4" type="video/mp4"></video>
+<figcaption id="recording">Silent illustration · 22 seconds. <a href="examples/review-v2.mp4" download>Download video</a></figcaption></figure>
 </div>
-<section><h2>Find the handoff.</h2><div><p>Extract the sample ZIP and open Dashboard. For the two-folder setup in the recording, put a copy of approved.png in a Design folder. Put copies of release.png, hotfix.png and review.md in a sibling Delivery folder.</p><p>Open Delivery, press <kbd>Ctrl+K</kbd> and choose <b>Search inside files</b>. Search for <b>Friday</b>. The match in review.md identifies the missing inspection marker. This search reads text locally. It doesn’t recognize text in the chart images.</p></div></section>
-<section><h2>Build your view.</h2><div><p>Close the results. In the parent folder, choose <b>Dissolve folders</b> to see files from both locations. Select each file and use <b>Add to collection</b> from its context menu.</p><p>Press <kbd>Ctrl+Shift+B</kbd> and choose <b>Open in grid</b>. The list clears when you quit. Your files stay in their folders.</p></div></section>
-<section><h2>Decide what ships.</h2><div><p>The approved chart says 84.6 kL. The release says 84.6 L. The hotfix restores kL, but the orange dot above Friday is still missing.</p><p><b>Review note</b> &nbsp; Hold the export. Restore Friday’s inspection marker and keep the corrected unit.</p></div></section>
-<section><h2>Review a cut.</h2><div><p>Try the same approach with a reference photo, a clip and a shot list. Use the Audio folder to check the two synthetic cues separately at low volume. Listen for the middle tone arriving later.</p><p><a href="examples.html?example=audio#tour">Compare the recorded cues</a> or <a href="agents.html">work through the agent example</a>.</p></div></section>
+<details class="guide-fold"><summary>Follow the comparison step by step</summary>
+<ol>
+<li>In the extracted Dashboard folder, select approved.png, release.png and hotfix.png. Press <kbd>Enter</kbd>.</li>
+<li>The release shows 84.6 L. The hotfix restores <b>84.6 kL</b>.</li>
+<li>Both revisions miss Friday’s orange inspection dot. Check review.md and request the missing marker before approval.</li>
+</ol></details>
+<p class="related"><a href="examples.html?example=audio#tour">Compare audio cues →</a> &nbsp; <a href="agents.html">Check an invoice →</a></p>
 </main>
 <footer class="wide">
 <a class="brand" href="./"><img src="images/icon-192.png" width="36" height="36" alt="">Quickleaf</a>

@@ -1,13 +1,14 @@
 'use strict';
 function restoreLink() {
-  if (['#browser','#tour','#viewer','#agents','#formats','#copy','#mcp-command'].includes(location.hash))
+  if (['#browser','#tour','#viewer','#formats','#copy','#mcp-command'].includes(location.hash))
     location.replace('examples.html'+location.hash);
 }
 restoreLink();
 window.addEventListener('hashchange',restoreLink);
-const localArt={"forest.webp": "images/forest.webp", "icon-192.png": "images/icon-192.png", "favicon-32x32.png": "images/favicon-32x32.png", "files.png": "images/files.png", "video.png": "images/video.png", "mixed.webp": "images/mixed.webp", "data.png": "images/data.png", "quickleaf-64.png": "images/quickleaf-64.png", "dissolve.png": "images/dissolve.png"};
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const paths={
+ cols:'M3 4h18v16H3zM9 4v16M15 4v16',
+ drive:'M3 12L6 4h12l3 8v7H3zM3 12h18M6 15.5h2M11 15.5h1',
  back:'M20 12H4M11 5l-7 7 7 7',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
  sort:'M4 6h16M4 12h11M4 18h6',
  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
@@ -39,130 +40,8 @@ document.addEventListener('keydown',e=>{
     menuButton.focus();
   }
 });
-function revealBenchmark(){
-  if(!['#trace','#workflows'].includes(location.hash)) return;
-  $('.research').open=true;
-  $(location.hash).scrollIntoView();
-}
-window.addEventListener('hashchange',revealBenchmark);
-revealBenchmark();
-const shots={
- mixed:['mixed.webp','Multi-view','Two videos, a night sky photo and field notes open in Quickleaf'],
- files:['files.png','File browser','Alpine Journal in Quickleaf with a preview of Aurora.png alongside the file list'],
- video:['video.png','Video player','A lighthouse video above a strip of scene thumbnails in Quickleaf'],
- data:['data.png','Spreadsheets and code','A CSV trail log in a grid next to a color-coded JSON record'],
- dissolve:['dissolve.png','Dissolve folders','Ten files from five North Ridge subfolders, with original paths and an aurora image preview']
-};
-const screenImage=$('#screen'),still=$('#still'),motion=$('#motion'),dlg=$('#enlarged');
-let shot=$('[data-shot][aria-pressed="true"]').dataset.shot, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function freeze(){
- const stop=shot==='mixed'&&paused;
- if(stop&&screenImage.complete&&screenImage.naturalWidth){
-  still.width=screenImage.naturalWidth;still.height=screenImage.naturalHeight;
-  still.getContext('2d').drawImage(screenImage,0,0);
-  still.hidden=false;screenImage.hidden=true;
- }else{still.hidden=true;screenImage.hidden=false}
- motion.hidden=shot!=='mixed';
- motion.innerHTML=icon(paused?'play':'pause');
- motion.title=paused?'Play preview':'Pause preview';
- motion.setAttribute('aria-label',motion.title);
-}
-function switchView(key){
- const [name,label,alt]=shots[key];shot=key;
- all('[data-shot]').forEach(btn=>btn.setAttribute('aria-pressed',String(key===btn.dataset.shot)));
- screenImage.src=localArt[name];screenImage.alt=alt;
- $('#zoom').setAttribute('aria-label','Enlarge '+label+' screenshot. '+alt);
- freeze();
-}
-screenImage.addEventListener('load',freeze);freeze();
-motion.onclick=()=>{paused=!paused;freeze()};
-all('[data-shot]').forEach(b=>b.onclick=()=>switchView(b.dataset.shot));
-function full(key){
- const [name,label,alt]=shots[key];$('#imagelabel').textContent='Quickleaf · '+label;
- let pic;
- if(key==='mixed'&&paused&&!still.hidden){
-  pic=document.createElement('canvas');pic.width=still.width;pic.height=still.height;
-  pic.getContext('2d').drawImage(still,0,0);pic.setAttribute('role','img');pic.setAttribute('aria-label',alt);
- }else{pic=new Image();pic.alt=alt;pic.src=localArt[name]}
- $('#detail').replaceChildren(pic);dlg.showModal();
-}
-$('#zoom').onclick=$('#expand').onclick=()=>full(shot);
-$('#close').onclick=()=>dlg.close();
-dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-$('#real').onclick=()=>full('dissolve');
-const groups={'Briefs':['Field notes.txt','Trip report.md'],'Footage':['Expedition.mp4'],'Illustrations':['Canyon.png','Headland.png','Night sky.png','River bend.png'],'Models':['Cabin spin.mp4'],'Trail logs':['Expedition.json','Trail log.csv']};
+const groups={'Briefs':['Field notes.md','Trip report.md'],'Footage':['Expedition.mp4'],'Photos':['Cabin.jpg','Headland.png','Night sky.png','River bend.png'],'Models':['Cabin spin.mp4'],'Trail logs':['Expedition.json','Trail log.csv']};
 const folders=Object.keys(groups),sampleFiles=folders.flatMap(dir=>groups[dir].map(file=>({file,dir})));
-let columns=false, branch='Illustrations';
-for(const id of ['tree','columns']){
- $('#'+id).onclick=()=>{columns=id==='columns';flat=false;drawTree()};
-}
-function drawColumns(found,matches){
- if(!found.includes(branch)) branch=found[0];
- const left=document.createElement('div'),right=document.createElement('div');
- right.setAttribute('aria-live','polite');
- for(const name of found){
-  const button=textEl('button',name);
-  button.setAttribute('aria-pressed',String(name===branch));
-  button.onclick=()=>{
-   branch=name;
-   drawTree();
-   tree.querySelector('[aria-pressed=true]').focus({preventScroll:true});
-  };
-  left.append(button);
- }
- right.append(textEl('strong',branch));
- for(const {file,dir} of matches){
-  if(dir===branch) right.insertAdjacentHTML('beforeend',row(file,dir,true));
- }
- tree.append(left,right);
-}
-let flat=false;const opened=new Set(),tree=$('#branches'),filter=$('#filter'),toggle=$('#flat');
-function row(file,dir,child){
- const type=file.endsWith('.mp4')?'video':file.endsWith('.png')?'photo':file.endsWith('.csv')?'table':'file';
- return '<div class="entry'+(child?' child':'')+'"><i>'+icon(type)+'</i>'+file+(child?'':'<span class="path">'+dir+'</span>')+'</div>';
-}
-function drawTree(){
- tree.replaceChildren();
- const query=filter.value.toLowerCase().trim();
- const matches=sampleFiles.filter(x=>(x.file+' '+x.dir).toLowerCase().includes(query));
- toggle.querySelector('span').textContent=flat?(columns?'Show columns':'Show folders'):'Dissolve folders';
- toggle.setAttribute('aria-pressed',String(flat));
- const found=folders.filter(f=>matches.some(m=>m.dir===f));
- if(!matches.length)tree.innerHTML='<p class="empty">No matches in North Ridge. Try “night” or “.mp4”.</p>';
- tree.classList.toggle('columns',columns&&!flat&&found.length>0);
- $('#tree').setAttribute('aria-pressed',String(!flat&&!columns));
- $('#columns').setAttribute('aria-pressed',String(!flat&&columns));
- if(columns&&!flat&&found.length) drawColumns(found,matches);
- else if(flat){
-  tree.innerHTML+=matches.slice().sort((a,b)=>a.file.localeCompare(b.file)).map(x=>row(x.file,x.dir,false)).join('');
- }else for(const dir of found){
-  const i=folders.indexOf(dir),files=matches.filter(x=>x.dir===dir);
-  const open=opened.has(dir),button=document.createElement('button');
-  button.setAttribute('aria-expanded',String(open));button.className='group';button.id='g'+i;
-  button.innerHTML='<i>'+icon('down')+'</i><img src="images/quickleaf-64.png" alt="">'+dir+'<span class="path">'+files.length+(files.length===1?' file':' files')+'</span>';
-  button.onclick=()=>{
-    if(open)opened.delete(dir);else opened.add(dir);
-    const scroll=tree.scrollTop;drawTree();tree.scrollTop=scroll;
-    const now=$('#g'+i);now.focus({preventScroll:true});
-    const bottom=(open?now:now.nextElementSibling).getBoundingClientRect().bottom;
-    tree.scrollTop+=Math.max(0,bottom-tree.getBoundingClientRect().bottom+6);
-  };tree.append(button);
-  if(open)for(const f of files)tree.insertAdjacentHTML('beforeend',row(f.file,dir,true));
- }
- $('#count').textContent=matches.length+(matches.length===1?' file':' files')+' in '+found.length+(found.length===1?' folder':' folders')+(flat?' · Original paths kept':'');
-}
-$('#videos').onclick=()=>{
-  flat=true;
-  filter.value='.mp4';
-  filter.dispatchEvent(new Event('input'));
-  filter.focus();
-};
-toggle.onclick=()=>{flat=!flat;drawTree();tree.scrollTop=0};
-filter.oninput=()=>{opened.clear();if(filter.value.trim())folders.forEach(f=>opened.add(f));drawTree();tree.scrollTop=0};
-$('#reset').onclick=()=>{opened.clear();filter.value='';flat=false;columns=false;branch='Illustrations';drawTree();tree.scrollTop=0};
-drawTree();
-
-"use strict";
 const capabilities=Object.create(null);
 function support(ext,action,limit=''){for(const key of ext.split(' '))capabilities[key]=[action,limit]}
 support('pdf','Flip through page thumbnails, search for a phrase, and switch to selectable text.','Scanned pages need a text layer for search. Quickleaf does not run OCR.');
@@ -370,7 +249,7 @@ function extensionSample(ext,family){
   }else if(family==='Image'&&capabilities[ext]){
     const image=new Image();
     image.alt='';
-    image.src=ext==='png'?'examples/approved.png':ext==='svg'?'images/coast.svg':
+    image.src=ext==='jpg'?'images/north-ridge.webp':ext==='png'?'examples/approved.png':ext==='svg'?'images/coast.svg':
       ext==='ico'?'images/icon-192.png':'images/forest.webp';
     if(ext==='ico') image.style.objectFit='contain';
     image.style.objectPosition=(seed%100)+'% bottom';
@@ -574,9 +453,9 @@ q.oninput=guided.onchange=sortTypes.onchange=renderTypes;
 renderTypes();
 
 const trials = {
-  large: [30.065, 537.055, 'In a folder of 3,200 photos and 800 videos, Quickleaf cut the median wait by just over half a second.'],
-  small: [22.945, 475.515, 'In a folder of 32 photos and eight videos, the first filename was available in under 23 milliseconds.'],
-  text: [31.375, 205.775, 'In a folder of 4,096 empty text files, Quickleaf cut the median wait by 174 milliseconds.']
+  large: [30.065, 537.055, '3,200 photos · 800 videos'],
+  small: [22.945, 475.515, '32 photos · 8 videos'],
+  text: [31.375, 205.775, '4,096 empty text files']
 };
 const tenth = value => value.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
 for(const button of all('.cases button')){
@@ -590,3 +469,204 @@ for(const button of all('.cases button')){
     $('#ql-bar').style.width=100*quickleaf/explorer+'%';
   };
 }
+
+// The chapter positions are ordinary links. Scroll drives only the illustration.
+const rail=$('#main'), pin=$('.pin'), heroCopy=$('.opening-copy');
+const chapters=all('.narration section'), chapterLinks=all('.steps-nav a');
+const demo=$('.hands-on'), scene=$('.scene-app'), tourNav=$('.steps-nav');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function sceneRow(name,glyph,path='',cl=''){
+  const row=textEl('span','',cl);
+  const mark=document.createElement('i');
+  mark.innerHTML=icon(glyph);
+  row.append(mark,name);
+  if(path) row.append(textEl('small',path));
+  return row;
+}
+// A single list unpacks in place, keeping Cabin.jpg in sight throughout.
+for(const name of folders){
+  const list=$('.scene-tree');
+  list.append(sceneRow(name,'folder',groups[name].length,'directory'));
+  for(const file of groups[name]){
+    const photo=name==='Photos';
+    const mark=photo?'photo':file.endsWith('.mp4')?'video':file.endsWith('.csv')?'table':'file';
+    const chosen=['Cabin.jpg','Field notes.md','Trail log.csv'].includes(file);
+    list.append(sceneRow(file,mark,name,(photo?'nested':'packed')+(chosen?' chosen':'')));
+  }
+}
+const shelves=all('[data-shelf]'), picker=$('.shelf-select select'), reader=$('#reader');
+const guides={examples:'examples',watch:'media',agents:'agents'};
+const shelfCopy={
+  types:['Explore','file types','Open a folder or search 10,485 file types. Select an extension to see its preview and viewing tips.'],
+  project:['Try','Quickleaf','Click a file to preview it. Use Ctrl or ⌘ to select several, then press Enter to open them together.'],
+  examples:['Try the','examples.','Compare the two charts, then reveal the answer to check what changed.'],
+  watch:['Watch a','review.','Watch the units and Friday’s marker as the chart goes through two revisions.'],
+  agents:['Connect an','AI agent.','Open the invoice check to match two spreadsheet rows with a contract clause.'],
+  tools:['What’s','new.','Explore shortcuts, saved searches and folder transfers.'],
+  speed:['Compare','folder speed.','Choose a folder size to compare the wait for the first filename.'],
+  trace:['Trace a','passage.','Use the paragraph numbers to find the same passage in each draft.'],
+  workflows:['Test the','workflow.','Compare how often five models got every part of a task right.'],
+  faq:['Before you','install.','Select a question to check file support, privacy or update settings.']
+};
+function openShelf(key){
+  if(!Object.hasOwn(shelfCopy,key))return;
+  const [title,accent,description]=shelfCopy[key];
+  picker.value=key;
+  for(const button of shelves) button.setAttribute('aria-pressed',String(button.dataset.shelf===key));
+  browserPanel.hidden=key!=='types';
+  const project=key==='project';
+  $('.ridge').hidden=!project;
+  $('.shelves').hidden=project;
+  $('.workspace').hidden=project;
+  $('#demo-library').hidden=!project;
+  $('#r-label').textContent=project?'Sample project':'Site library';
+  if(!project) $('.ridge').querySelectorAll('video').forEach(v=>v.pause());
+  const panel=document.getElementById('panel-'+key);
+  $('.reading').hidden=!panel;
+  for(const part of all('.reading>section'))part.hidden=part!==panel;
+  $('.reading').scrollTop=0;
+  reader.hidden=!guides[key];
+  if(guides[key]){
+    const src=guides[key]+'.html?embed';
+    // Keep the parent hash as the only history entry for this bookmark.
+    if(reader.dataset.page!==src||window.quickleafGuideTarget?.section){
+      reader.dataset.page=src;
+      reader.contentWindow.location.replace(new URL(src,document.baseURI).href);
+    }
+    reader.title=title+' '+accent;
+  }else if(reader.dataset.page){
+    delete reader.dataset.page;
+    reader.contentWindow.location.replace('about:blank');
+  }
+  chapters.at(-1).querySelector('h2').textContent=(title+' '+accent).replace(/\.$/,'');
+  chapters.at(-1).querySelector('p').textContent=key==='types'&&matchMedia('(max-width:820px)').matches
+    ?'Tap a file type for a preview. Open Browse for guides and videos.':project&&matchMedia('(max-width:820px)').matches
+      ?'Tap a file to preview it. Use Select multiple to compare files.':description;
+}
+function selectShelf(key){
+  if(location.hash!=='#'+key)history.pushState(null,'','#'+key);
+  openShelf(key);
+}
+for(const button of shelves)button.onclick=()=>selectShelf(button.dataset.shelf);
+picker.onchange=()=>selectShelf(picker.value);
+const bound=x=>Math.max(0,Math.min(1,x));
+function ramp(x){
+  const p=bound(x);
+  return reduceMotion.matches?Number(p>=.5):p*p*(3-2*p);
+}
+let current=-1,queued=false;
+const statusText=['5 folders','5 folders','10 files · 3 selected','3 files open','4,000 files','2 exports','3 files shared'];
+const locations=['North Ridge','North Ridge','North Ridge','North Ridge','Folder speed · Benchmark','Dashboard','Invoices'];
+const detailText=['Cabin.jpg · 1536 × 1024','Cabin.jpg · 1536 × 1024','Original folders preserved','Side by side','6 paired trials','Volume check','Invoice INV3677'];
+const stops=chapterLinks.map(a=>document.querySelector(a.hash));
+const compact=$('.compact-tour');
+const sceneActions=[
+  ['project','Try project'],['project','Try project'],['project','Try project'],
+  ['project','Try project'],['speed','See all timings'],['watch','Watch review'],['agents','View example']
+];
+function tourPosition(){
+  const y=Math.max(0,-rail.getBoundingClientRect().top);
+  let start=0;
+  for(const [i,anchor] of stops.entries()){
+    const end=anchor.offsetTop;
+    if(y<end)return i+(y-start)/Math.max(1,end-start);
+    start=end;
+  }
+  return stops.length;
+}
+function updateTour(position){
+  queued=false;
+  const t=position??tourPosition();
+  const step=t<.47?0:Math.max(1,Math.floor(t+.5));
+  const prop=(name,value)=>pin.style.setProperty('--'+name,value);
+  prop('rise',ramp(t/.95));
+  prop('cue',ramp((t-1.06)/.28));
+  prop('merge',ramp((t-1.27)/.59));
+  prop('pair',Number(t>=2.5));
+  prop('speed',Number(t>=3.5));
+  prop('spot',ramp((t-4.54)/.34));
+  prop('answer',Number(t>=5.5));
+  prop('progress',bound(t-step+.5));
+  if(step===2){
+    const label=t<1.86?'Dissolving folders…':t<2.22?'10 files':'10 files · 3 selected';
+    if(statusText[2]!==label){
+      statusText[2]=label;
+      $('.scene-status span').textContent=label;
+    }
+  }
+  prop('focus',ramp((t-2.05)/.34));
+  prop('travel',bound(t));
+  if(current===step)return;
+  if(current===7){
+    reader.contentDocument?.querySelectorAll('video,audio').forEach(v=>v.pause());
+    $('.ridge').querySelectorAll('video').forEach(v=>v.pause());
+  }
+  if(current>=0)pin.dataset.direction=step>current?'forward':'back';
+  current=step;
+  pin.dataset.step=step;
+  heroCopy.inert=step!==0;
+  heroCopy.setAttribute('aria-hidden',String(step!==0));
+  tourNav.inert=step===0;
+  demo.inert=step!==7;
+  demo.setAttribute('aria-hidden',String(demo.inert));
+  scene.inert=step===7;
+  scene.setAttribute('aria-hidden',String(scene.inert));
+  tourNav.hidden=step===7;
+  $('.finish-actions').hidden=step!==7;
+  compact.hidden=step===7;
+  if(step>0&&step<7){
+    $('.previous').href=step===1?'#top':chapterLinks[step-2].hash;
+    $('.next').href=chapterLinks[step].hash;
+    $('.next').textContent=step===6?'Try it now →':'Next · '+chapterLinks[step].textContent+' →';
+    $('.compact-tour a:last-child').hidden=step===6;
+  }
+  if(step<7){
+    const [hash,label]=sceneActions[step];
+    $('.scene-link').href='#'+hash;
+    $('.scene-link').textContent=label+' ↗';
+    $('.mock-flat').href=step===2?'#browse':'#dissolve';
+    $('.mock-flat').setAttribute('aria-label',step===2?'Restore folder view':'Dissolve folders');
+  }
+  // Keep the previous demo underneath the interactive pane as it fades in.
+  const visibleScene=Math.min(step,6);
+  $('.scene-status span').textContent=statusText[visibleScene];
+  $('.scene-status span:last-child').textContent=detailText[visibleScene];
+  $('.scene-toolbar>span').textContent=locations[visibleScene];
+  all('.scene-places span').forEach((el,i)=>el.classList.toggle('current',i===(step<4?2:step===4?0:visibleScene-2)));
+  chapters.forEach((item,i)=>{
+    item.setAttribute('aria-hidden',String(step!==i+1));
+    if(step===i+1) chapterLinks[i].setAttribute('aria-current','step');
+    else chapterLinks[i].removeAttribute('aria-current');
+  });
+}
+function queueTour(){
+  if(!queued){queued=true;requestAnimationFrame(()=>updateTour())}
+}
+window.addEventListener('scroll',queueTour,{passive:true});
+window.addEventListener('resize',queueTour);
+window.addEventListener('pageshow',queueTour);
+reduceMotion.addEventListener('change',queueTour);
+function openLinkedSection(){
+  const key=location.hash.slice(1);
+  if(['browse','dissolve','compare','timing','review','assistant','top',''].includes(key))openShelf('project');
+  else openShelf(key);
+  queueTour();
+}
+for(const link of all('[data-guide-section]')){
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const key=link.hash.slice(1);
+    const path=new URL(guides[key]+'.html',document.baseURI).pathname;
+    window.quickleafGuideTarget={path,section:link.dataset.guideSection};
+    if(location.hash===link.hash)openShelf(key);
+  });
+}
+window.addEventListener('hashchange',openLinkedSection);
+openShelf('project');
+openLinkedSection();
+// An incoming bookmark should open directly, without replaying the tour.
+const initialAnchor=document.getElementById(location.hash.slice(1));
+if(initialAnchor?.classList.contains('scene-anchor')){
+  initialAnchor.scrollIntoView({behavior:'instant'});
+}
+updateTour();

@@ -1,0 +1,95 @@
+/* Guide content shown inside the Quickleaf file browser. */
+html.embedded{scroll-padding-top:10px}
+.embedded body{background:#fff;font-size:.96rem;line-height:1.48;overflow-wrap:anywhere}
+.embedded :is(header,footer,.skip){display:none}
+.embedded .story,.embedded .block,.embedded #tour{width:min(94%,1060px);padding-block:1.4rem}
+.embedded #browser,.embedded .story{padding-top:0}
+.embedded .opening{max-width:none;text-align:left;padding-block:clamp(16px,3vw,32px);gap:1.2rem}
+.embedded .opening p{font-size:1rem;margin:.8rem 0 1rem}
+.embedded .opening .actions{justify-content:flex-start;gap:.6rem 1rem;font-size:.9rem}
+.embedded .opening .pill,.embedded .pill,.embedded #copy{font-size:.9rem;padding:.6rem .85rem}
+.embedded small{font-size:.76rem;margin-bottom:.6rem;letter-spacing:.08em}
+.embedded .opening h1{font-size:clamp(1.9rem,4.3vw,3rem)}
+.embedded h2{font-size:clamp(1.55rem,3.3vw,2.1rem);margin-bottom:.65rem}
+.embedded h3,.embedded #agents h3{font-size:1.25rem}
+.embedded .story h2{font-size:1.45rem;margin-bottom:0}
+.embedded .story section{padding:1.25rem 0;gap:.85rem}
+.embedded .story .receipt{padding:.8rem 1.25rem}
+.embedded .receipt div{font-size:.9rem;padding:.5rem 0}
+.embedded .receipt b{font-size:1.23rem}
+.embedded .story blockquote{padding:1rem;margin-bottom:1rem;font-size:1.1rem}
+.embedded .contents{gap:.35rem 1rem;padding:.65rem 0;font-size:.9rem;justify-content:flex-start}
+.embedded .contents a{padding:.25rem 0}
+.embedded .pair{gap:1rem}
+.embedded .pair figcaption{margin:0 0 .3rem}
+.embedded .answer{margin:1.25rem auto}
+.embedded #compare{padding-top:1.4rem}
+.embedded .lead{margin-bottom:.9rem}
+.embedded .opening figcaption{margin-top:.65rem;font-size:.86rem}
+.embedded .opening video{max-height:78vh}
+.embedded .opening .cover{max-height:62vh;object-fit:contain}
+.embedded .steps{margin:1rem 0}
+.embedded .steps>div{padding:.8rem 0}
+.embedded .setup,.embedded .copy-review,.embedded .trial{padding:1rem}
+.embedded .matrix,.embedded details p,.embedded .copy-review p{font-size:.95rem}
+.embedded #jobs button,.embedded #choices button{padding:.55rem .7rem}
+.embedded :is(.opening,.split,.steps,.pair,.story section)>*{min-width:0}
+@media(min-width:660px){
+ .embedded .opening,.embedded .story .opening{grid-template-columns:43% 53%;gap:4%}
+ .embedded .story .opening:has(video){grid-template-columns:37% 59%}
+ .embedded .story section{grid-template-columns:30% 66%;gap:4%}
+ .embedded .pair{grid-template-columns:1fr 1fr}
+ .embedded .opening p{font-size:clamp(.93rem,1.55vw,1.08rem)}
+}
+@media(max-width:659px){
+ .embedded .opening{gap:1rem}
+ .embedded .opening:has(video) figure{grid-row:1}
+ .embedded .opening video{max-height:72vh}
+ .embedded .opening h1 br{display:none}
+ .embedded .opening h1 em:before{content:" "}
+ .embedded .opening .cover{max-height:none}
+ .embedded .opening:has(.cover)>a{display:none}
+}
+@media(max-width:370px){
+ .embedded .opening h1{font-size:1.73rem}
+ .embedded .rail span{display:none}
+ .embedded .trial{padding:.7rem}
+ .embedded .trial th,.embedded .trial td{font-size:.75rem}
+ .embedded .track b{font-size:.7rem}
+ .embedded #jobs button,.embedded #choices button{padding:.6rem .3rem;font-size:.8rem}
+ .embedded #jobs button{max-width:33%}
+ .embedded .switch{width:100%;grid-template-columns:1fr}
+ .embedded .tabline{flex-wrap:wrap;gap:.25rem}
+ .embedded .try>div:last-child{max-width:100%}
+ .embedded .desk th,.embedded .desk td{padding:6px 2%}
+ .embedded .desk table{font-size:.8rem}
+ .embedded .finding b{font-size:1.3rem}
+ .embedded .story .receipt{padding:.75rem}
+ .embedded .receipt div{font-size:.8rem;gap:.3rem}
+ .embedded .receipt b{font-size:1.05rem}
+}
+
+/* Shared by the standalone guides and the in-browser reader. */
+details.guide-fold{margin:0 auto;border-top:1px solid #cadfd8;padding:0;color:#163c35}
+main:not(.story)>details.guide-fold{width:min(90%,1140px)}
+details.guide-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.05rem .25rem;font-size:1.04rem;font-weight:650;line-height:1.35}
+details.guide-fold>summary::-webkit-details-marker{display:none}
+details.guide-fold>summary::after{content:"+";font-size:1.5rem;line-height:1;color:#006950}
+details.guide-fold[open]>summary::after{content:"−"}
+details.guide-fold>summary:hover,.related a{color:#006950}
+details.guide-fold>ol{padding:0 1rem 1rem 1.65rem}
+details.guide-fold li{margin-bottom:.7rem}
+main:not(.story)>details.guide-fold :is(.block,#tour){width:100%;padding-top:.75rem}
+main:not(.story)>details.guide-fold .band{padding-inline:1rem}
+main:not(.story)>details.guide-fold:last-child{margin-bottom:2rem}
+.story .related{margin-top:1.25rem;font-weight:600}
+.embedded details.guide-fold>summary{font-size:.96rem;padding:.9rem .25rem}
+.embedded #browser .opening,.embedded #browser #compare{padding-block:.85rem}
+.embedded #browser .opening,.embedded #browser .pair{display:grid;grid-template-columns:1fr}
+.embedded #browser .opening>a,.embedded #browser .opening small,.embedded #browser .opening h1,.embedded #browser .opening p,.embedded #browser .opening .pill{display:none}
+.embedded #browser .opening .actions{margin:0}
+.embedded #browser #compare{padding-top:0}
+.embedded #browser .answer{margin:.75rem 0}
+.embedded #browser{padding-bottom:.8rem}
+.embedded .story .opening small:not(.receipt small){display:none}
+@media(min-width:540px){.embedded #browser .pair{grid-template-columns:1fr 1fr}}

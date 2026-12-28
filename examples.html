@@ -11,10 +11,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css?v=guide3">
-<script defer src="examples.js?v=guide3"></script>
+<script defer src="examples.js?v=guide4"></script>
 <script defer src="tour.js?v=guide3"></script>
 <link rel="stylesheet" href="tour.css?v=guide3">
 <link rel="stylesheet" href="reviews.css?v=guide3">
+<link rel="stylesheet" href="embed.css?v=2">
+<script src="embed.js?v=2"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -29,15 +31,15 @@
 <div>
 <small>Examples &nbsp; / &nbsp; Visual review</small>
 <h1>Did the fix<br><em>actually work?</em></h1>
-<p>A designer sent a revised chart. Compare it with the approved version before you sign off. You can try this example right here.</p>
+<p>Compare the revised chart with the approved one.</p>
 <div class="actions"><a class="pill" href="#compare">Compare charts ↓</a><a href="media.html">Watch the walkthrough</a></div>
 </div>
 <a href="images/dashboard.png"><img class="cover" src="images/dashboard.png" width="1490" height="960" alt="Quickleaf showing three editions of a reservoir chart beside the review notes. Open full size."></a>
 </div>
-<nav class="contents" aria-label="On this page"><a href="#compare">Chart review</a><a href="#tour">Interactive examples</a><a href="#viewer">Finding files</a><a href="#agents">Agent setup</a><a href="#formats">Tested formats</a></nav>
+
 <div id="compare">
-<h2>Spot the difference.</h2>
-<p class="lead">Check the unit after 84.6 and the marker above Friday. Select a chart to see it at full size.</p>
+
+<p class="lead">Check the unit and Friday’s marker. Click a chart to zoom.</p>
 <div class="pair">
 <figure><figcaption>Approved</figcaption><a href="examples/approved.png"><img src="examples/approved.png" width="660" height="320" alt="Approved chart with 84.6 kL and an orange inspection dot over Friday"></a></figure>
 <figure><figcaption>Hotfix</figcaption><a href="examples/hotfix.png"><img src="examples/hotfix.png" width="660" height="320" alt="Revised chart with 84.6 kL and an unmarked Friday point"></a></figure>
@@ -45,13 +47,13 @@
 <details class="answer"><summary>Reveal the answer</summary>
 <p>The first release showed 84.6 L. The hotfix restored 84.6 kL but missed the orange inspection dot above Friday. Ask for one more correction.</p>
 <a href="#tour" id="check-dashboard">See the measured differences ↓</a></details>
-<p class="lead"><a href="examples/quickleaf-examples.zip" download>Download the sample ZIP</a> to try this on your desktop. Extract the ZIP, select all four files in Dashboard and press <kbd>Enter</kbd> in Quickleaf.</p>
+<p class="lead"><a href="examples/quickleaf-examples.zip" download>Download the sample ZIP</a> and open all four Dashboard files together with <kbd>Enter</kbd>.</p>
 </div>
 </section>
+<details class="guide-fold"><summary>Interactive comparisons · invoices, charts and audio</summary>
 <section id="tour" class="block">
-<small>Interactive examples</small>
-<h2>Ask for the evidence.</h2>
-<p class="lead">Choose a comparison, then select a detail to inspect. These recorded results use synthetic files. No model runs on this page.</p>
+
+<p class="lead">Explore recorded comparisons of sample files.</p>
 <div id="jobs" role="group" aria-label="Choose an example">
 <button>Check invoices</button><button>Review a fix</button><button>Compare audio</button>
 </div>
@@ -65,40 +67,46 @@
 <div><a class="pill" href="examples/quickleaf-examples.zip" download>Get the sample files ↓</a><a href="#agents">Connect an agent →</a></div></div>
 <p class="fine">These Quickleaf MCP results were recorded with the 0.1.7 beta. Check your agent’s interpretation against the source files.</p>
 </section>
+</details>
+<details class="guide-fold"><summary>File browser demos and North Ridge video</summary>
 <section class="band"><div class="block" id="viewer">
-<small>Finding files</small>
-<h2>Bring scattered files together.</h2>
-<p class="lead">Keep the originals in their folders. Gather just the files you need for this review.</p>
+
+
+
+<details class="guide-fold"><summary>Browse, search and collect shortcuts</summary>
 <div class="steps">
 <div><small>Browse</small><h3>See every take.</h3><p>Choose <b>Dissolve folders</b> to bring files from subfolders into one list. Choose <b>Show folders</b> to restore the hierarchy.</p></div>
 <div><small>Search</small><h3>Find the note.</h3><p>Open Dashboard, press <kbd>Ctrl+K</kbd> and choose <b>Search inside files</b>. Search for Friday to locate the review note. Check for partial results on large folders.</p></div>
 <div><small>Collect</small><h3>Make a shortlist.</h3><p>Right-click files and choose <b>Add to collection</b>. Press <kbd>Ctrl+Shift+B</kbd> to open the collection. Each collection holds up to 64 files. The list clears on exit.</p></div>
 </div>
+</details>
 <div class="switch" role="group" aria-label="Explore Quickleaf">
 <button aria-pressed="true" aria-controls="dashboard">Review a dashboard</button>
-<button aria-pressed="false" aria-controls="together">Check footage</button>
+<button aria-pressed="false" aria-controls="together">North Ridge tour</button>
 <button aria-pressed="false" aria-controls="folders">Dissolve folders</button>
 <button aria-pressed="false" aria-controls="access">Connect an agent</button>
 </div>
 <div class="demo" aria-live="polite">
 <figure id="dashboard"><figcaption>Open the four files in the sample Dashboard folder to recreate this view in Quickleaf.</figcaption>
 <a href="images/dashboard.png"><img src="images/dashboard.png" alt="The Quickleaf desktop viewer with three reservoir charts and a Markdown review listing the missing marker and corrected volume unit"></a></figure>
-<figure id="together" hidden><figcaption>Follow the footage, reference photo and notes in one window.</figcaption>
-<a href="images/mixed.webp"><img src="images/mixed.webp" alt="A lighthouse film, an aurora photo, field notes and a video of a 3D cabin playing together"></a><button id="preview-motion" hidden>Pause preview</button></figure>
+<figure id="together" hidden><figcaption>Watch a silent illustrated tour. Dissolve five folders, then open Cabin.jpg, Field notes.md and Trail log.csv together.</figcaption>
+<video controls playsinline preload="none" width="1920" height="1080" style="display:block;width:100%;height:auto" poster="images/north-tour.jpg" aria-label="North Ridge folder and multi-view tour" src="examples/north-tour.mp4"></video></figure>
 <figure id="folders" hidden><figcaption>Pull every take from nested shoot folders into one list. Each file stays in its original folder.</figcaption>
 <a href="images/dissolve.png"><img src="images/dissolve.png" alt="Files from five folders shown together with their original locations"></a></figure>
 <figure id="access" hidden><figcaption>Choose which files your agent can read. Every session starts read-only.</figcaption>
 <a href="images/agents.png"><img src="images/agents.png" alt="Quickleaf agent settings with a photo and a text file selected"></a></figure>
 </div>
 </div></section>
+</details>
+<details class="guide-fold"><summary>Connect an AI agent</summary>
 <section id="agents" class="block split"><div>
 <small id="mcp-version">Agent setup &nbsp; / &nbsp; Quickleaf MCP</small>
-<h2>Ask for the row, page or frame that proves it.</h2>
-<p>Quickleaf gives your agent a map of each file through the Model Context Protocol (MCP). It can request just the cells, passages, frames or bytes it needs, even when the full file won&rsquo;t fit in the conversation.</p>
+<h2>Find the source.</h2>
+<p>With MCP, an agent can request specific cells, passages or frames.</p>
 <div class="examples">
 <p><a href="agents.html">Follow a $298 invoice discrepancy from CSV to contract</a></p>
 <h3>What can it check?</h3>
-<details open name="example"><summary>Where did this passage go?</summary>
+<details name="example"><summary>Where did this passage go?</summary>
 <p>Compare a Word draft with a PDF. <b>objects.trace</b> finds shared passages after line wrapping or reordering and points to both locations.</p></details>
 <details name="example"><summary>Which orders changed?</summary>
 <p>Give <b>objects.reconcile</b> two sheets and a unique order ID column. Get added and removed orders, changed fields and numeric differences even after sorting.</p></details>
@@ -116,12 +124,14 @@
 <ol><li>Open <b>Settings &rarr; AI assistants</b>.</li><li>Choose <b>Selected files</b> and grant the sample inputs for one exercise. Leave edited copies off.</li><li>Copy the configuration into your MCP client and restart its Quickleaf server.</li></ol>
 <p>Your client may send file contents to its model provider. <b>All local files</b> allows access to private files and mounted storage. Use this option only with a trusted client.</p>
 <p>Remove the configuration and stop the server to revoke access. Saved configurations grant access again on restart.</p>
+<details class="guide-fold"><summary>Review edited copies</summary>
 <div class="copy-review">
-<h3>Watch edits in the file browser</h3>
+
 <p>Choose <b>Request edited copies...</b> during setup, pick an output folder and leave browser previews on.</p>
 <p>Click <b>Allow edited copies for this session</b> in the session window yourself. MCP cannot enable this setting. Your agent can then preview edits in the built-in file browser and save new copies. The session allows multiple exports without another prompt. Your client may send file contents to its model provider. Originals stay untouched.</p>
 <p>Try changing one Word paragraph, updating CSV rows by key, cropping a photo or replacing text inside a ZIP member.</p>
 </div>
+</details>
 <details><summary>Use a local model for captions or speech</summary>
 <p>The <a href="https://github.com/joelneleber/quickleaf-releases/blob/main/local-evidence.py">optional Python example</a> reads one file through MCP. It sends a preview to local Gemma for descriptions and visible text, or decoded audio to local Whisper for an English transcript. <a href="https://github.com/joelneleber/quickleaf-releases#local-model-example">See setup and limits</a>.</p></details>
 <details><summary>Codex setup for the invoice example</summary>
@@ -130,9 +140,11 @@
 <button id="copy" aria-live="polite">Copy command</button></details>
 </div>
 </section>
+</details>
+<details class="guide-fold"><summary>Tested formats · beta 0.1.7</summary>
 <section class="band" id="formats"><div class="block">
 <small>Historical tests &nbsp; / &nbsp; Windows x64 · 0.1.7 beta</small>
-<h2>Which operations were tested?</h2>
+
 <p class="lead">For current search filters, visit the <a href="./#types">file type catalog</a>. These results cover the 0.1.7 sample pack and additional test files. The last column describes optional MCP exports from the release documentation. We kept editing off during these checks.</p>
 <table class="matrix"><caption>File operations in the 0.1.7 beta</caption><thead><tr><th scope="col">Files</th><th scope="col">Desktop review</th><th scope="col">Verified MCP result</th><th scope="col">Edited copies</th></tr></thead>
 <tbody>
@@ -159,6 +171,7 @@
 <details class="method"><summary>How we tested MCP on Windows</summary><p>We ran 202 automated checks against the 0.1.7 Windows x64 package. All passed. The suite covered 23 data checks, 37 document checks, two sets of 45 media checks and 26 overview checks under each of two tool naming conventions. These checks exercise file operations directly. They do not measure model accuracy or validate every codec, layout or file variant.</p></details>
 <p class="fine">Desktop checks covered the PNG and Markdown review. Other desktop capabilities follow the release documentation. We haven’t repeated these examples on every platform. A model can misinterpret a result, so check the source files.</p>
 </div></section>
+</details>
 </main>
 <footer class="wide">
 <a class="brand" href="./"><img src="images/icon-192.png" width="36" height="36" alt="">Quickleaf</a>
